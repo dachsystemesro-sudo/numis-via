@@ -1,0 +1,13 @@
+<!doctype html>
+<html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUMIS VIA – fotografická stanica</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
+<main><h1>Fotografická stanica NUMIS VIA</h1><p>Súkromné lokálne spracovanie. Identita nepotvrdená. Ocenenie blokované.</p>
+<p>Najprv pripojte Samsung a nechajte jednu mincu na podložke. Historické fotografie sa automaticky nepreberajú. Čas príchodu cez MTP nedokazuje príslušnosť k minci.</p>
+<nav><button data-action="samsung">Pripojiť Samsung</button><button data-action="folder">Ručný režim – vybrať priečinok</button><button data-action="backup">Záloha a skúška obnovy na druhom disku</button></nav>
+<p id="status" role="status"></p><p id="error" role="alert"></p>
+<nav><button data-action="start">Nová minca</button><button data-action="end">Ukončiť fotografovanie mince</button><button id="folder-list">Vybrať existujúce fotografie z priečinka</button></nav>
+<section id="folder-items"></section><section id="photos" aria-label="Náhľady kandidátov"></section>
+<p>Po ukončení skontrolujte každý vybraný náhľad. Nejasný alebo oneskorený záber odznačte. Pred ďalšou mincou musíte túto reláciu vyriešiť. Zábery mimo relácie sa nepriradia automaticky; v prípade potreby ich prevezmite ručným režimom.</p>
+<label><input id="same" type="checkbox"> Potvrdzujem, že všetky vybrané fotografie zobrazujú tú istú fyzickú mincu.</label>
+<nav><button id="commit">Potvrdiť a uložiť mincu</button><button id="quarantine">Ponechať celú reláciu nepriradenú</button></nav>
+<p>Prvý skúšobný import: jedna minca. Ďalšie importy: až po zálohe na inom fyzickom NTFS disku a overení obnovy, najviac päť mincí na jednu overenú zálohu. Každú mincu potvrďte samostatne.</p>
+<p id="result"></p></main></html>
