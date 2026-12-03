@@ -35,7 +35,7 @@ export class PhotoStation {
   const id=randomUUID(),original='sessions/'+s.id+'/'+id+ext,preview='sessions/'+s.id+'/'+id+'.preview.jpg';
   writeNew(this.root,original,b);need(sha256(readPrivate(this.root,original,10*1024*1024))===hash,'stage_integrity_failed');
   const thumbnail=await sharp(decoded.working).resize({width:800,height:800,fit:'inside',withoutEnlargement:true}).jpeg().toBuffer();writeNew(this.root,preview,thumbnail);
-  s.photos.push({id,original,preview,sha256:hash,pixel_sha256:decoded.pixel_sha256,name:path.basename(p.name),bytes:b.length,verification:transfer.verification});s.baseline[p.id]=signature(p);this.save('candidate_verified');
+  s.photos.push({id,original,preview,preview_sha256:sha256(thumbnail),sha256:hash,pixel_sha256:decoded.pixel_sha256,name:path.basename(p.name),bytes:b.length,verification:transfer.verification});s.baseline[p.id]=signature(p);this.save('candidate_verified');
  }
  async scan(){const s=this.state.session;need(s?.status==='capturing'&&this.source?.key===s.source_key,'capture_source_required');const inventory=await this.source.inventory();this.validateInventory(inventory);
   // Deletion, edit, disconnect or device reset invalidates timing attribution.
@@ -68,6 +68,6 @@ export class PhotoStation {
   s.status='committed';s.coin_id=result.coin_id;this.state.trial_used=true;if(firstTrial)this.state.grant=null;else if(grant){grant.remaining--;grant.expected=after.fingerprint;}
   this.save('archive_committed');return {...result,identity:null,valuation_allowed:false};
  });}
- preview(id){const p=this.state.session?.photos.find(p=>p.id===id);need(p,'photo_not_found');return readPrivate(this.root,p.preview,2*1024*1024);}
+ preview(id){const p=this.state.session?.photos.find(p=>p.id===id);need(p,'photo_not_found');const b=readPrivate(this.root,p.preview,2*1024*1024);need(sha256(b)===p.preview_sha256,'preview_integrity_failed');return b;}
  view(){const s=this.state.session;return {session:s?{id:s.id,status:s.status,warning:s.warning,coin_id:s.coin_id,photos:s.photos.map(({id,name,sha256,verification})=>({id,name,sha256,verification}))}:null,source:this.source?{kind:this.source.kind}:null,trial_used:this.state.trial_used,bulk_permit_remaining:this.state.grant?.remaining??0,identity:null,valuation_allowed:false};}
 }
