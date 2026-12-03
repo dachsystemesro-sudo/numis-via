@@ -30,8 +30,11 @@ Neoznačené zábery aj celá nepriradená relácia zostávajú lokálne zachova
 ## Jedna minca, potom päť
 
 Prvý potvrdený skúšobný import stanice povoľuje jednu mincu. Pred ďalšími
-importmi pripojte druhý fyzický disk s NTFS a použite **Záloha a skúška obnovy**.
-Zvoľte existujúci krátky rodičovský priečinok, ideálne koreň cieľového disku.
+importmi pripojte druhý fyzický disk s NTFS. V paneli zálohovania overte cieľ,
+potvrďte model a kapacitu, naviažte disk a vykonajte syntetický test obnovy.
+Následne si zobrazte plán prvej zálohy zbierky a výslovne ju schváľte.
+Samotné naviazanie disku ani syntetický test nekopírujú skutočnú zbierku.
+Pri výbere disku sa použije nový súkromný podpriečinok `NUMIS-VIA-ZALOHA`.
 Stanica vytvorí nový súkromný `NVB-UUID` s presnou kópiou archívu a manifestom
 SHA-256. Existujúce dáta ani ACL nemení. Na primárnom disku vytvorí nový
 `NVR-UUID`, obnoví kópiu a overí všetky súbory aj API archívu.
@@ -46,8 +49,29 @@ Jedna overená záloha umožní najviac päť ďalších samostatne potvrdených
 Pred každým z nich sa znova overí disk, manifest, obnovená kópia a stav zbierky.
 Úplná kontrola NTFS a celej histórie môže trvať niekoľko minút; počas operácie
 neodpájajte disky a nespúšťajte súbežne iný importér zbierky.
-Po každej sérii vytvorte novú zálohu, aby obsahovala aj práve prijaté mince.
+Po schválení sa po každom úspešnom uložení mince automaticky vytvorí nová
+plná záloha a overí obnova; povolenie pokračovať sa obnoví až po jej úspechu.
+Ručná záloha používa ten istý schválený cieľ a rovnaké kontroly.
+Pri zlyhaní zálohy sa uložená minca nemaže ani neopakuje jej import. Povinnosť
+zálohy sa zapíše spolu s uložením mince; prežije reštart a blokuje ďalší import,
+kým neprejde ručná opakovaná záloha. Automatika platí pre zápisy cez túto stanicu
+počas jej behu; nejde o službu Windows ani sledovanie iných aplikácií.
 Záloha prázdnej zbierky dokazuje iba obnovu prázdnej zbierky.
+
+Identita cieľa zahŕňa GUID a sériové číslo zväzku, kapacitu a model, sériové
+číslo a PNP identifikátor fyzického disku. Číslo disku ani písmeno jednotky samy
+osebe nestačia. Identifikátory zostávajú v súkromnom lokálnom nastavení.
+Nejednoznačná identita, výmena disku, chýbajúci marker, málo miesta alebo zmena
+schváleného plánu zálohu zablokujú. Existujúci nesúkromný cieľ sa neopravuje.
+Nič sa nesynchronizuje deštruktívne a staršie zálohy sa automaticky nemažú.
+Aktuálny bezpečnostný limit jedného snapshotu je 4 GiB/10 000 súborov; väčší
+archív sa odmietne celý. Budúce streamovanie vyžaduje samostatnú implementáciu.
+
+Záloha obsahuje celý archív: originály, pracovné kópie, hlavičku zbierky,
+všetky verzie kariet, reporty, dokumenty, návrhy pasov a indexy. Databázový
+model tejto verzie tvoria tieto JSON súbory; externá SQL databáza sa nepoužíva.
+Nepotvrdené pracovné relácie a fotografie ponechané v telefóne nie sú
+archivovanými mincami a táto záloha ich nezahŕňa.
 
 ## Ručný režim z priečinka
 
@@ -98,6 +122,9 @@ diskov nahradená testovacím adaptérom. Produkčné UI taký vstup neprijíma.
 Súčasťou sú chyby prenosu, odpojenie, oneskorenie, opätovné spustenie, ručný
 import, chybná záloha, duplicity, prehliadačové obmedzenia a neistý import.
 Windows CI beží s Node 22 aj 24; Linux overuje prenosnú logiku.
+`node --test test/station-backup-policy.test.js` navyše overuje naviazanie
+disku, dve samostatné potvrdenia, syntetickú obnovu, automatický post-save
+backup a odpojenie disku tesne po uložení mince bez straty uložených dát.
 
 Lokálne pozorovania 2026-12-03: Samsung SM-C101 bol rozpoznaný cez WPD a
 inventár DCIM/Camera sa podarilo prečítať. Pred skúškou prenosu sa telefón

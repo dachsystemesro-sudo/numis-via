@@ -2,7 +2,14 @@
 <html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUMIS VIA – fotografická stanica</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 <main><h1>Fotografická stanica NUMIS VIA</h1><p>Súkromné lokálne spracovanie. Identita nepotvrdená. Ocenenie blokované.</p>
 <p>Najprv pripojte Samsung a nechajte jednu mincu na podložke. Historické fotografie sa automaticky nepreberajú. Čas príchodu cez MTP nedokazuje príslušnosť k minci.</p>
-<nav><button data-action="samsung">Pripojiť Samsung</button><button data-action="folder">Ručný režim – vybrať priečinok</button><button data-action="backup">Záloha a skúška obnovy na druhom disku</button></nav>
+<nav><button data-action="samsung">Pripojiť Samsung</button><button data-action="folder">Ručný režim – vybrať priečinok</button></nav>
+<details id="backup-panel" open><summary>Zálohovanie súkromnej zbierky</summary>
+<p id="backup-status" role="status"></p><p>Nové plné zálohy, bez mazania starších verzií. Po schválení sa každá uložená minca automaticky zálohuje a vykoná sa skúška obnovy. Pri chybe zostáva minca uložená, ďalší import sa zablokuje.</p>
+<nav><button data-action="backup-select">Vybrať záložný disk</button><button id="backup-inspect">Overiť zvolený disk</button><button data-action="backup-test">Syntetický test zálohy a obnovy</button></nav>
+<pre id="backup-observed"></pre><label><input id="disk-confirm" type="checkbox"> Potvrdzujem, že zobrazený model a kapacita patria správnemu záložnému disku.</label><button id="backup-configure">Naviazať tento disk</button>
+<nav><button id="backup-plan">Zobraziť plán prvej zálohy zbierky</button><button data-action="backup">Spustiť schválenú zálohu ručne</button></nav>
+<pre id="backup-plan-text"></pre><label><input id="backup-consent" type="checkbox"> Schvaľujem zobrazenú prvú zálohu skutočnej zbierky a automatické zálohy po každom uložení mince na tento disk.</label><button id="backup-approve">Schváliť a spustiť prvú zálohu zbierky</button>
+</details>
 <p id="status" role="status"></p><p id="error" role="alert"></p>
 <nav><button data-action="start">Nová minca</button><button data-action="end">Ukončiť fotografovanie mince</button><button id="folder-list">Vybrať existujúce fotografie z priečinka</button></nav>
 <section id="folder-items"></section><section id="photos" aria-label="Náhľady kandidátov"></section>

@@ -39,7 +39,13 @@ export function createStationServer(station,{token=randomBytes(32).toString('hex
     case '/api/end':result=await station.end();break;
     case '/api/quarantine':if(body.confirmed!==true)throw Error('quarantine_confirmation_required');result=await station.quarantine();break;
     case '/api/commit':result=await station.commit(body.ids,body.confirmed);break;
-    case '/api/backup':{const chosen=devices.deviceCall('choose-backup-parent');result=await station.backup(chosen.path);break;}
+    case '/api/backup-select':{const chosen=devices.deviceCall('choose-backup-parent');result=await station.suggestBackupTarget(path.join(chosen.path,'NUMIS-VIA-ZALOHA'));break;}
+    case '/api/backup-inspect':result=station.inspectBackup();break;
+    case '/api/backup-configure':result=await station.configureBackup(station.inspectBackup().parent,body.identity_sha256,body.confirmed);break;
+    case '/api/backup-test':result=await station.testBackup();break;
+    case '/api/backup-plan':result=station.backupApprovalPlan();break;
+    case '/api/backup-approve':result=await station.approveBackup(body.confirmed,body.plan_sha256);break;
+    case '/api/backup':result=await station.backup();break;
     default:throw Error('route_not_found');
    }
    res.setHeader('Content-Type','application/json');res.end(JSON.stringify({ok:true,result}));
@@ -56,7 +62,7 @@ export async function main(){
  // A second launcher cannot mutate the journal concurrently.
  let station;const proxy={view:()=>station.view(),get busy(){return station?.busy??true;},poll:()=>station.poll()};
  const app=createStationServer(proxy);await new Promise((resolve,reject)=>{app.server.once('error',reject);app.server.listen(47831,'127.0.0.1',resolve);});
- try{station=new PhotoStation(root,collection);for(const n of ['connect','start','end','quarantine','commit','backup','preview','existingFolderPhotos'])proxy[n]=(...args)=>station[n](...args);Object.defineProperty(proxy,'source',{get:()=>station.source});
+ try{station=new PhotoStation(root,collection);for(const n of ['connect','start','end','quarantine','commit','backup','preview','existingFolderPhotos','suggestBackupTarget','inspectBackup','configureBackup','testBackup','backupApprovalPlan','approveBackup'])proxy[n]=(...args)=>station[n](...args);Object.defineProperty(proxy,'source',{get:()=>station.source});
   try{await station.connect(samsungSource());}catch(e){console.log('Zdroj zatial nepripojeny: '+safeError(e));}
   console.log('NUMIS VIA: iba lokalna stanica. Okno nechajte otvorene. Ukoncenie: Ctrl+C.');
   const browser=spawn(path.join(process.env.SystemRoot,'explorer.exe'),[app.origin+'/#'+app.token],{shell:false,windowsHide:false,stdio:'ignore'});browser.on('error',()=>console.log('Prehliadac sa neotvoril. Zatvorte stanicu a spustite ju znova.'));

@@ -8,6 +8,7 @@ using System.Security.Cryptography;
 using System.Web.Script.Serialization;
 using Microsoft.Win32.SafeHandles;
 using System.Windows.Forms;
+using System.Management;
 
 // Read-only WPD adapter. Vtable order and PROPERTYKEYs follow Microsoft's
 // PortableDeviceApi.h / PortableDeviceTypes.h / PortableDevice.h. No device
@@ -87,7 +88,21 @@ public static class PhotoStationDevice {
  }
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern SafeFileHandle CreateFileW(string path,uint access,uint share,IntPtr sa,uint creation,uint flags,IntPtr template);
  [DllImport("kernel32.dll",SetLastError=true)]static extern bool DeviceIoControl(SafeFileHandle h,uint control,IntPtr input,uint inputSize,byte[] output,uint outputSize,out uint returned,IntPtr overlapped);
- static object Volume(string path){string root=Path.GetPathRoot(Path.GetFullPath(path));Need(root.Length==3&&root[1]==':',"local_volume_required");var disks=new List<uint>();using(var h=CreateFileW("\\\\.\\"+root.Substring(0,2),0,3,IntPtr.Zero,3,0,IntPtr.Zero)){Need(!h.IsInvalid,"volume_open_failed");byte[] b=new byte[4096];uint used;Need(DeviceIoControl(h,0x00560000,IntPtr.Zero,0,b,(uint)b.Length,out used,IntPtr.Zero),"volume_extents_unavailable");uint n=BitConverter.ToUInt32(b,0);Need(n>0&&n<=128&&used>=8+n*24,"volume_extents_invalid");for(int i=0;i<n;i++)disks.Add(BitConverter.ToUInt32(b,8+i*24));}return new {valid=true,disks=disks,filesystem=new DriveInfo(root).DriveFormat};}
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern bool GetVolumeNameForVolumeMountPointW(string root,StringBuilder name,uint size);
+ [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)]static extern bool GetVolumeInformationW(string root,StringBuilder label,uint labelSize,out uint serial,out uint maxComponent,out uint flags,StringBuilder filesystem,uint filesystemSize);
+ static object Volume(string path){
+  string root=Path.GetPathRoot(Path.GetFullPath(path));Need(root.Length==3&&root[1]==':',"local_volume_required");var disks=new List<uint>();
+  using(var h=CreateFileW("\\\\.\\"+root.Substring(0,2),0,3,IntPtr.Zero,3,0,IntPtr.Zero)){
+   Need(!h.IsInvalid,"volume_open_failed");byte[] b=new byte[4096];uint used;Need(DeviceIoControl(h,0x00560000,IntPtr.Zero,0,b,(uint)b.Length,out used,IntPtr.Zero),"volume_extents_unavailable");uint n=BitConverter.ToUInt32(b,0);Need(n>0&&n<=128&&used>=8+n*24,"volume_extents_invalid");for(int i=0;i<n;i++)disks.Add(BitConverter.ToUInt32(b,8+i*24));
+  }
+  var guid=new StringBuilder(128);Need(GetVolumeNameForVolumeMountPointW(root,guid,128),"volume_guid_unavailable");var label=new StringBuilder(261);var filesystem=new StringBuilder(64);uint serial,max,flags;
+  Need(GetVolumeInformationW(root,label,261,out serial,out max,out flags,filesystem,64),"volume_information_unavailable");
+  var physical=new List<Dictionary<string,object>>();var unique=new HashSet<uint>(disks);
+  try{foreach(uint number in unique){using(var search=new ManagementObjectSearcher("SELECT Index,Model,SerialNumber,PNPDeviceID,Size FROM Win32_DiskDrive WHERE Index="+number)){using(var rows=search.Get()){
+   foreach(ManagementObject row in rows){using(row){string deviceSerial=Convert.ToString(row["SerialNumber"]).Trim(),pnp=Convert.ToString(row["PNPDeviceID"]).Trim();physical.Add(new Dictionary<string,object>{{"number",number},{"model",Convert.ToString(row["Model"]).Trim()},{"serial",deviceSerial},{"pnp_id",pnp},{"size",Convert.ToUInt64(row["Size"])}});}}
+  }}}}catch(ManagementException){physical.Clear();}
+  var drive=new DriveInfo(root);return new {valid=true,disks=disks,filesystem=filesystem.ToString(),volume_guid=guid.ToString(),volume_serial=serial.ToString("x8"),label=label.ToString(),capacity=drive.TotalSize,free_bytes=drive.AvailableFreeSpace,physical=physical};
+ }
  [STAThread]static int Main(string[] args){Console.InputEncoding=new UTF8Encoding(false);Console.OutputEncoding=new UTF8Encoding(false);try{
   Need(args.Length>0,"station_command_required");object result;
   if(args[0]=="volume")result=Volume(args[1]);

@@ -27,6 +27,8 @@ export function backupAndRestore(collection,station,parent,{volume=p=>deviceCall
  outsideCode(parent);const originalVolume=volume(collection),stageVolume=volume(station),targetVolume=volume(parent);
  assertSecondDisk(originalVolume,targetVolume);assertSecondDisk(stageVolume,targetVolume);
  const snapshot=collectionSnapshot(collection),id=randomUUID(),backupRoot=path.join(parent,'NVB-'+id),backup=path.join(backupRoot,'archive'),restore=path.join(path.dirname(station),'NVR-'+id);
+ const required=snapshot.files.reduce((sum,f)=>sum+f.bytes,0)+256*1024*1024;
+ if(targetVolume.free_bytes!==undefined&&targetVolume.free_bytes<required||stageVolume.free_bytes!==undefined&&stageVolume.free_bytes<required)throw Error('backup_or_restore_space_insufficient');
  if(process.platform==='win32'&&snapshot.files.some(f=>path.join(backup,f.path).length>240||path.join(restore,f.path).length>240))throw Error('backup_path_too_long_choose_shorter_parent');
  createRoot(backupRoot);mkdirNew(backupRoot,'archive');copySnapshot(collection,backup,snapshot,{created:true});
  const manifest=Buffer.from(JSON.stringify({schema_version:'station-backup-manifest/1',...snapshot},null,2));writeNew(backupRoot,'manifest.json',manifest);

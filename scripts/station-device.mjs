@@ -3,18 +3,19 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {randomUUID} from 'node:crypto';
 import {REPO,noLinks,sha256,checkSource} from './collection-storage.mjs';
+const deviceSession=randomUUID();
 
 export function buildDevice(){
  if(process.platform!=='win32')throw Error('windows_required');
  const source=path.join(REPO,'native/PhotoStationDevice.cs'),hash=sha256(fs.readFileSync(source));
- const dir=path.join(REPO,'.local-runtime');noLinks(dir);if(!fs.existsSync(dir))fs.mkdirSync(dir);
- const exe=path.join(dir,'device-'+hash.slice(0,16)+'.exe'),manifest=exe+'.json';
+ const dir=path.join(REPO,'.local-runtime');noLinks(dir);fs.mkdirSync(dir,{recursive:true});noLinks(dir);
+ const exe=path.join(dir,'device-'+hash.slice(0,16)+'-'+deviceSession+'.exe'),manifest=exe+'.json';
  if(fs.existsSync(exe)||fs.existsSync(manifest)){
   noLinks(exe);noLinks(manifest);const m=JSON.parse(fs.readFileSync(manifest));
   if(m.source_sha256!==hash||m.executable_sha256!==sha256(fs.readFileSync(exe)))throw Error('device_helper_integrity');return exe;
  }
  const compiler=path.join(process.env.SystemRoot,'Microsoft.NET/Framework64/v4.0.30319/csc.exe'),temp=path.join(dir,'build-device-'+randomUUID()+'.exe');
- const r=spawnSync(compiler,['/nologo','/target:exe','/platform:x64','/optimize+','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/out:'+temp,source],{encoding:'utf8',windowsHide:true,timeout:30000});
+ const r=spawnSync(compiler,['/nologo','/target:exe','/platform:x64','/optimize+','/r:System.Windows.Forms.dll','/r:System.Web.Extensions.dll','/r:System.Management.dll','/out:'+temp,source],{encoding:'utf8',windowsHide:true,timeout:30000});
  if(r.error||r.status!==0)throw Error('device_build_failed');fs.copyFileSync(temp,exe,fs.constants.COPYFILE_EXCL);
  fs.writeFileSync(manifest,JSON.stringify({source_sha256:hash,executable_sha256:sha256(fs.readFileSync(exe)),authenticode_signed:false}),{flag:'wx'});return exe;
 }

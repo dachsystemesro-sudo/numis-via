@@ -35,7 +35,11 @@ test('SYNTHETIC one then five coins: exact backup, real decode/restore, five iso
  assert.equal(receipt.restore_verified,true);assert.equal(collectionSnapshot(receipt.restore).fingerprint,collectionSnapshot(f.collection).fingerprint);
  // Only test injection substitutes disk topology. All copying, ACL checking,
  // decoding, hashing and collection API calls above/below are real.
- f.station.volume=volume(f.parent,target);f.station.state.grant={receipt,remaining:5,expected:receipt.source_fingerprint};f.station.save('SYNTHETIC_TEST_VOLUME_RECEIPT');
+ f.station.volume=volume(f.parent,target);f.station.state.grant={receipt,remaining:5,expected:receipt.source_fingerprint};
+ // This scenario isolates the five-coin receipt limit. Managed target approval
+ // and automatic backups are exercised end-to-end in station-backup-policy.
+ // No UI or production configuration can inject this test-only state.
+ f.station.state.backup_config={approved:true,automatic:false,synthetic_test:{passed:true}};f.station.save('SYNTHETIC_TEST_VOLUME_RECEIPT');
  for(let i=12;i<17;i++)await f.station.commit(await session(f,src,i),true);
  const cards=listCollection(f.collection,{verifyAssets:true}).coins.map(x=>x.card);assert.equal(cards.length,6);assert.equal(new Set(cards.flatMap(c=>c.images.map(p=>p.original_sha256))).size,6);for(const c of cards){assert.equal(c.images.length,1);assert.equal(c.identity,null);assert.equal(c.valuation_allowed,false);}assert.equal(f.station.view().bulk_permit_remaining,0);
  const ids=await session(f,src,17);await assert.rejects(f.station.commit(ids,true),/second_disk_backup_restore_required/);
