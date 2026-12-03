@@ -1,0 +1,456 @@
+{
+  "schema_version": "photo-station-test-review/1",
+  "reviewed_at": "2026-12-03",
+  "historical_run": {
+    "total": 510,
+    "passed": 441,
+    "failed": 69
+  },
+  "raw_logs_published": false,
+  "group_counts": [
+    {
+      "file": "test/catalogue-workflow.test.js",
+      "failed": 6
+    },
+    {
+      "file": "test/pilot-assets.test.js",
+      "failed": 6
+    },
+    {
+      "file": "test/reference-source-audit.test.js",
+      "failed": 15
+    },
+    {
+      "file": "test/specimen-intake.test.js",
+      "failed": 35
+    },
+    {
+      "file": "test/specimen-local-prepare.test.js",
+      "failed": 1
+    },
+    {
+      "file": "test/windows-helper.test.js",
+      "failed": 4
+    },
+    {
+      "file": "test/windows-intake-diagnostics.test.js",
+      "failed": 2
+    }
+  ],
+  "failures": [
+    {
+      "test_file": "test/catalogue-workflow.test.js",
+      "test_name": "schedule on main publishes only catalogue files to a local bare remote",
+      "cause": "bash_unavailable",
+      "impact": "unrelated_catalogue_publication"
+    },
+    {
+      "test_file": "test/catalogue-workflow.test.js",
+      "test_name": "workflow_dispatch on main publishes only catalogue files to a local bare remote",
+      "cause": "bash_unavailable",
+      "impact": "unrelated_catalogue_publication"
+    },
+    {
+      "test_file": "test/catalogue-workflow.test.js",
+      "test_name": "push on main publishes only catalogue files to a local bare remote",
+      "cause": "bash_unavailable",
+      "impact": "unrelated_catalogue_publication"
+    },
+    {
+      "test_file": "test/catalogue-workflow.test.js",
+      "test_name": "failed validation after rebase cannot push the import",
+      "cause": "bash_unavailable",
+      "impact": "unrelated_catalogue_publication"
+    },
+    {
+      "test_file": "test/catalogue-workflow.test.js",
+      "test_name": "no-op import does not create or push a commit",
+      "cause": "bash_unavailable",
+      "impact": "unrelated_catalogue_publication"
+    },
+    {
+      "test_file": "test/catalogue-workflow.test.js",
+      "test_name": "concurrent main changes are preserved by a successful import rebase",
+      "cause": "bash_unavailable",
+      "impact": "unrelated_catalogue_publication"
+    },
+    {
+      "test_file": "test/pilot-assets.test.js",
+      "test_name": "full decode of abstract synthetic pixels validates files without measuring photo accuracy",
+      "cause": "posix_private_file_or_symlink_unavailable",
+      "impact": "blocks_benchmark_not_native_archive"
+    },
+    {
+      "test_file": "test/pilot-assets.test.js",
+      "test_name": "symlink cannot escape private dataset storage",
+      "cause": "symlink_privilege_unavailable",
+      "impact": "blocks_benchmark_not_native_archive"
+    },
+    {
+      "test_file": "test/pilot-assets.test.js",
+      "test_name": "asset changed after preflight is not sent",
+      "cause": "posix_private_file_or_symlink_unavailable",
+      "impact": "blocks_benchmark_not_native_archive"
+    },
+    {
+      "test_file": "test/pilot-assets.test.js",
+      "test_name": "collector sends only images and measurements; synthetic transport never produces real acceptance",
+      "cause": "posix_private_file_or_symlink_unavailable",
+      "impact": "blocks_benchmark_not_native_archive"
+    },
+    {
+      "test_file": "test/pilot-assets.test.js",
+      "test_name": "CLI validates synthetic files but cannot execute them or overwrite existing evidence",
+      "cause": "posix_private_file_or_symlink_unavailable",
+      "impact": "blocks_benchmark_not_native_archive"
+    },
+    {
+      "test_file": "test/pilot-assets.test.js",
+      "test_name": "offline evaluator and readiness audit never promote a decoded synthetic run",
+      "cause": "posix_private_file_or_symlink_unavailable",
+      "impact": "blocks_benchmark_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "private retrieval archives exact bytes, detects changes and never publishes content",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports invalid_link without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports invalid_link without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports redirect_review_required without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports access_restricted without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports access_restricted without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports transport_failure without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports challenge_or_login without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports content_review_required without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports unsupported_content without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports content_review_required without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports invalid_size without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "source probe reports http_failure without archiving or retrying",
+      "cause": "windows_source_vault_unsupported_or_symlink_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "public permissions and symlink vaults are forbidden",
+      "cause": "symlink_privilege_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/reference-source-audit.test.js",
+      "test_name": "archive symlinks and relaxed file permissions fail integrity checks",
+      "cause": "symlink_privilege_unavailable",
+      "impact": "blocks_reference_retrieval_not_native_archive"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "initialization makes a private fresh vault with empty measurements and pending reviews",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "lossless working copies strip EXIF while originals retain exact bytes",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "corrupt last image rejects the entire import without accepting a partial intake",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "different encodings of duplicate pixels are rejected",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "previously imported images cannot be imported a second time",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "a lock is respected without deleting somebody else’s import lock",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "prepare enumerates real incoming files but leaves roles, times and human attestations empty",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "archive integrity detects modified originals and manifests",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "capture evidence cannot be silently substituted after import",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "even a structurally complete synthetic dossier cannot approve reference or valuation",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_measurement",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for nominal_substitution",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for physical_contradiction",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for expert_measurement_disagrees",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for forged_verified_state",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_uncertainty",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_calibration",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_signature",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for same_reviewer",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for same_signature_file",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for conflicting_experts",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for contradictory_third_expert",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for wrong_year",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for outstanding_conflict",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_final_decision",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_rights",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_original_source",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for six_model_images",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for missing_model_detail",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for oversized_model_payload",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for wrong_model_side_order",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for changed_measurement_after_signature",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "dossier stays blocked for forged_signature_digest",
+      "cause": "fixture_unavailable_after_blocked_initialization",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "public archive permissions are rejected on the actual OS",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-intake.test.js",
+      "test_name": "a hard-linked incoming file is rejected on the actual OS",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_intake_unavailable_requires_native_replacement"
+    },
+    {
+      "test_file": "test/specimen-local-prepare.test.js",
+      "test_name": "six synthetic images copy exactly without changing sources or asserting facts",
+      "cause": "powershell_script_security_block",
+      "impact": "legacy_preparation_unavailable"
+    },
+    {
+      "test_file": "test/windows-helper.test.js",
+      "test_name": "downloadable ZIP matches every public source byte and contains no photographs",
+      "cause": "python_unavailable",
+      "impact": "packaged_helper_checks_require_ci"
+    },
+    {
+      "test_file": "test/windows-helper.test.js",
+      "test_name": "packaged checksum preflight rejects changed code before loading the helper",
+      "cause": "python_unavailable",
+      "impact": "packaged_helper_checks_require_ci"
+    },
+    {
+      "test_file": "test/windows-helper.test.js",
+      "test_name": "operator preview names all possible code changes and private outputs",
+      "cause": "python_unavailable",
+      "impact": "packaged_helper_checks_require_ci"
+    },
+    {
+      "test_file": "test/windows-helper.test.js",
+      "test_name": "packaged assistant performs the native Windows flow on a frozen PR #25 synthetic project",
+      "cause": "python_unavailable",
+      "impact": "packaged_helper_checks_require_ci"
+    },
+    {
+      "test_file": "test/windows-intake-diagnostics.test.js",
+      "test_name": "actual OS diagnostic and helper Check never create the proposed archive",
+      "cause": "legacy_test_assumes_helper_started",
+      "impact": "legacy_diagnostic_expectation_not_native_storage"
+    },
+    {
+      "test_file": "test/windows-intake-diagnostics.test.js",
+      "test_name": "standalone CLI reports local OS truth without printing its target path",
+      "cause": "legacy_test_assumes_helper_started",
+      "impact": "legacy_diagnostic_expectation_not_native_storage"
+    }
+  ]
+}

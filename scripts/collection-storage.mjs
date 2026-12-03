@@ -5,6 +5,9 @@ import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
 export const REPO=fileURLToPath(new URL('../',import.meta.url));
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
+// Synchronous calls within this process share one integrity-checked build.
+// Separate Node processes never publish an executable/manifest pair together.
+const nativeSession=randomUUID();
 export function noLinks(target){
  let p=path.resolve(target);
  while(true){if(fs.existsSync(p)){const s=fs.lstatSync(p);if(s.isSymbolicLink()||s.isFile()&&s.nlink!==1)throw Error('storage_link_forbidden');}const next=path.dirname(p);if(next===p)break;p=next;}
@@ -12,8 +15,8 @@ export function noLinks(target){
 export function buildNative(){
  if(process.platform!=='win32')throw Error('windows_required');
  const source=path.join(REPO,'native/CollectionStorage.cs'),sourceHash=sha256(fs.readFileSync(source));
- const dir=path.join(REPO,'.local-runtime');noLinks(dir);if(!fs.existsSync(dir))fs.mkdirSync(dir);
- const exe=path.join(dir,'collection-'+sourceHash.slice(0,16)+'.exe'),manifest=exe+'.json';
+ const dir=path.join(REPO,'.local-runtime');noLinks(dir);fs.mkdirSync(dir,{recursive:true});noLinks(dir);
+ const exe=path.join(dir,'collection-'+sourceHash.slice(0,16)+'-'+nativeSession+'.exe'),manifest=exe+'.json';
  if(fs.existsSync(exe)||fs.existsSync(manifest)){
   noLinks(exe);noLinks(manifest);const m=JSON.parse(fs.readFileSync(manifest));
   if(m.source_sha256!==sourceHash||sha256(fs.readFileSync(exe))!==m.executable_sha256)throw Error('native_integrity_failed');return exe;
