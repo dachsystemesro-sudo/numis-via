@@ -1,5 +1,5 @@
 import sharp from 'sharp';
-import {thresholdImage,normalizedGlyph,glyphSimilarity,components} from './geometry.mjs';
+import {thresholdImage,normalizedGlyph,glyphSimilarity,collectComponents} from './geometry.mjs';
 import {loadFont,renderText} from './font-render.mjs';
 
 // Separate non-learned algorithm. Never receives Tesseract's predicted text.
@@ -32,9 +32,11 @@ export function readGlyphs(gray,width,height,templates,polarity='dark_on_light')
 
 // Localization is also independent: connected components -> lines -> gaps.
 // No primary OCR regions, words, candidate years or expected answers enter here.
-export function scanGlyphs(gray,width,height,templates,polarity){
+export function inspectGlyphs(gray,width,height,templates,polarity){
  const {threshold}=thresholdImage(gray,width,height),bits=Uint8Array.from(gray,v=>polarity==='dark_on_light'?Number(v<=threshold):Number(v>threshold));
- const chars=components(bits,width,height).filter(c=>c.height>=10&&c.width>=2&&c.height<height*.6&&c.width<width*.3&&c.area<width*height*.08);
+ const scan=collectComponents(bits,width,height,{accept:c=>c.height>=10&&c.width>=2&&c.height<height*.6&&c.width<width*.3&&c.area<width*height*.08});
+ if(scan.status!=='complete')return {status:scan.status,reason:scan.reason,words:[],segmentation:scan.stats};
+ const chars=scan.items;
  const lines=[];
  for(const char of chars.sort((a,b)=>a.y-b.y||a.x-b.x)){
   const cy=char.y+char.height/2;let line=lines.find(l=>Math.abs(l.cy-cy)<Math.max(l.height,char.height)*.35);
@@ -44,11 +46,15 @@ export function scanGlyphs(gray,width,height,templates,polarity){
  for(const line of lines){let group=[];for(const c of line.chars.sort((a,b)=>a.x-b.x)){
   const last=group.at(-1);if(last&&c.x-last.x-last.width>Math.max(c.height,last.height)*.32){groups.push(group);group=[];}group.push(c);
  }if(group.length)groups.push(group);}
- return groups.slice(0,128).map(group=>{
+ if(groups.length>128)return {status:'incomplete',reason:'image_glyph_group_limit',words:[],segmentation:scan.stats};
+ const words=groups.map(group=>{
   const x=Math.min(...group.map(c=>c.x)),y=Math.min(...group.map(c=>c.y)),right=Math.max(...group.map(c=>c.x+c.width)),bottom=Math.max(...group.map(c=>c.y+c.height));
   const w=right-x,h=bottom-y,crop=new Uint8Array(w*h);for(let yy=0;yy<h;yy++)crop.set(gray.subarray((y+yy)*width+x,(y+yy)*width+x+w),yy*w);
   return {...readGlyphs(crop,w,h,templates,polarity),box:{x,y,width:w,height:h},region:[x/width,y/height,w/width,h/height]};
- });
+ });return {status:'complete',reason:null,words,segmentation:scan.stats};
+}
+export function scanGlyphs(gray,width,height,templates,polarity){
+ const result=inspectGlyphs(gray,width,height,templates,polarity);if(result.status!=='complete')throw Error(result.reason);return result.words;
 }
 export function overlap(a,b){
  const intersect=Math.max(0,Math.min(a.x+a.width,b.x+b.width)-Math.max(a.x,b.x))*Math.max(0,Math.min(a.y+a.height,b.y+b.height)-Math.max(a.y,b.y));

@@ -1,7 +1,7 @@
 name: Offline CoinPrint prototype
 on:
   pull_request:
-    branches: [main, feat/coinprint-collection-card-20261207]
+    branches: [main, feat/coinprint-collection-card-20261207, feat/offline-coinprint-ocr-20261207]
   workflow_dispatch:
 permissions:
   contents: read
@@ -47,5 +47,5 @@ jobs:
       - name: Actual offline OCR, independent glyphs, adversarial fixtures and loopback API
         env:
           NUMIS_OCR_INTEGRATION: '1'
-        run: node --test test/offline-coinprint.test.js test/offline-reference-followup.test.js
+        run: node --test test/offline-coinprint.test.js test/offline-reference-followup.test.js test/component-isolation.test.js test/local-coinprint.test.js
       - run: npm run sources:check
