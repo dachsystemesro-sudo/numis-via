@@ -6,6 +6,8 @@ import {parseTsv,summarize} from '../offline-recognition/observations.mjs';
 import {thresholdImage,shapeCandidates,imageQuality} from '../offline-recognition/geometry.mjs';
 import {overlap} from '../offline-recognition/glyph-verifier.mjs';
 import {analyzePhoto} from '../offline-recognition/analyze.mjs';
+import {rejectAnimatedPng} from '../offline-recognition/image-container.mjs';
+import {makeAnimatedPng} from '../offline-recognition/fixtures.mjs';
 const quality={usable:true};
 const word=(text,x=10,y=10,verifier=text)=>({text,score:95,status:'tentative',box:{x,y,width:text.length*20,height:50},region:[x/1000,y/1000,text.length*.02,.05],verifier:{text:verifier}});
 const clear=()=>[word('SLOVENSKO',10,10),word('2020',10,100),word('1',10,200),word('CENT',70,200),word('MK',10,300)];
@@ -53,6 +55,10 @@ test('low quality returns uncertainty even when mock OCRs agree',()=>{
 test('blank image has no semantic symbols or usable quality',()=>{
  const gray=new Uint8Array(100*100).fill(255),q=imageQuality(gray,100,100),b=thresholdImage(gray,100,100);assert.equal(q.usable,false);assert.deepEqual(shapeCandidates(b.bits,100,100),[]);blocked(summarize([],[],q));
 });
+test('container guard rejects hidden APNG frames even when static metadata omits them',async()=>{
+ const sharp=(await import('sharp')).default,apng=makeAnimatedPng(),meta=await sharp(apng).metadata();assert.equal(meta.format,'png');assert.equal(meta.width,32);assert.throws(()=>rejectAnimatedPng(apng),/image_animated_forbidden/);
+ const staticPng=await sharp({create:{width:32,height:32,channels:3,background:'white'}}).png().toBuffer();assert.doesNotThrow(()=>rejectAnimatedPng(staticPng));assert.throws(()=>rejectAnimatedPng(staticPng.subarray(0,staticPng.length-5)),/image_png_container_invalid/);
+});
 test('component geometry is position only; no mint, coat of arms or motif guess',()=>{
  const bits=new Uint8Array(100*100);for(let y=20;y<40;y++)for(let x=30;x<50;x++)bits[y*100+x]=1;
  const [s]=shapeCandidates(bits,100,100);assert.equal(s.semantic_identity,null);assert.equal(s.status,'unverified_geometry');assert.deepEqual(s.region,[.3,.2,.2,.2]);
@@ -88,6 +94,8 @@ test('decoder rejects damaged, non-image, truncated, animated and excessive pixe
  const sharp=(await import('sharp')).default,{makeFixture}=await import('../offline-recognition/fixtures.mjs'),png=await makeFixture('clear');
  for(const bytes of [Buffer.from('not an image'),Buffer.from('<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200"/>'),png.subarray(0,png.length/2),await sharp({create:{width:5001,height:5000,channels:3,background:'white'}}).png().toBuffer()])await assert.rejects(analyzePhoto(bytes));
  const animated=Buffer.from('R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7','base64');await assert.rejects(analyzePhoto(animated),/image_format_or_dimensions/);
+ await assert.rejects(analyzePhoto(makeAnimatedPng()),/image_animated_forbidden/);
+ const pixels=Buffer.alloc(32*64*3,255);pixels.fill(0,32*32*3);const webp=await sharp(pixels,{raw:{width:32,height:64,channels:3,pageHeight:32}}).webp({loop:0,delay:[100,100]}).toBuffer();assert.equal((await sharp(webp).metadata()).pages,2);await assert.rejects(analyzePhoto(webp),/image_format_or_dimensions/);
 });
 test('loopback demo has token/origin checks, bounded inputs and actual analysis',{skip:!integration,timeout:90000},async t=>{
  const {startDemo}=await import('../scripts/offline-coinprint-demo.mjs');const d=await startDemo({port:0});t.after(()=>new Promise(r=>d.server.close(r)));const origin='http://127.0.0.1:'+d.port,headers={'X-Numis-Token':d.token,'Content-Type':'application/json','Origin':origin};

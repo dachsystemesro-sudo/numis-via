@@ -6,6 +6,7 @@ import {verifyAssets,verifyProviderFiles,sha256} from './asset-integrity.mjs';
 import {thresholdImage,imageQuality,shapeCandidates} from './geometry.mjs';
 import {makeTemplates,scanGlyphs,overlap} from './glyph-verifier.mjs';
 import {parseTsv,summarize} from './observations.mjs';
+import {rejectAnimatedPng} from './image-container.mjs';
 
 sharp.cache(false);sharp.concurrency(1);
 const require=createRequire(import.meta.url);
@@ -14,6 +15,7 @@ try{
  let input='';for await(const chunk of process.stdin){input+=chunk;if(input.length>15*1024*1024)throw Error('image_byte_limit');}
  const request=JSON.parse(input);if(Object.keys(request).some(k=>k!=='image_base64')||typeof request.image_base64!=='string'||request.image_base64.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(request.image_base64))throw Error('image_bytes_required');
  const original=Buffer.from(request.image_base64,'base64');if(!original.length||original.length>10*1024*1024)throw Error('image_byte_limit');
+ rejectAnimatedPng(original);
  const files=verifyAssets(),provider=verifyProviderFiles();
  const options={limitInputPixels:25_000_000,failOn:'warning',animated:false};
  const meta=await sharp(original,options).metadata();if(!['jpeg','png','webp'].includes(meta.format)||(meta.pages??1)!==1||meta.width<24||meta.height<24)throw Error('image_format_or_dimensions');

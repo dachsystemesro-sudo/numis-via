@@ -50,7 +50,7 @@ Setup sťahuje iba štyri manifestom určené malé súbory z pripnutých ofici�
 
 ## Izolácia a limity
 
-- Obrázok najviac 10 MiB / 25 miliónov vstupných pixelov, jeden statický záber; pracovná plocha najviac 1600 × 1600. SVG/PDF/URL/videá nie sú obrazovým vstupným API.
+- Obrázok najviac 10 MiB / 25 miliónov vstupných pixelov, jeden statický záber; pracovná plocha najviac 1600 × 1600. APNG sa odmietne kontrolou PNG chunkov ešte pred OCR, pretože statický dekóder môže zamlčať ďalšie rámce. Viacrámcový WebP sa odmietne podľa počtu strán. Obe situácie majú skutočné viacrámcové syntetické fixture. SVG/PDF/URL/videá nie sú obrazovým vstupným API.
 - Samostatný proces, časový limit 60 sekúnd, 384 MiB limit JS heapu, obmedzený vstup a výstup; sharp cache vypnutá a concurrency 1. Heap limit nie je OS limitom celej natívnej/WASM pamäte ani plnohodnotným sandboxom.
 - Obrazové výrezy sú len odvodeniny; majú spoločný zdrojový SHA. Súradnice patria orientovanému pracovnému obrazu, nie pôvodným neotočeným pixelom.
 - Aplikačný transport guard blokuje fetch/HTTP/TLS/socket/UDP vo výpočtovom procese aj OCR workeri. Nie je to firewall ani ochrana proti ľubovoľnému škodlivému natívnemu kódu. OS ochrany sa nemenia. Kontrolovaný engine používa lokálny model, žiadny CDN/cache download.
