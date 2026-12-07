@@ -1,0 +1,6 @@
+# Evidence and toolchain hashes are computed over exact bytes on every OS.
+* text=auto eol=lf
+*.zip -text
+*.png -text
+*.jpg -text
+*.ico -text

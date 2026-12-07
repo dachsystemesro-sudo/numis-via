@@ -6,6 +6,7 @@ import {pathToFileURL} from 'node:url';
 import sharp from 'sharp';
 import {decodePhoto} from './specimen-intake.mjs';
 import {sha256,checkPrivate,createRoot,outsideCode,inside,readPrivate,writeNew,mkdirNew,checkSource} from './collection-storage.mjs';
+import {ORIGINAL_PHOTO_BYTES,WORKING_PHOTO_BYTES,PHOTO_BATCH_BYTES} from './collection-resource-limits.mjs';
 
 const json=x=>Buffer.from(JSON.stringify(x,null,2)+'\n');
 const now=()=>new Date().toISOString();
@@ -28,7 +29,7 @@ function assertPrivateCard(card){
  if(card?.schema_version!=='private-collection-card/1'||!idOK(card.coin_id)||!Number.isSafeInteger(card.revision)||card.revision<1||card.archive_status!=='archived'||card.identity!==null||card.valuation_allowed!==false||card.valuation_status!=='valuation_blocked'||!['unidentified','provisional_identity'].includes(card.identification_status)||card.passport?.ready_for_issue!==false)throw Error('card_security_state_invalid');
  if(!bounded(card.title,200)||!bounded(card.notes)||!Array.isArray(card.images)||card.images.length>300||!Array.isArray(card.evidence_documents))throw Error('card_structure_invalid');
  if(card.identification_status!==(card.identity_proposal?'provisional_identity':'unidentified'))throw Error('card_identity_state_invalid');
- if(card.images.some(p=>!/^IMG-[0-9a-f]{64}$/.test(p.id)||!hashOK(p.original_sha256)||!hashOK(p.pixel_sha256)||!hashOK(p.working_sha256)||p.processing_version!==PROCESSING_VERSION||!Array.isArray(p.roles)||p.roles.some(r=>!PHOTO_ROLES.includes(r))))throw Error('card_photo_invalid');
+ if(card.images.some(p=>!/^IMG-[0-9a-f]{64}$/.test(p.id)||!hashOK(p.original_sha256)||!hashOK(p.pixel_sha256)||!hashOK(p.working_sha256)||p.processing_version!==PROCESSING_VERSION||!Array.isArray(p.roles)||p.roles.some(r=>!PHOTO_ROLES.includes(r))||p.readability!==undefined&&!['not_reviewed','readable','unreadable'].includes(p.readability)))throw Error('card_photo_invalid');
  if(new Set(card.images.map(p=>p.id)).size!==card.images.length)throw Error('card_duplicate_photo');
  if(!['not_ready','ready_for_pass_review'].includes(card.passport.status))throw Error('card_passport_state_invalid');
 }
@@ -48,7 +49,7 @@ export function readCoin(value,id,{verifyAssets=true}={}){
   if(JSON.stringify(card.passport)!==JSON.stringify(readiness(card)))throw Error('passport_readiness_tampered');
  }
  if(verifyAssets){
-  for(const p of current.images){for(const [file,digest] of [[p.original,p.original_sha256],[p.working,p.working_sha256]]){if(!file.startsWith(rel+'/originals/')&&!file.startsWith(rel+'/working/'))throw Error('asset_coin_binding_invalid');if(sha256(readPrivate(root,file,12*1024*1024))!==digest)throw Error('asset_integrity_failed');}}
+  for(const p of current.images){for(const [file,digest,limit] of [[p.original,p.original_sha256,ORIGINAL_PHOTO_BYTES],[p.working,p.working_sha256,WORKING_PHOTO_BYTES]]){if(!file.startsWith(rel+'/originals/')&&!file.startsWith(rel+'/working/'))throw Error('asset_coin_binding_invalid');if(sha256(readPrivate(root,file,limit))!==digest)throw Error('asset_integrity_failed');}}
   for(const d of current.evidence_documents){if(!d.path.startsWith(rel+'/documents/')||sha256(readPrivate(root,d.path,10*1024*1024))!==d.sha256)throw Error('document_integrity_failed');}
  }
  if(!current.technical_report||sha256(readPrivate(root,current.technical_report.path))!==current.technical_report.sha256)throw Error('technical_report_integrity_failed');
@@ -84,13 +85,16 @@ function safePatch(card,patch){
  }
  for(const key of ['provenance','rights','measurements'])if(Object.hasOwn(patch,key)){
   if(!plain(patch[key])||Object.keys(patch[key]).some(k=>!Object.hasOwn(card[key],k)))throw Error('metadata_field_forbidden');
+  if(key==='measurements'&&Object.values(patch[key]).some(m=>!plain(m)||Object.keys(m).some(k=>!['readings','uncertainty'].includes(k))||!Array.isArray(m.readings)||m.readings.length>50||m.readings.some(v=>!Number.isFinite(v)||v<=0)||m.uncertainty!==null&&(!Number.isFinite(m.uncertainty)||m.uncertainty<0)))throw Error('measurements_invalid');
   if(key!=='measurements'&&Object.values(patch[key]).some(v=>v!==null&&typeof v!=='boolean'&&!bounded(v,500)))throw Error('metadata_value_invalid');
   next[key]={...next[key],...patch[key]};
  }
  if(patch.photo_annotations){if(!Array.isArray(patch.photo_annotations))throw Error('photo_annotations_invalid');
-  for(const a of patch.photo_annotations){const p=next.images.find(p=>p.id===a.id);if(!p||Object.keys(a).some(k=>!['id','roles','captured_at'].includes(k))||!Array.isArray(a.roles)||new Set(a.roles).size!==a.roles.length||a.roles.some(r=>!PHOTO_ROLES.includes(r)))throw Error('photo_annotations_invalid');
+  for(const a of patch.photo_annotations){const p=next.images.find(p=>p.id===a.id);if(!p||Object.keys(a).some(k=>!['id','roles','captured_at','readability'].includes(k))||!Array.isArray(a.roles)||new Set(a.roles).size!==a.roles.length||a.roles.some(r=>!PHOTO_ROLES.includes(r)))throw Error('photo_annotations_invalid');
    const full=a.roles.some(r=>['national_full','common_full','obverse_full','reverse_full'].includes(r));if(full&&a.roles.length!==1)throw Error('whole_side_is_not_macro');
-   if(a.captured_at!==null&&(!/^\d{4}-\d{2}-\d{2}T/.test(a.captured_at)||!Number.isFinite(Date.parse(a.captured_at))||Date.parse(a.captured_at)>Date.now()))throw Error('capture_time_invalid');p.roles=a.roles;p.captured_at=a.captured_at;
+   if(a.captured_at!==null&&(!/^\d{4}-\d{2}-\d{2}T/.test(a.captured_at)||!Number.isFinite(Date.parse(a.captured_at))||Date.parse(a.captured_at)>Date.now()))throw Error('capture_time_invalid');
+   if(a.readability!==undefined&&!['not_reviewed','readable','unreadable'].includes(a.readability))throw Error('photo_readability_invalid');
+   p.roles=a.roles;p.captured_at=a.captured_at;if(a.readability!==undefined)p.readability=a.readability;
   }
  }
  next.identification_status=next.identity_proposal?'provisional_identity':'unidentified';next.passport=readiness(next);return next;
@@ -106,30 +110,33 @@ function commitCard(root,card,previous,report){
 export async function addPhotos(value,filenames,{coin_id=null,decode=decodePhoto}={}){
  const {root,header}=openCollection(value);if(!Array.isArray(filenames)||filenames.length<1||filenames.length>30)throw Error('select_one_to_thirty_photos');
  const current=coin_id?readCoin(root,coin_id):null,card=current?structuredClone(current.card):cardTemplate(header.collection_id),all=listCollection(root),other=new Set(all.coins.filter(c=>c.card.coin_id!==coin_id).flatMap(c=>c.card.images.map(p=>p.original_sha256)));
+ const otherPixels=new Set(all.coins.filter(c=>c.card.coin_id!==coin_id).flatMap(c=>c.card.images.map(p=>p.pixel_sha256)));
  const existing=new Map(card.images.map(p=>[p.original_sha256,p])),pixels=new Set(card.images.map(p=>p.pixel_sha256)),staged=[],seen=new Set();let reused=0,totalBytes=0;
  for(const filename of filenames){
   const source=checkSource(filename),hash=sha256(source.bytes);if(other.has(hash))throw Error('photo_attached_to_other_coin');if(seen.has(hash)){reused++;continue;}seen.add(hash);
   if(existing.has(hash)){reused++;continue;}
   const ext=path.extname(filename).toLowerCase();if(!['.jpg','.jpeg','.png','.webp'].includes(ext))throw Error('photo_format_invalid');
-  const p=await decode(source.bytes,'source'+ext);if(pixels.has(p.pixel_sha256))throw Error('duplicate_pixels_different_file');pixels.add(p.pixel_sha256);
-  if(p.working.length>12*1024*1024)throw Error('working_copy_resource_limit');totalBytes+=source.bytes.length+p.working.length;if(totalBytes>128*1024*1024)throw Error('batch_resource_limit');
+  const p=await decode(source.bytes,'source'+ext);if(otherPixels.has(p.pixel_sha256))throw Error('photo_pixels_attached_to_other_coin');if(pixels.has(p.pixel_sha256))throw Error('duplicate_pixels_different_file');pixels.add(p.pixel_sha256);
+  if(p.working.length>WORKING_PHOTO_BYTES)throw Error('working_copy_resource_limit');totalBytes+=source.bytes.length+p.working.length;if(totalBytes>PHOTO_BATCH_BYTES)throw Error('batch_resource_limit');
   staged.push({filename,source,decoded:p,ext});
  }
  if(!staged.length&&current)return {coin_id,revision:card.revision,images:card.images.length,new_images:0,reused,decoded:0,unchanged:true,...flags};
  if(!staged.length)throw Error('no_new_photos');
+ if(card.images.length+staged.length>300)throw Error('coin_photo_limit');
  const id=card.coin_id,rel=coinRel(id);
  if(!current){mkdirNew(root,rel);for(const n of ['originals','working','cards','reports','documents','passport-review'])mkdirNew(root,rel+'/'+n);}
  for(const item of staged){
   const {decoded:p,source,filename,ext}=item,original=rel+'/originals/'+p.original_sha256+ext,working=rel+'/working/'+p.pixel_sha256+'.png';
   writeNew(root,original,source.bytes);writeNew(root,working,p.working);
   const after=checkSource(filename);if(sha256(after.bytes)!==p.original_sha256||after.mtime!==source.mtime||after.ctime!==source.ctime)throw Error('source_changed_after_copy');
-  if(sha256(readPrivate(root,original,10*1024*1024))!==p.original_sha256||sha256(readPrivate(root,working,12*1024*1024))!==p.working_sha256)throw Error('copied_image_hash_mismatch');
+  if(sha256(readPrivate(root,original,ORIGINAL_PHOTO_BYTES))!==p.original_sha256||sha256(readPrivate(root,working,WORKING_PHOTO_BYTES))!==p.working_sha256)throw Error('copied_image_hash_mismatch');
   card.images.push({id:'IMG-'+p.original_sha256,source_filename:path.basename(filename),original,original_sha256:p.original_sha256,working,working_sha256:p.working_sha256,pixel_sha256:p.pixel_sha256,width:p.width,height:p.height,bytes:source.bytes.length,captured_at:null,roles:[],processing_version:PROCESSING_VERSION,processing:{decoder_sha256:sha256(Buffer.from(decodePhoto.toString())),sharp_version:sharp.versions.sharp,vips_version:sharp.versions.vips}});
  }
  if(current){card.revision++;card.previous_card_sha256=current.card_sha256;}
  const result=commitCard(root,card,current?.card_sha256,{schema_version:'collection-technical/1',operation:'archive_photos',recorded_at:now(),new_images:staged.length,reused,decoded:staged.length,source_sha256_mtime_ctime_preserved:true,originals_byte_identical:true,working_metadata_removed:true,photos:card.images.map(p=>({id:p.id,original_sha256:p.original_sha256,pixel_sha256:p.pixel_sha256,working_sha256:p.working_sha256,width:p.width,height:p.height})),...flags});
  return {...result,new_images:staged.length,reused,decoded:staged.length};
 }
+export function validateCoinPatch(card,patch){return safePatch(card,patch);}
 export function reviseCoin(value,id,patch){const {root}=openCollection(value),old=readCoin(root,id),card=safePatch(old.card,patch);card.revision++;card.previous_card_sha256=old.card_sha256;return commitCard(root,card,old.card_sha256,{schema_version:'collection-technical/1',operation:'metadata_revision',recorded_at:now(),previous_report:old.card.technical_report,photos_redecoded:0,asset_integrity_verified:true,...flags});}
 export function addDocument(value,id,filename,{kind='supporting_document'}={}){
  if(!['supporting_document','calibration','rights','expert_report','provenance'].includes(kind))throw Error('document_kind_invalid');const {root}=openCollection(value),old=readCoin(root,id),source=checkSource(filename),hash=sha256(source.bytes);

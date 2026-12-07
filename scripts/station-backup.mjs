@@ -4,13 +4,14 @@ import {randomUUID} from 'node:crypto';
 import {checkPrivate,createRoot,mkdirNew,readPrivate,writeNew,sha256,outsideCode} from './collection-storage.mjs';
 import {listCollection,openCollection} from './private-collection.mjs';
 import {deviceCall} from './station-device.mjs';
+import {PRIVATE_FILE_BYTES} from './collection-resource-limits.mjs';
 
 export function collectionSnapshot(root,{audit=true}={}){
  openCollection(root);if(audit&&listCollection(root,{verifyAssets:true}).incomplete.length)throw Error('incomplete_collection_blocks_backup');
  const dirs=[],files=[];let total=0;
  function walk(rel=''){const full=rel?path.join(root,rel):root;checkPrivate(full,{root:true});for(const name of fs.readdirSync(full).sort()){
   if(name.includes('\\')||name.includes(':'))throw Error('backup_name_invalid');const r=rel?rel+'/'+name:name,p=path.join(root,r),s=fs.lstatSync(p);
-  if(s.isDirectory()){dirs.push(r);walk(r);}else{if(!s.isFile()||s.nlink!==1)throw Error('backup_type_or_link_invalid');const b=readPrivate(root,r,14*1024*1024);total+=b.length;if(total>4*1024*1024*1024||files.length>=10000)throw Error('backup_resource_limit');files.push({path:r,bytes:b.length,sha256:sha256(b)});}
+  if(s.isDirectory()){dirs.push(r);walk(r);}else{if(!s.isFile()||s.nlink!==1)throw Error('backup_type_or_link_invalid');const b=readPrivate(root,r,PRIVATE_FILE_BYTES);total+=b.length;if(total>4*1024*1024*1024||files.length>=10000)throw Error('backup_resource_limit');files.push({path:r,bytes:b.length,sha256:sha256(b)});}
  }}walk();return {dirs,files,fingerprint:sha256(Buffer.from(JSON.stringify({dirs,files})))};
 }
 export function assertSecondDisk(a,b){
@@ -18,7 +19,7 @@ export function assertSecondDisk(a,b){
 }
 function copySnapshot(source,target,snapshot,{created=false}={}){
  if(!created)createRoot(target);for(const d of snapshot.dirs)mkdirNew(target,d);
- for(const f of snapshot.files){const b=readPrivate(source,f.path,14*1024*1024);if(sha256(b)!==f.sha256)throw Error('backup_source_changed');writeNew(target,f.path,b);if(sha256(readPrivate(target,f.path,14*1024*1024))!==f.sha256)throw Error('backup_copy_mismatch');}
+ for(const f of snapshot.files){const b=readPrivate(source,f.path,PRIVATE_FILE_BYTES);if(sha256(b)!==f.sha256)throw Error('backup_source_changed');writeNew(target,f.path,b);if(sha256(readPrivate(target,f.path,PRIVATE_FILE_BYTES))!==f.sha256)throw Error('backup_copy_mismatch');}
  const actual=collectionSnapshot(target);if(actual.fingerprint!==snapshot.fingerprint)throw Error('backup_verification_failed');
 }
 // Volume and copy operations are injectable only for SYNTHETIC tests. The UI

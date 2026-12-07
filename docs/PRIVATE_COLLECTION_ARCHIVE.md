@@ -81,7 +81,7 @@ Windows: kontrolovaný lokálny pevný NTFS disk, cesty bez reparse/offline atri
 
 POSIX: adresáre 0700, súbory 0600, kontrola vlastníka a odkazov. Súkromná zbierka nikdy nesmie byť v repozitári. Cesty sa nepreberajú ako príkazy; natívne procesy dostávajú argumenty bez shellu. Dokumenty sa ukladajú ako neaktívne `.bin`, nie ako vykonateľné prílohy.
 
-Limity fotografie: 10 MiB, aspoň 512 × 512, najviac 25 miliónov pixelov, jedna snímka JPEG/PNG/WebP. Pracovný PNG má limit 12 MiB a nová dávka 128 MiB v RAM. Žiadne zmenšovanie, retuš, ostrenie či úpravy na obídenie duplicít. Nedôveryhodný vstup môže zlyhať; zlyhané nové súbory sa ponechajú.
+Limity fotografie: 10 MiB, aspoň 512 × 512, najviac 25 miliónov pixelov, jedna snímka JPEG/PNG/WebP. Bezstratový pracovný PNG má samostatný limit 110 MiB; nová dávka zostáva obmedzená na 128 MiB pôvodných a pracovných bajtov. Viac veľkých záberov môže preto vyžadovať samostatné, výslovne riadené doplnenia tej istej mince cez API. Žiadne zmenšovanie, retuš, ostrenie či úpravy na obídenie duplicít. Nedôveryhodný vstup môže zlyhať; zlyhané nové súbory sa ponechajú. Natívny binárny prenos kontroluje presnú deklarovanú dĺžku pred vytvorením súboru a zachováva existujúce NTFS kontroly.
 
 NTFS oprávnenia nie sú šifrovanie. Hashe a lokálna história nie sú podpis ani ochrana proti škodlivému procesu rovnakého používateľa, ktorý môže prepísať kód aj dáta. Archív nie je náhrada zálohy disku. Automatické zálohovanie na ďalší disk, šifrovanie, viacpoužívateľové zamykanie a obnovovací nástroj nie sú súčasťou v1.
 
