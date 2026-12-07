@@ -57,7 +57,9 @@ test('collection routes reject unauthorized reads and cannot accept injected AI 
  }finally{await new Promise(r=>app.server.close(r));}
 });
 test('existing-coin append and card revisions retain automatic backup obligations and restore exact revisions',async()=>{
- const f=fixture(),s=f.station,target=path.join(f.parent,'SECOND-DISK');
+ // Keep the fixture within the unchanged 240-character backup path guard,
+ // including the longer temporary profile used by hosted Windows runners.
+ const f=fixture(),s=f.station,target=path.join(f.parent,'D2');
  const disk=n=>({valid:true,filesystem:'NTFS',volume_guid:'\\\\?\\Volume{12345678-1234-1234-1234-123456789ab'+n+'}\\',volume_serial:'1234567'+n,capacity:500000000000,free_bytes:300000000000,label:'SYNTHETIC',disks:[n],physical:[{number:n,model:'SYNTHETIC',serial:'SYNTHETIC-'+n,pnp_id:'SYNTHETIC-'+n,size:500000000000}]});
  let offline=false;s.volume=p=>{const second=p===target||p.startsWith(target+path.sep);if(second&&offline)throw Error('synthetic_disk_disconnected');return disk(second?1:0);};
  const info=await s.suggestBackupTarget(target);await s.configureBackup(target,info.identity_sha256,true);await s.testBackup({localParent:os.tmpdir()});const plan=s.backupApprovalPlan();await s.approveBackup(true,plan.plan_sha256);
