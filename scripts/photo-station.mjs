@@ -3,7 +3,9 @@ import path from 'node:path';
 import {randomUUID} from 'node:crypto';
 import sharp from 'sharp';
 import {createRoot,checkPrivate,mkdirNew,writeNew,readPrivate,sha256,inside,outsideCode} from './collection-storage.mjs';
-import {addPhotos,openCollection,collectionIndex} from './private-collection.mjs';
+import {addPhotos,openCollection,collectionIndex,readCoin} from './private-collection.mjs';
+import {coinView,coinPreview,reviseStationCoin,inspectPending} from './station-collection.mjs';
+import {prepareLocalCoinPrint} from './local-coinprint.mjs';
 import {decodePhoto} from './specimen-intake.mjs';
 import {collectionSnapshot,backupAndRestore,assertSecondDisk} from './station-backup.mjs';
 import {deviceCall} from './station-device.mjs';
@@ -22,13 +24,17 @@ export class PhotoStation {
   }
  }
  save(reason){try{this.state.revision++;this.state.previous=this.head??null;this.state.reason=reason;this.state.recorded_at=new Date().toISOString();const b=json(this.state);need(b.length<=2*1024*1024,'station_event_limit');writeNew(this.root,'events/'+String(this.state.revision).padStart(6,'0')+'.json',b);this.head=sha256(b);}catch(e){this.faulted=true;throw e;}}
- async exclusive(fn){need(!this.faulted,'station_persistence_failed_restart_required');need(!this.busy,'station_busy');this.busy=true;try{return await fn();}finally{this.busy=false;}}
+ async exclusive(fn){need(!this.faulted,'station_persistence_failed_restart_required');need(!this.state.metadata_pending,'resolve_uncertain_metadata_first');need(!this.busy,'station_busy');this.busy=true;try{return await fn();}finally{this.busy=false;}}
  async connect(source){return this.exclusive(async()=>{need(!this.state.session||['committed','quarantined'].includes(this.state.session.status),'resolve_current_session_first');await source.inventory();this.source=source;return this.view();});}
- async start(){return this.exclusive(async()=>{
+ async start({coin_id=null,card_sha256=null,confirmed=false}={}){return this.exclusive(async()=>{
+  need(coin_id===null||typeof coin_id==='string'&&coin_id.length>0,'coin_id_invalid');
+  need(!this.state.metadata_pending,'resolve_uncertain_metadata_first');
   need(!this.state.backup_config?.pending_coin_id,'backup_pending_retry_required');
   need(this.source,'source_required');need(!this.state.session||['committed','quarantined'].includes(this.state.session.status),'resolve_current_session_first');
+  if(coin_id){need(confirmed===true,'existing_coin_confirmation_required');need(readCoin(this.collection,coin_id).card_sha256===card_sha256,'coin_revision_changed_review_required');}
+  else need(card_sha256===null,'unexpected_coin_revision');
   const inventory=await this.source.inventory();this.validateInventory(inventory);const id=randomUUID();mkdirNew(this.root,'sessions/'+id);
-  this.state.session={id,status:'capturing',source_key:this.source.key,source_kind:this.source.kind,baseline:Object.fromEntries(inventory.map(p=>[p.id,signature(p)])),photos:[],warning:'all_photos_require_same_coin_confirmation'};this.save('new_coin');return this.view();
+  this.state.session={id,status:'capturing',target_coin_id:coin_id,target_card_sha256:card_sha256,source_key:this.source.key,source_kind:this.source.kind,baseline:Object.fromEntries(inventory.map(p=>[p.id,signature(p)])),photos:[],warning:'all_photos_require_same_coin_confirmation'};this.save(coin_id?'existing_coin_session':'new_coin');return this.view();
  });}
  validateInventory(items){need(Array.isArray(items)&&items.length<=5000&&json(items).length<=512*1024&&items.every(p=>typeof p.id==='string'&&p.id.length<1024)&&new Set(items.map(p=>p.id)).size===items.length,'inventory_invalid');}
  async capture(p){const s=this.state.session;need(s.photos.length<30,'session_photo_limit');const ext=path.extname(p.name??'').toLowerCase();need(['.jpg','.jpeg','.png','.webp'].includes(ext),'photo_format_invalid');
@@ -66,9 +72,11 @@ export class PhotoStation {
    c.last_backup={status:'verified',recorded_at:new Date().toISOString(),receipt};c.pending_coin_id=null;this.state.grant={receipt,remaining:5,expected:receipt.source_fingerprint};this.save('configured_backup_restore_verified');return {status:'verified',files:receipt.files,restore_verified:true,remaining:5};
   }catch(e){if(this.faulted)throw e;const error=/^[a-z0-9_]+$/.test(e.message)?e.message:'configured_backup_failed';c.last_backup={status:'failed',error,recorded_at:new Date().toISOString()};this.save('configured_backup_failed_blocks_import');return {status:'failed',error,restore_verified:false,next_import_blocked:true};}
  }
- async backup(parent){return this.exclusive(async()=>{need(this.state.session?.status!=='import_pending','resolve_uncertain_import_first');need(!parent||parent===this.state.backup_config?.parent,'configured_backup_target_required');return this.runConfiguredBackup();});}
+ async backup(parent){return this.exclusive(async()=>{need(!this.state.metadata_pending,'resolve_uncertain_metadata_first');need(this.state.session?.status!=='import_pending','resolve_uncertain_import_first');need(!parent||parent===this.state.backup_config?.parent,'configured_backup_target_required');return this.runConfiguredBackup();});}
  async commit(ids,confirmed){return this.exclusive(async()=>{
+  need(!this.state.metadata_pending,'resolve_uncertain_metadata_first');
   const s=this.state.session;need(s?.status==='review','review_required');need(confirmed===true,'same_coin_confirmation_required');need(Array.isArray(ids)&&ids.length>0&&new Set(ids).size===ids.length&&ids.every(id=>s.photos.some(p=>p.id===id)),'selection_invalid');
+  if(s.target_coin_id)need(readCoin(this.collection,s.target_coin_id).card_sha256===s.target_card_sha256,'coin_revision_changed_review_required');
   const snapshot=collectionSnapshot(this.collection);const grant=this.state.grant,firstTrial=!this.state.trial_used;
   need(!this.state.backup_config?.pending_coin_id,'backup_pending_retry_required');
   if(this.state.trial_used){need(this.state.backup_config?.approved===true&&this.state.backup_config?.synthetic_test?.passed===true&&grant?.remaining>0&&grant.expected===snapshot.fingerprint,'second_disk_backup_restore_required');
@@ -77,8 +85,8 @@ export class PhotoStation {
   const selected=s.photos.filter(p=>ids.includes(p.id));for(const p of selected)need(sha256(readPrivate(this.root,p.original,10*1024*1024))===p.sha256,'stage_integrity_failed');
   // Durable intent precedes archive writes. Any exception/crash leaves a hard
   // stop rather than retrying or attributing partial data to another session.
-  s.status='import_pending';s.selected=ids;this.save('import_intent');
-  const result=await addPhotos(this.collection,selected.map(p=>inside(this.root,p.original)));
+  s.status='import_pending';s.selected=ids;s.archive_before_sha256=snapshot.fingerprint;this.save('import_intent');
+  const result=await addPhotos(this.collection,selected.map(p=>inside(this.root,p.original)),{coin_id:s.target_coin_id??null});
   const after=collectionSnapshot(this.collection,{audit:false}),prefix='coins/'+result.coin_id;
   const oldFiles=new Map(snapshot.files.map(p=>[p.path,p.sha256]));
   need(snapshot.dirs.every(d=>after.dirs.includes(d))&&snapshot.files.every(f=>after.files.some(a=>a.path===f.path&&a.sha256===f.sha256))&&after.dirs.filter(d=>!snapshot.dirs.includes(d)).every(d=>d===prefix||d.startsWith(prefix+'/'))&&after.files.filter(f=>!oldFiles.has(f.path)).every(f=>f.path.startsWith(prefix+'/')),'concurrent_collection_change_review_required');
@@ -88,6 +96,12 @@ export class PhotoStation {
   const config=this.state.backup_config;if(config?.approved&&config.automatic)config.pending_coin_id=result.coin_id;
   this.save('archive_committed');const backup=config?.approved&&config.automatic?this.runConfiguredBackup(result.coin_id):{status:'awaiting_first_backup_approval'};return {...result,backup,identity:null,valuation_allowed:false};
  });}
+ collectionView(){return collectionIndex(this.collection);}
+ coin(id){return coinView(this.collection,id);}
+ coinPreview(id,photoId){return coinPreview(this.collection,id,photoId);}
+ async reviseCoin(body){return this.exclusive(async()=>reviseStationCoin(this,body));}
+ async analyzeCoin(id,expected){return this.exclusive(()=>prepareLocalCoinPrint(this.collection,id,expected));}
+ pending(){return inspectPending(this);}
  preview(id){const p=this.state.session?.photos.find(p=>p.id===id);need(p,'photo_not_found');const b=readPrivate(this.root,p.preview,2*1024*1024);need(sha256(b)===p.preview_sha256,'preview_integrity_failed');return b;}
- view(){const s=this.state.session,c=this.state.backup_config;return {session:s?{id:s.id,status:s.status,warning:s.warning,coin_id:s.coin_id,photos:s.photos.map(({id,name,sha256,verification})=>({id,name,sha256,verification}))}:null,source:this.source?{kind:this.source.kind}:null,trial_used:this.state.trial_used,bulk_permit_remaining:this.state.grant?.remaining??0,backup:c?{candidate:this.state.backup_candidate?.parent,target:c.parent,model:c.model,capacity:c.capacity,configured:true,test_passed:c.synthetic_test?.passed===true,approved:c.approved,automatic:c.automatic,status:c.last_backup?.status??'not_started',error:c.last_backup?.error,pending:!!c.pending_coin_id}: {candidate:this.state.backup_candidate?.parent,configured:false,approved:false,automatic:false,status:'not_configured'},identity:null,valuation_allowed:false};}
+ view(){const s=this.state.session,c=this.state.backup_config;return {metadata_pending:!!this.state.metadata_pending,session:s?{id:s.id,status:s.status,warning:s.warning,coin_id:s.coin_id,target_coin_id:s.target_coin_id??null,photos:s.photos.map(({id,name,sha256,verification})=>({id,name,sha256,verification}))}:null,source:this.source?{kind:this.source.kind}:null,trial_used:this.state.trial_used,bulk_permit_remaining:this.state.grant?.remaining??0,backup:c?{candidate:this.state.backup_candidate?.parent,target:c.parent,model:c.model,capacity:c.capacity,configured:true,test_passed:c.synthetic_test?.passed===true,approved:c.approved,automatic:c.automatic,status:c.last_backup?.status??'not_started',error:c.last_backup?.error,pending:!!c.pending_coin_id}: {candidate:this.state.backup_candidate?.parent,configured:false,approved:false,automatic:false,status:'not_configured'},identity:null,valuation_allowed:false};}
 }

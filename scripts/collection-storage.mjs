@@ -3,6 +3,7 @@ import path from 'node:path';
 import {spawnSync} from 'node:child_process';
 import {createHash,randomUUID} from 'node:crypto';
 import {fileURLToPath} from 'node:url';
+import {ORIGINAL_PHOTO_BYTES,PRIVATE_FILE_BYTES} from './collection-resource-limits.mjs';
 export const REPO=fileURLToPath(new URL('../',import.meta.url));
 export const sha256=b=>createHash('sha256').update(b).digest('hex');
 // Synchronous calls within this process share one integrity-checked build.
@@ -32,7 +33,8 @@ export function buildNative(){
 }
 export function native(mode,target,{input,dialog=false}={}){
  const exe=buildNative();
- const r=spawnSync(exe,[mode,...(target?[target]:[])],{encoding:'utf8',input,windowsHide:!dialog,timeout:dialog?undefined:30000,maxBuffer:256*1024});
+ if(mode==='write-new-binary'&&!Buffer.isBuffer(input))throw Error('binary_payload_required');
+ const r=spawnSync(exe,[mode,...(target?[target]:[]),...(mode==='write-new-binary'?[String(input.length)]:[])],{encoding:'utf8',input,windowsHide:!dialog,timeout:dialog?undefined:30000,maxBuffer:256*1024});
  let result;try{result=JSON.parse(r.stdout);}catch{}
  if(r.error||r.status!==0||!result||!dialog&&result.valid!==true)throw Error(/^[a-z_]+$/.test(result?.error)?result.error:'native_storage_failed');return result;
 }
@@ -65,8 +67,9 @@ export function readPrivate(root,relative,max=2*1024*1024){
 }
 export function writeNew(root,relative,bytes){
  checkPrivate(root,{root:true});const target=inside(root,relative);checkPrivate(path.dirname(target));const b=Buffer.from(bytes);
+ if(b.length<1||b.length>PRIVATE_FILE_BYTES)throw Error('private_payload_limit');
  if(fs.existsSync(target))throw Error('exclusive_write_required');
- if(process.platform==='win32')native('write-new',target,{input:b.toString('base64')});else fs.writeFileSync(target,b,{flag:'wx',mode:0o600});
+ if(process.platform==='win32')native('write-new-binary',target,{input:b});else fs.writeFileSync(target,b,{flag:'wx',mode:0o600});
  checkPrivate(target);if(sha256(fs.readFileSync(target))!==sha256(b))throw Error('new_file_hash_mismatch');return target;
 }
 export function mkdirNew(root,relative){checkPrivate(root,{root:true});const p=inside(root,relative);checkPrivate(path.dirname(p));if(fs.existsSync(p))throw Error('exclusive_directory_required');if(process.platform==='win32')native('create-dir',p);else fs.mkdirSync(p,{mode:0o700});checkPrivate(p,{root:true});return p;}
@@ -75,7 +78,7 @@ export function checkSource(file){
  if(process.platform==='win32')native('check-source',file);
  const fd=fs.openSync(file,fs.constants.O_RDONLY|(fs.constants.O_NOFOLLOW??0));
  try{
-  const before=fs.fstatSync(fd);if(!before.isFile()||before.nlink!==1||before.size<1||before.size>10*1024*1024)throw Error('source_size_or_type_invalid');
+  const before=fs.fstatSync(fd);if(!before.isFile()||before.nlink!==1||before.size<1||before.size>ORIGINAL_PHOTO_BYTES)throw Error('source_size_or_type_invalid');
   const bytes=Buffer.alloc(before.size+1);let used=0,n;do{n=fs.readSync(fd,bytes,used,bytes.length-used,null);used+=n;}while(n&&used<bytes.length);
   const after=fs.fstatSync(fd);if(used!==before.size||after.size!==before.size||after.mtimeMs!==before.mtimeMs||after.ctimeMs!==before.ctimeMs)throw Error('source_changed_during_read');
   return {bytes:bytes.subarray(0,used),mtime:before.mtimeMs,ctime:before.ctimeMs};

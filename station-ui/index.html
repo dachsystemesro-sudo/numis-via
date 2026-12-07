@@ -1,6 +1,19 @@
 <!doctype html>
 <html lang="sk"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>NUMIS VIA – fotografická stanica</title><link rel="stylesheet" href="/style.css"><script src="/app.js" defer></script>
 <main><h1>Fotografická stanica NUMIS VIA</h1><p>Súkromné lokálne spracovanie. Identita nepotvrdená. Ocenenie blokované.</p>
+<p id="demo-notice" hidden><strong>SYNTHETICKÁ UKÁŽKA – obrázky nie sú skutočné mince. Samsung a skutočné záložné disky sú v tejto ukážke zablokované.</strong></p>
+<section id="collection-panel" aria-labelledby="collection-heading">
+<h2 id="collection-heading">Moja zbierka</h2><p id="collection-counts" role="status"></p><button id="collection-refresh">Obnoviť zoznam mincí</button><div id="collection-list"></div>
+<article id="coin-card" hidden><h3 id="coin-heading"></h3><p id="coin-state"></p>
+<p>Predbežný návrh nie je potvrdená identita. Zmeny vytvárajú novú revíziu; staré karty a fotografie zostávajú zachované.</p>
+<form id="coin-metadata"><label>Názov <input id="coin-title" maxlength="200"></label><label>Poznámky <textarea id="coin-notes" maxlength="4000"></textarea></label>
+<fieldset><legend>Predbežný návrh identity (voliteľné)</legend><label>Krajina <input id="coin-country" maxlength="500"></label><label>Nominál <input id="coin-denomination" maxlength="500"></label><label>Rok <input id="coin-year" maxlength="4" inputmode="numeric"></label></fieldset>
+<details><summary>Pôvod, práva a merania</summary><label>Interný odkaz na vlastníka <input id="coin-owner" maxlength="500"></label><label>Doklad o pôvode <input id="coin-source" maxlength="500"></label><label><input id="coin-specimen" type="checkbox"> Podklady patria tomu istému fyzickému exempláru.</label><label><input id="coin-rights" type="checkbox"> Mám oprávnenie na lokálne spracovanie.</label><label>Autor fotografií (interný odkaz) <input id="coin-photographer" maxlength="500"></label>
+<p>Uveďte aspoň tri skutočné merania oddelené bodkočiarkou a neistotu meradla. Nič nedopĺňame z katalógu. Kalibračné doklady a nezávislá revízia sú ďalší krok.</p><div id="coin-measurements"></div></details><button type="submit">Uložiť novú revíziu karty</button></form>
+<h3>Fotografické podklady</h3><p id="capture-summary"></p><ul id="capture-checklist"></ul>
+<label><input id="existing-confirm" type="checkbox"> Mám na podložke presne túto fyzickú mincu a nové zábery chcem pridať k jej ID.</label><button id="coin-start">Fotografovať ďalšie zábery tejto mince</button><div id="archived-photos"></div>
+<h3>CoinPrint</h3><p>Technická príprava je lokálna a len na čítanie. Rozpoznávač zatiaľ nie je pripojený; znaky neodhadujeme. Ani úplné zábery neznamenajú potvrdenú identitu alebo pravosť.</p><button id="coinprint">Skontrolovať pripravenosť CoinPrint</button><div id="coinprint-result" role="status"></div>
+</article></section>
 <p>Najprv pripojte Samsung a nechajte jednu mincu na podložke. Historické fotografie sa automaticky nepreberajú. Čas príchodu cez MTP nedokazuje príslušnosť k minci.</p>
 <nav><button data-action="samsung">Pripojiť Samsung</button><button data-action="folder">Ručný režim – vybrať priečinok</button></nav>
 <details id="backup-panel" open><summary>Zálohovanie súkromnej zbierky</summary>
@@ -11,6 +24,7 @@
 <pre id="backup-plan-text"></pre><label><input id="backup-consent" type="checkbox"> Schvaľujem zobrazenú prvú zálohu skutočnej zbierky a automatické zálohy po každom uložení mince na tento disk.</label><button id="backup-approve">Schváliť a spustiť prvú zálohu zbierky</button>
 </details>
 <p id="status" role="status"></p><p id="error" role="alert"></p>
+<p id="session-target"></p><button id="pending-inspect">Zistiť stav nedokončeného zápisu (iba čítanie)</button><pre id="pending-report"></pre>
 <nav><button data-action="start">Nová minca</button><button data-action="end">Ukončiť fotografovanie mince</button><button id="folder-list">Vybrať existujúce fotografie z priečinka</button></nav>
 <section id="folder-items"></section><section id="photos" aria-label="Náhľady kandidátov"></section>
 <p>Po ukončení skontrolujte každý vybraný náhľad. Nejasný alebo oneskorený záber odznačte. Pred ďalšou mincou musíte túto reláciu vyriešiť. Zábery mimo relácie sa nepriradia automaticky; v prípade potreby ich prevezmite ručným režimom.</p>

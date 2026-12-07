@@ -7,6 +7,9 @@ if errorlevel 1 (
  pause
  exit /b 1
 )
-node.exe scripts\photo-station-server.mjs
-echo Stanica bola ukoncena. Ziadne zdrojove fotografie sa nemazali.
-pause
+node.exe scripts\run-station-desktop.mjs
+if errorlevel 1 (
+ echo Nepodarilo sa otvorit stanicu. Ochranu Windows nemenite.
+ pause
+ exit /b 1
+)

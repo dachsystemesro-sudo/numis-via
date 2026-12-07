@@ -7,6 +7,7 @@ using System.Security.Principal;
 using Microsoft.Win32.SafeHandles;
 using System.Windows.Forms;
 using System.Web.Script.Serialization;
+using System.Globalization;
 
 // Standalone native storage provider. No PowerShell interpreter or policy changes.
 // New objects only: no SetFileSecurity, SetAccessControl, deletion or ownership repair.
@@ -134,6 +135,16 @@ public static class NativeStorage {
    else if(args[0]=="create-root"){Need(args.Length==2,"invalid_arguments");NewObject(args[1],null,false);}
    else if(args[0]=="create-dir"){Need(args.Length==2,"invalid_arguments");NewObject(args[1],null,true);}
    else if(args[0]=="write-new"){Need(args.Length==2,"invalid_arguments");string text=Console.In.ReadToEnd();Need(text.Length<=20000000,"payload_limit");NewObject(args[1],Convert.FromBase64String(text),true);}
+   else if(args[0]=="write-new-binary"){
+    Need(args.Length==3,"invalid_arguments");int length;Need(Int32.TryParse(args[2],NumberStyles.None,CultureInfo.InvariantCulture,out length)&&length>0&&length<=110*1024*1024,"payload_limit");
+    // Raw bounded stdin avoids Base64 expansion of a full-resolution PNG.
+    // Validate exact framing before NewObject can create anything. All ACL,
+    // owner, link, path-lock and CREATE_NEW checks remain in NewObject.
+    byte[] content=new byte[length];int used=0;using(var input=Console.OpenStandardInput()){
+     while(used<length){int count=input.Read(content,used,length-used);Need(count>0,"payload_length_mismatch");used+=count;}
+     Need(input.ReadByte()==-1,"payload_length_mismatch");
+    }NewObject(args[1],content,true);
+   }
    else if(args[0]=="preflight"){Need(args.Length==2,"invalid_arguments");string f=Local(args[1]);Need(Directory.Exists(Path.GetDirectoryName(f)),"parent_required");var held=LockPath(f,true);try{Need(!Directory.Exists(f)&&!File.Exists(f),"new_empty_target_required");}finally{Release(held);}}
    else throw new InvalidOperationException("unknown_mode");
    Console.WriteLine("{\"valid\":true,\"platform\":\"windows_ntfs_native\",\"identity\":null,\"valuation_allowed\":false,\"ready_for_physical_pilot\":false}");return 0;
