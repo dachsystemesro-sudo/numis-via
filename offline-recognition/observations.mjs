@@ -6,14 +6,16 @@ export function parseTsv(tsv,width,height){
   const c=row.split('\t');if(c[0]!=='5')continue;
   const [x,y,w,h,score]=c.slice(6,11).map(Number),text=c.slice(11).join('\t').trim().normalize('NFC');
   if(!text)continue;
-  if(![x,y,w,h,score].every(Number.isFinite)||x<0||y<0||w<1||h<1||x+w>width||y+h>height||text.length>80||words.length>=128)throw Error('ocr_region_invalid');
+  if(words.length>=128)throw Error('ocr_word_limit');
+  if(text.length>80)throw Error('ocr_text_limit');
+  if(![x,y,w,h,score].every(Number.isFinite)||x<0||y<0||w<1||h<1||x+w>width||y+h>height)throw Error('ocr_region_invalid');
   words.push({text,score,box:{x,y,width:w,height:h},region:[x/width,y/height,w/width,h/height],line:c.slice(1,5).join('-'),status:score>=80?'tentative':'uncertain'});
  }
  return words;
 }
-export function summarize(words,opponentWords,quality){
+export function summarize(words,opponentWords,quality,{geometryComplete=true}={}){
  const conflicts=[],eligible=words.filter(w=>quality.usable&&w.status==='tentative');
- const supported=eligible.filter(w=>w.verifier?.text===w.text.toUpperCase());
+ const supported=geometryComplete?eligible.filter(w=>w.verifier?.text===w.text.toUpperCase()):[];
  const years=unique(eligible.filter(w=>/^\d{4}$/.test(w.text)).map(w=>w.text));
  const opponentYears=unique(opponentWords.filter(w=>w.score>=80&&/^\d{4}$/.test(w.text)).map(w=>w.text));
  if(years.length>1)conflicts.push({code:'multiple_visible_years',values:years});
@@ -33,10 +35,10 @@ export function summarize(words,opponentWords,quality){
  const denomination=denom.length===1&&supported.some(w=>w.text+' cent'===denom[0])&&supported.some(w=>/^CENTS?$/i.test(w.text))&&!conflicts.length?denom[0]:null;
  return {
   observations:{year:{value:year,alternatives:years,status:year?'tentative_agreement':'uncertain'},denomination:{value:denomination,alternatives:denom,status:denomination?'tentative_agreement':'uncertain'},
-   text:words.map(w=>({text:w.text,region:w.region,status:quality.usable?w.status:'uncertain',corroborated:quality.usable&&w.status==='tentative'&&w.verifier?.text===w.text.toUpperCase()})),
+   text:words.map(w=>({text:w.text,region:w.region,status:quality.usable?w.status:'uncertain',corroborated:geometryComplete&&quality.usable&&w.status==='tentative'&&w.verifier?.text===w.text.toUpperCase()})),
    marks:eligible.filter(w=>/^[A-Z]{1,3}$/.test(w.text)).map(w=>({literal:w.text,region:w.region,semantic_identity:null,status:'unverified_literal'})),
    motif:null,mint_mark_identity:null,engraver_mark_identity:null,edge_type:null},
-  conflicts,missing_evidence:[...(!quality.usable?['readable_image']:[]),...(!year?['unambiguous_corroborated_year']:[]),...(!denomination?['unambiguous_corroborated_denomination']:[]),'second_independent_photograph','independent_expert_review','verified_specimen_references','semantic_symbol_and_mark_evidence','edge_and_physical_measurements','independent_blind_real_photo_test'],
+  conflicts,missing_evidence:[...(!geometryComplete?['complete_geometric_verification']:[]),...(!quality.usable?['readable_image']:[]),...(!year?['unambiguous_corroborated_year']:[]),...(!denomination?['unambiguous_corroborated_denomination']:[]),'second_independent_photograph','independent_expert_review','verified_specimen_references','semantic_symbol_and_mark_evidence','edge_and_physical_measurements','independent_blind_real_photo_test'],
   identity:null,valuation_allowed:false,passport_issuance_allowed:false,accuracy:{status:'NOT_MEASURED',real_blind_test_completed:false},decision:'BLOCKED'
  };
 }
