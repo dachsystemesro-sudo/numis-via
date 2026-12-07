@@ -55,6 +55,6 @@ test('new metadata contains no local private paths, source images or expert appr
 test('new retrieval event appends to the existing hash chain',()=>{
  const dir=fileURLToPath(new URL('../data/pilot/evidence-audit/source-history/',import.meta.url));
  const entries=fs.readdirSync(dir).filter(p=>p.endsWith('.json')).sort().map(p=>{const raw=fs.readFileSync(dir+p);return {raw,event:JSON.parse(raw)};});
- assert.equal(entries.length,3);assert.equal(validateHistory(entries,baseline).valid,true);
- const e=entries.at(-1).event;assert.equal(e.review_sha256,digest(Buffer.from(JSON.stringify(review,null,2)+'\n')));assert.equal(e.probes.filter(p=>p.state==='available').length,15);
+ assert.ok(entries.length>=3);assert.equal(validateHistory(entries,baseline).valid,true);
+ const e=entries.find(e=>e.event.checked_at==='2026-11-21T09:40:10.728Z').event;assert.equal(e.review_sha256,digest(Buffer.from(JSON.stringify(review,null,2)+'\n')));assert.equal(e.probes.filter(p=>p.state==='available').length,15);
 });

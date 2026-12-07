@@ -8,7 +8,7 @@ import {AUDIT_FIELDS} from './audit-reference-evidence.mjs';
 import {TARGET_IDS,timestamp} from './pilot-contract.mjs';
 
 const ROOT=fileURLToPath(new URL('../',import.meta.url));
-const REVIEW='data/pilot/evidence-audit/source-review-2026-11-21.json';
+const REVIEW='data/pilot/evidence-audit/source-review-2026-12-07.json';
 const HISTORY='data/pilot/evidence-audit/source-history';
 const MATRIX='docs/evidence-audit/TASK_24_MATRIX.md';
 const HOSTS=new Set(['nbs.sk','www.nbs.sk','www.mint.sk','www.ecb.europa.eu','eur-lex.europa.eu','economy-finance.ec.europa.eu','static.slov-lex.sk','www.bundesbank.de']);
@@ -172,7 +172,7 @@ export function renderMatrix(review,matrix,probes=[]){
   lines.push('','Legenda: V = VERIFIED EVIDENCE; P = PARTIALLY VERIFIED; U = UNVERIFIED; C = CONFLICT. Pole country_code nemá samostatne doložené priradenie ISO k exempláru.','', '## Konkrétne tvrdenia a rozsah','', '| ID | Zdroj | Rozsah / použiteľnosť | Doložené hodnoty | Lokátor a medzera |','| --- | --- | --- | --- | --- |');
   for(const c of review.claims)lines.push(`| ${c.id} | ${c.source_id} | ${c.scope}; ${escape(JSON.stringify(c.applies_to))} | ${escape(JSON.stringify(c.values))} | ${escape(c.locator)}; ${escape(c.limitation)} |`);
   lines.push('','## Register získaných a zdedených podkladov','');
-  for(const s of review.sources){const p=probes.find(p=>p.source_id===s.id);lines.push(`### ${s.id}`,'',`- [${s.title}](${s.url}); vydavateľ: ${s.publisher}; získanie: ${s.obtained_at}; prístup: ${s.access}.`, `- Pôvod: ${s.lineage}; ${s.lineage_basis}.`, `- Práva: ${s.rights.status}; ${s.rights.restrictions}${s.rights.url?` [Podmienky](${s.rights.url}).`:''}`, `- Priamy probe: ${p?.state??'not_recorded'}; HTTP ${p?.http_status??'—'}; proxy CONNECT ${p?.connect_status??'—'}; originálny SHA-256: ${p?.archive_sha256??'NEZÍSKANÝ'}.`,'');}
+  for(const s of review.sources){const p=probes.find(p=>p.source_id===s.id);lines.push(`### ${s.id}`,'',`- [${s.title}](${s.url}); vydavateľ: ${s.publisher}; získanie: ${s.obtained_at}; prístup: ${s.access}; posledná kontrola: ${s.last_checked_at??s.obtained_at}.`, `- Pôvod: ${s.lineage}; ${s.lineage_basis}.`, `- Práva: ${s.rights.status}; ${s.rights.restrictions}${s.rights.url?` [Podmienky](${s.rights.url}).`:''}`, `- Priamy probe: ${p?.state??'not_recorded'}; HTTP ${p?.http_status??'—'}; proxy CONNECT ${p?.connect_status??'—'}; originálny SHA-256: ${p?.archive_sha256??'NEZÍSKANÝ'}.`,'');}
   lines.push('## Medzery každého variantu','');
   for(const row of matrix.variants){lines.push(`### ${row.catalogue_id}`,'','| Pole | Stav dôkazu | Tvrdenia | Otvorený problém |','| --- | --- | --- | --- |');for(const f of AUDIT_FIELDS){const c=row.fields[f];lines.push(`| ${f} | ${c.status} | ${c.claim_ids.join(', ')||'—'} | ${c.provisional_conflict?'Predbežný rozdiel indexu a čítaného zdroja; originál a odborné vyriešenie.':c.status==='CONFLICT'?'Rozporné tvrdenia; žiadny automatický výber hodnoty.':'Chýba nezávislé posúdenie konkrétneho exemplára a dostupné originálne podklady.'} |`);}lines.push('');}
   return lines.join('\n');

@@ -1,0 +1,813 @@
+{
+  "schema_version": "offline-ocr-runtime/1",
+  "files": [
+    {
+      "path": "bmp-js/index.js",
+      "sha256": "77ab01e2cb073a3a5d60d3f2ef1ed9ffd67d27985f03e528767dfb80dcf95aa8"
+    },
+    {
+      "path": "bmp-js/lib/decoder.js",
+      "sha256": "4e941bb5d1b3ce9c67165fc98adc3dfe1850b0dc92b541c4e50862b6015d7ea5"
+    },
+    {
+      "path": "bmp-js/lib/encoder.js",
+      "sha256": "54c54b0043868c436048ee5405d87956370acc0a9356811f50a123812735bef5"
+    },
+    {
+      "path": "bmp-js/package.json",
+      "sha256": "78f3eefd21ab427f9085270917585c39f3b110c321b3ddbb5a210abfab0c9bdb"
+    },
+    {
+      "path": "bmp-js/test/test.js",
+      "sha256": "f9c1d3230388c57111b6fc4d3d787a60a1444cf29236ab1603fc7977f3e83dcb"
+    },
+    {
+      "path": "idb-keyval/dist/compat.cjs",
+      "sha256": "d763b899ef7529b714ddeecd5415e2a0bfadf1ead24e0138449d77aaef84f491"
+    },
+    {
+      "path": "idb-keyval/dist/compat.js",
+      "sha256": "1a4c388de8b7d2bbbe049098b57feb132f6d65d6a525d73d6effbba9b562a5d7"
+    },
+    {
+      "path": "idb-keyval/dist/index.cjs",
+      "sha256": "b10a7be0906f392b84e36b5bad32484d3d6869f9ef926439905825d428246f78"
+    },
+    {
+      "path": "idb-keyval/dist/index.js",
+      "sha256": "480f1d31a40b5720fbaaee44c1a21d83392c6cf9516672007813a1824483a058"
+    },
+    {
+      "path": "idb-keyval/dist/umd.cjs",
+      "sha256": "1d5aefa0c1cc78962ef116f11b7608dafeabf4950f71cb99fdab410422921d52"
+    },
+    {
+      "path": "idb-keyval/dist/umd.js",
+      "sha256": "1d5aefa0c1cc78962ef116f11b7608dafeabf4950f71cb99fdab410422921d52"
+    },
+    {
+      "path": "idb-keyval/package.json",
+      "sha256": "28c6f3816282c710a8f67021422939cbff9a440ebadd67f083292da6edaf6648"
+    },
+    {
+      "path": "is-url/index.js",
+      "sha256": "c7cb9f56300321d104c9772c054144d75e3bf280d184d547fab525f9fbf16e5c"
+    },
+    {
+      "path": "is-url/package.json",
+      "sha256": "215ed6a491b1ac845b556de17f46075897e084c7c9f6018bde7150017da34817"
+    },
+    {
+      "path": "is-url/test/index.js",
+      "sha256": "ac53796f4aaf8474830eec375f929b0269c2811eb2e7abf9cfdd87b793ee7f5b"
+    },
+    {
+      "path": "node-fetch/browser.js",
+      "sha256": "2f59898f0efeaf430d2277e2519819e8e4fd365cb27f9d88d275cf43e1b1344f"
+    },
+    {
+      "path": "node-fetch/lib/index.es.js",
+      "sha256": "f786ccb522a08d5296a808bd0aef4bcfb8d9c9b4347e874fbbf6a64c6c1f8b97"
+    },
+    {
+      "path": "node-fetch/lib/index.js",
+      "sha256": "79541f01338e70f4ff6f8a1d12f5c2914d4c6ab2ba96b7ddf48d2add01c13813"
+    },
+    {
+      "path": "node-fetch/lib/index.mjs",
+      "sha256": "751ad19bb1be0a02e9d453eedd4a034e68b433bfbf4789c1645ab058882d11f6"
+    },
+    {
+      "path": "node-fetch/package.json",
+      "sha256": "000a0b3b037d4e3e211e7b7ca559a5a62a39b96ca2c6bcdaed3aba0a545eedba"
+    },
+    {
+      "path": "opencollective-postinstall/index.js",
+      "sha256": "8bdb30e5e56e9466eb8ceb1e02337e3512c330a39b107870ddac10dfad1a8fba"
+    },
+    {
+      "path": "opencollective-postinstall/package.json",
+      "sha256": "8e0dab770014766c637d3f7679bdb6837b313b8d9847d0e36936250120cfbc52"
+    },
+    {
+      "path": "opentype.js/bin/server.js",
+      "sha256": "39b1ce49660954be3fd4b0308455c054167088c030a9dd126cc3bcb6a4402e8a"
+    },
+    {
+      "path": "opentype.js/dist/opentype.js",
+      "sha256": "aca3813e716a07e06c2e32c736d841508b15451cf39483f289acbd879c64d09f"
+    },
+    {
+      "path": "opentype.js/dist/opentype.min.js",
+      "sha256": "c0f9c7ca85e18075a8819e5fe2dee6e1d535f9a2269f5314f36cce94a183adba"
+    },
+    {
+      "path": "opentype.js/dist/opentype.module.js",
+      "sha256": "8d79d17388114a29d74681dfaed84068b1d7d9b4e39a9544fb6406d25579ad8f"
+    },
+    {
+      "path": "opentype.js/package.json",
+      "sha256": "55f5100e9f5bbf19b4193fe90730da32c585b941a486159ac8dbc1d18219d7db"
+    },
+    {
+      "path": "opentype.js/src/bbox.js",
+      "sha256": "15f202cc297722761185551b292b7dc4eeca18b4cc43cda6c396dfeccd117d4c"
+    },
+    {
+      "path": "opentype.js/src/bidi.js",
+      "sha256": "6bdd820f08bc288b8af56302d880635738cc990655bec00c7ddab25685f63e3e"
+    },
+    {
+      "path": "opentype.js/src/char.js",
+      "sha256": "991061ec0bf9e5fe2e64019d0d26d4d88ec45273a07e42437d61df9898a29f76"
+    },
+    {
+      "path": "opentype.js/src/check.js",
+      "sha256": "c59dd4296d03429482ba766919ad7fd8f69ed0171a3a08eb014612fea93f718c"
+    },
+    {
+      "path": "opentype.js/src/draw.js",
+      "sha256": "1fa59d1dd9a3fde1e678edbdd600ccc895dfcd3f408af256286262116748c7be"
+    },
+    {
+      "path": "opentype.js/src/encoding.js",
+      "sha256": "c15e7c0769b523ca3923fbdb80833f2254913ebcb617a8eaebe14bd39c164080"
+    },
+    {
+      "path": "opentype.js/src/features/applySubstitution.js",
+      "sha256": "e390005b73491e8c2539e3b6cc8e10cdcecebe5497d6ca8222b4d1ec6e34ab14"
+    },
+    {
+      "path": "opentype.js/src/features/arab/arabicPresentationForms.js",
+      "sha256": "47417c57d20d13251e2a2502a75dc4db94ca515d3ca653e9789cbeeb45be1e67"
+    },
+    {
+      "path": "opentype.js/src/features/arab/arabicRequiredLigatures.js",
+      "sha256": "64270c72f6c09ada4a2f5571d6a95392011062a4fca062b81a30fa20a2cb595c"
+    },
+    {
+      "path": "opentype.js/src/features/arab/contextCheck/arabicSentence.js",
+      "sha256": "fca16efb9fa139a3c65f5a28278597d18bd0a59f386c6612d935fe8c97a8f9d7"
+    },
+    {
+      "path": "opentype.js/src/features/arab/contextCheck/arabicWord.js",
+      "sha256": "8721a9bb7058446e4eea572aaf1a38091dd1e8730928403454fc20b95b708d43"
+    },
+    {
+      "path": "opentype.js/src/features/featureQuery.js",
+      "sha256": "370c2cb444299c758e825b8e417f94cd91ba5b7af7d8fb257eab516954d98e44"
+    },
+    {
+      "path": "opentype.js/src/features/latn/contextCheck/latinWord.js",
+      "sha256": "702af6e3c3388f6ea36b52f77a93b1a8dd54e46e7fe567968a9c72d80a432caf"
+    },
+    {
+      "path": "opentype.js/src/features/latn/latinLigatures.js",
+      "sha256": "a84679ca095e6863785348ed85b709977d6af51c6f148da5619b66b7134e77a7"
+    },
+    {
+      "path": "opentype.js/src/font.js",
+      "sha256": "85115d6493ef00272025fc413e56f5c020e9c1ac315dde4209ee581bd404b77a"
+    },
+    {
+      "path": "opentype.js/src/glyph.js",
+      "sha256": "7c305a432be05ac7f9ecd712e300ef7b8922ccaba98d948bb0aa1223b09f8021"
+    },
+    {
+      "path": "opentype.js/src/glyphset.js",
+      "sha256": "c21583d7483c2c32cd412a20114ed1c6dd80afb04dacbdee05e061010426d8b9"
+    },
+    {
+      "path": "opentype.js/src/hintingtt.js",
+      "sha256": "f226046e659690e92a28076063907cb7c0fdedbc8df55940fc8cc69275869ac9"
+    },
+    {
+      "path": "opentype.js/src/index.js",
+      "sha256": "fd169c6cea4af8444615bfb315b0833f7a5f69b2fcaeb38277329a9b602462de"
+    },
+    {
+      "path": "opentype.js/src/layout.js",
+      "sha256": "bca5680d279b793e1ffae0e39eea2e47f73faace69cbdb5aa3309bce12adc2f3"
+    },
+    {
+      "path": "opentype.js/src/opentype.js",
+      "sha256": "91cfe23e76ae5c606e44584e298eb5987d08b86ba844b2bd957986787b2d44fb"
+    },
+    {
+      "path": "opentype.js/src/parse.js",
+      "sha256": "1039c6aa775d0c208fcaa9ab8ad379589d7f683c41382a11de1df36fdcc9c2d8"
+    },
+    {
+      "path": "opentype.js/src/path.js",
+      "sha256": "f02bfe6de912d4da94620cb442a9bd64a6e16e12372466d7c3603f1160597d13"
+    },
+    {
+      "path": "opentype.js/src/position.js",
+      "sha256": "7a5ece8e7f2a9668616d167351b4aedec6cdcb3ded38ec22f41e50f8446f59f3"
+    },
+    {
+      "path": "opentype.js/src/substitution.js",
+      "sha256": "4ae65fe2b12ab7c479b29c72ed4634c57e82769dd0235753e00a2dab35dd8f0e"
+    },
+    {
+      "path": "opentype.js/src/table.js",
+      "sha256": "310261faf99b900d8bf4ea0710100540f1b7019d7c300a19b2b67c257f412d09"
+    },
+    {
+      "path": "opentype.js/src/tables/cff.js",
+      "sha256": "e5755e34d46021241ed2a2a331bc02860ce91d4e4bde6971c74f68c8441e6e73"
+    },
+    {
+      "path": "opentype.js/src/tables/cmap.js",
+      "sha256": "b6c347a94cae00556219d9c7df50ec9b29015a1c392b27f70e12afc3b552b205"
+    },
+    {
+      "path": "opentype.js/src/tables/fvar.js",
+      "sha256": "cb0d57ad507229df4c3fa2b348ef11d53226eb522e14ae54a9b1def96b460994"
+    },
+    {
+      "path": "opentype.js/src/tables/gdef.js",
+      "sha256": "b4f1d486352ea30c990afd661e823e052d7a514bdb076b925184b864f866a1cd"
+    },
+    {
+      "path": "opentype.js/src/tables/glyf.js",
+      "sha256": "7fbf3cce932e9b9c96058dc5930969e142b9a71f16feb5878cde443defb1e9ee"
+    },
+    {
+      "path": "opentype.js/src/tables/gpos.js",
+      "sha256": "a70d7b345e91f24307bbd94e1af012761ccdf0031e85b3a8e9068e4800602193"
+    },
+    {
+      "path": "opentype.js/src/tables/gsub.js",
+      "sha256": "a33ba3804548a5e3f0e594693af9cadb3d3f20ff23ec628edbf482e8c7770e3a"
+    },
+    {
+      "path": "opentype.js/src/tables/head.js",
+      "sha256": "fccdb6f1b3d235a4935c509ee047109af2f513e83571a64faf84dbdb73396fa2"
+    },
+    {
+      "path": "opentype.js/src/tables/hhea.js",
+      "sha256": "97593bb1ba40bd7c940e3a2741a0d0718cab1a2fa67bed3a1c3c44c65f02f869"
+    },
+    {
+      "path": "opentype.js/src/tables/hmtx.js",
+      "sha256": "876d8e74e14109ab8f0482a3ced6d5b9b091b9c4004f7849bc9363a951333359"
+    },
+    {
+      "path": "opentype.js/src/tables/kern.js",
+      "sha256": "b7cefa18f91649b8287e475e6e45e9cecd10e444e55e2f67b3f07b701f399541"
+    },
+    {
+      "path": "opentype.js/src/tables/loca.js",
+      "sha256": "07f3dec8feb725c1c605bcbbbbeb118e3dcc3f42be2e3591882a7a9f2534f2b2"
+    },
+    {
+      "path": "opentype.js/src/tables/ltag.js",
+      "sha256": "c1732a8043433340f670b783e3c346f60e87987c67de3b63cef44f0b8ef8d365"
+    },
+    {
+      "path": "opentype.js/src/tables/maxp.js",
+      "sha256": "1b9db6532e9ca58277ef68784f509bd554b59bafed6a12f086429f5ac48d42aa"
+    },
+    {
+      "path": "opentype.js/src/tables/meta.js",
+      "sha256": "b39a3206c7f453949c97bb31d2382640f6cbd71f6f5747fc16949c2c51a41da5"
+    },
+    {
+      "path": "opentype.js/src/tables/name.js",
+      "sha256": "49a64af6b1ad04b0ba65b2a013ccbea88633fb95af097979c7ad0ff2bbe40992"
+    },
+    {
+      "path": "opentype.js/src/tables/os2.js",
+      "sha256": "5b12027828909a22d6fd29682335f4d8f6a80a28c27f8428560a692fb524a7a1"
+    },
+    {
+      "path": "opentype.js/src/tables/post.js",
+      "sha256": "b48819969c01a57474ee8bf9b13e8a4f4fe6db1ea71803fc03104eee6ff81a31"
+    },
+    {
+      "path": "opentype.js/src/tables/sfnt.js",
+      "sha256": "3b39e2c209b5bc4a113bbbabc969361db203ee2ba6849c17b6b51c7066ecbb05"
+    },
+    {
+      "path": "opentype.js/src/tokenizer.js",
+      "sha256": "0317b8881f1b7dad6202b2253e037ad5a4c862246eed0ae898ceb40d4dbfa91d"
+    },
+    {
+      "path": "opentype.js/src/types.js",
+      "sha256": "11ab98b5c93a70d04e4922efde2a80749ebab18981bebb35060177bda899107d"
+    },
+    {
+      "path": "opentype.js/src/util.js",
+      "sha256": "fe9d276b7c51fbb67f36575195a0570974b9876b5161fd117ffa16c7cef41b48"
+    },
+    {
+      "path": "regenerator-runtime/package.json",
+      "sha256": "438ba14ad7859f5e16914e174e425afa8f5d9c21cf5ab208699a28454c4618ee"
+    },
+    {
+      "path": "regenerator-runtime/path.js",
+      "sha256": "29c3a3cc09287a723eb6b9452a8175ebfbad00f96f47939ae0709906f7b7a1ee"
+    },
+    {
+      "path": "regenerator-runtime/runtime.js",
+      "sha256": "e4fa2bcc7507e23fb226bad104bd3c526149ebc9891afbc4bb3a4a0c88afded3"
+    },
+    {
+      "path": "string.prototype.codepointat/codepointat.js",
+      "sha256": "3c0bc2d1ce0b1cf7cd2ff07f3b2c3d699dca658c5af4aa7bd4d1cb9f24b36611"
+    },
+    {
+      "path": "string.prototype.codepointat/package.json",
+      "sha256": "c807618901a6f10c77f191ee7822b4d26423ba3f7e6194799bee0df096ec3a0a"
+    },
+    {
+      "path": "tesseract.js-core/index.js",
+      "sha256": "cc5d319080bc2ef3c288128690ea598c8cbc1d1f2f13a6a750c0ba344ff5a162"
+    },
+    {
+      "path": "tesseract.js-core/package.json",
+      "sha256": "554b867684677c81aa3ffab61f31e83618445fa09adee99e8fff3515cee6ca54"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-lstm.js",
+      "sha256": "6510efc4e8b45c5465df30679b9911ffe0071cd2ee982fa064e6f5136ef2de85"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-lstm.wasm",
+      "sha256": "66b17df6e20c5329a17ffa9c202a47eaa3e32500b253d4c7f38e7f2bc01457c3"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-lstm.wasm.js",
+      "sha256": "eef5f8b2f8e20e150680b20adaec4a60babafee3adbe8a94583c81fee46e8680"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-relaxedsimd-lstm.js",
+      "sha256": "a37ac78b707e8d5d3d2e532cc3c4e69b04d127ea44a608f1e7de17640402aa5c"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm",
+      "sha256": "7985c92d4c64e7267d24cadffe1b2a1da6bf8aa55fdcaf953fe94fe122a24545"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-relaxedsimd-lstm.wasm.js",
+      "sha256": "861a536cf9ef8e63cb644d57bab39c388f37f7d6b6f60024b741c5f6b39a59b3"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-relaxedsimd.js",
+      "sha256": "716be037611f21b568347421f582f1e1a6456b6d5c3a7c2406c8a2a6c0136427"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-relaxedsimd.wasm",
+      "sha256": "45f8c9b516df326b6ae6b493ed3a6289df5cbd10490e7b6ff8bf5b12ea42d1da"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-relaxedsimd.wasm.js",
+      "sha256": "843074aa5bad1cc6421b74a86201768ced9f244795e4d81435435a61a40ce535"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-simd-lstm.js",
+      "sha256": "e48e2f02ddae3716c8dd24bf41cd290d4efa96892d689cdc4013c2545d63f469"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-simd-lstm.wasm",
+      "sha256": "34e8d50cac216427d86bf397d610fdd9f49492539bbcdfbfccc4eda20c810bea"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-simd-lstm.wasm.js",
+      "sha256": "c58b46a4c796c0b8afccf77591d5b875b6896b45d402bbce8caa6f5362447b38"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-simd.js",
+      "sha256": "da428fd7989ba749855ea16718a83b23e7ce04016fe31866ad2735813efc7133"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-simd.wasm",
+      "sha256": "7d237a13edfeb0fa2f104744fccde0a00e0c076c3e23b7a8fc7af75ec9af2c3e"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core-simd.wasm.js",
+      "sha256": "6b61ef4e911b5cf57e656bbfe983d6e2b3711a02dd164154ddda064566e8e09d"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core.js",
+      "sha256": "a824c1b99a19e122d87e4467fe16aabb56c495d6cc9a08bc58cb8a7342636b43"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core.wasm",
+      "sha256": "c7f5ace62ac0ad065e71e9c6725f1d7cdf82e7eda8fba532cbb9563964da7098"
+    },
+    {
+      "path": "tesseract.js-core/tesseract-core.wasm.js",
+      "sha256": "0bc6ce3e5fbbd0cd89706cf2fd70960e3372f4f01ee24265b26990808aaeb286"
+    },
+    {
+      "path": "tesseract.js/dist/tesseract.esm.min.js",
+      "sha256": "64871d76c75609fd5413b88a8171e2ef40deedd77d5875ba23df104b2d05eb29"
+    },
+    {
+      "path": "tesseract.js/dist/tesseract.min.js",
+      "sha256": "000c27d9cd0def655f77b36c72a389c0ab13793aa31cb4d7aab56d09c0afbc7e"
+    },
+    {
+      "path": "tesseract.js/dist/worker.min.js",
+      "sha256": "576b7df7e3393e137e51849357c9adb53fe7ac1bb69bfa06cf3d61520f182c6d"
+    },
+    {
+      "path": "tesseract.js/examples/node/download-pdf.js",
+      "sha256": "1e900e3f2d0c006e371acf027afec8f0a53eb39e737aa64d56a0e68f628b0d9a"
+    },
+    {
+      "path": "tesseract.js/examples/node/image-processing.js",
+      "sha256": "06843300f2924cbd5b5cafaabc923385547a28039d0b357614d199f873819b80"
+    },
+    {
+      "path": "tesseract.js/examples/node/recognize.js",
+      "sha256": "58645c0019ea89289add9ae4d6e85120573aac831c001e26b1b9d7bbba9eb590"
+    },
+    {
+      "path": "tesseract.js/examples/node/scheduler.js",
+      "sha256": "1eaf031d544112da2ebd1186051c6710bdc35e303135b5d2f84c77893b5cd861"
+    },
+    {
+      "path": "tesseract.js/karma.conf.js",
+      "sha256": "141c1b382803e1a3483366e0b0d51577a2cf9f6c19b46cb6128acafcc89b0405"
+    },
+    {
+      "path": "tesseract.js/package.json",
+      "sha256": "fa342f37afd665595eca66ee867197c47c9ac35a7967123d1132c39a40b3dfbd"
+    },
+    {
+      "path": "tesseract.js/scripts/rollup.esm.mjs",
+      "sha256": "ef7d5a2644b2c4605e85bf416b93a5516b7de4fe4df8e30db2d63074ed7529c2"
+    },
+    {
+      "path": "tesseract.js/scripts/server.js",
+      "sha256": "5cd640b147b7d29d5dbb7924eb6c8a4d84ca2894a15912b8f6222e4287adf754"
+    },
+    {
+      "path": "tesseract.js/scripts/test-helper.mjs",
+      "sha256": "cc69ece57fb789a7e2505940e16904d851ed39ebe46a23104c2d9d8d30ca512e"
+    },
+    {
+      "path": "tesseract.js/scripts/webpack.config.common.js",
+      "sha256": "d333039f12d485b2a54fcdb1aa6d6cd459148f01f1d66359b607eff1898f1a30"
+    },
+    {
+      "path": "tesseract.js/scripts/webpack.config.prod.js",
+      "sha256": "e6134fed4003abedac5316df0ad2b8b9e25cda9e9779bc7b8e74a10e84ba371c"
+    },
+    {
+      "path": "tesseract.js/src/constants/defaultOptions.js",
+      "sha256": "c133a00e603dde9ae7aa2b5a59fa3ded7cdd5c1846af1c36940bd866c7f09d1b"
+    },
+    {
+      "path": "tesseract.js/src/constants/imageType.js",
+      "sha256": "64df6196df12df3b9cd2009556d21c9da421cf6f8d6960f05ece04cf6963280f"
+    },
+    {
+      "path": "tesseract.js/src/constants/languages.js",
+      "sha256": "c1de5ac399d8dd62e6763ee7936b2e6241a05abac11e8925414386b1cc0bc4f8"
+    },
+    {
+      "path": "tesseract.js/src/constants/OEM.js",
+      "sha256": "01235a54415543fddf2c8c114328500fe6027e5ff5c084fe9d9a491c7895a442"
+    },
+    {
+      "path": "tesseract.js/src/constants/PSM.js",
+      "sha256": "3780ffd6bcd377d943546d42d3b00221d2d62f9a1c1f1df2bc8aed98ed48c3f3"
+    },
+    {
+      "path": "tesseract.js/src/createJob.js",
+      "sha256": "e96d0edb2d5fe1011f31f135518f0e79d934c6c3a512e66e87c4a3c4cfc601a1"
+    },
+    {
+      "path": "tesseract.js/src/createScheduler.js",
+      "sha256": "2f456f3ec13e5c89f32b52f5cef69ad3aa5bcb7af6e4a3d72997f57f054c7532"
+    },
+    {
+      "path": "tesseract.js/src/createWorker.js",
+      "sha256": "730c82036c801416256cdbf4bf36df934b0f25f2dcb3913454bccd9e2cfdb857"
+    },
+    {
+      "path": "tesseract.js/src/index.js",
+      "sha256": "882360f8435a9f2b80265fffc5df2a7c849c39afd05c36ffd89db9d1024979d0"
+    },
+    {
+      "path": "tesseract.js/src/Tesseract.js",
+      "sha256": "5eddc3f16fb0643f9cd4b7f1f8fd71316c262a0d2c29a5ac2ff9d6f5f2c03f7b"
+    },
+    {
+      "path": "tesseract.js/src/utils/getEnvironment.js",
+      "sha256": "90867901571990b7b8665567a81e10c827da9a1d2642328a619f9704f0a7eaef"
+    },
+    {
+      "path": "tesseract.js/src/utils/getId.js",
+      "sha256": "f27f8c6c0bbe48cb49dcd73afa4c3797c9701fce0d1e63a09185b3c1267cfe55"
+    },
+    {
+      "path": "tesseract.js/src/utils/log.js",
+      "sha256": "979b83c424ee6440894c51b0b0a41629f67e130d721fc33d2c703e60203fc3ad"
+    },
+    {
+      "path": "tesseract.js/src/utils/resolvePaths.js",
+      "sha256": "55333a374178c5c4ba30200a5f0471fb3523575062436cb9ca215fc19e7a7686"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/browser/cache.js",
+      "sha256": "7d6355676f282e48ba6c95242880ec6131570e21258f2cb7b8d23a1406b8247b"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/browser/getCore.js",
+      "sha256": "1b02ae0477af3201147c7ba4ac8f19248940b8e185a38f1f1e9f97a017280412"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/browser/gunzip.js",
+      "sha256": "91228afc0954f53c64e4428017dd0764ae51435164c17dcf4098e2b077431789"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/browser/index.js",
+      "sha256": "ed824cc16d15782a2764cb6264fb5f677c60d5bde92d03f7ab0537b3d818027c"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/constants/defaultOutput.js",
+      "sha256": "0bbce30ab5af59468849e19fa3ec01caf93e7a0760cb69b2a8955ee6d17d3909"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/index.js",
+      "sha256": "a5759d6d3d8beda31134dd041e2d3482b3adf26b6da4a3e7da9b1c5379114268"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/node/cache.js",
+      "sha256": "815947619b583b3bbe91cab4aa9825db0987e26f8dc762e14a11c592eb70dbbd"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/node/getCore.js",
+      "sha256": "139e22c350e002fd3794d32a850fc45f5593ee66f9160d70df5fd492bcbec4cb"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/node/gunzip.js",
+      "sha256": "aa725afcefa41fd181f6ddf9e1d228c5174e1e40c87c2c359b0b35b3d4b58f98"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/node/index.js",
+      "sha256": "a973c23ce067bc752c0bf602297eac843098e531ac03f3ea34cdf694326a6d02"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/utils/arrayBufferToBase64.js",
+      "sha256": "b8ef005b926588a88dbe3d7f61a2d00c817842578131c180ee1e9c5ada8d4ae1"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/utils/dump.js",
+      "sha256": "09a7e2585627056d48e5ae0facf77cd21a97fcd8219f0ca6abd21065d157ad9f"
+    },
+    {
+      "path": "tesseract.js/src/worker-script/utils/setImage.js",
+      "sha256": "608f928a37d0c456ef60ec3a6b1e9b17acc14ce3363fb39fed138aba7208490c"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/defaultOptions.js",
+      "sha256": "66a296b99446fdf1bc80004f601e17c2d1f77861874091923eb3d92c079c082f"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/index.js",
+      "sha256": "0886ce2448b0634a83eb15fbf2feb9db9d140ab1c68c5c87f5ecf4b82c40cec6"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/loadImage.js",
+      "sha256": "7c4a6b296aa741c6a4425b56570774c73125726ed7ffb5bba9645837fc814157"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/onMessage.js",
+      "sha256": "ac93c361f5b181668e49b2270f37f03a6b84cd43a76289e8c69223b1ced69634"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/send.js",
+      "sha256": "d07042e9f38faff1cf37dd3e51ec7cd24e7fcf27b244184320949254608cbc34"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/spawnWorker.js",
+      "sha256": "39a3b5dcb28a649111974ba97d14c6651ab4a48696034727cb8cc2706501b84f"
+    },
+    {
+      "path": "tesseract.js/src/worker/browser/terminateWorker.js",
+      "sha256": "2924d34de86a287933d54e4494248e2caa16277d0d5b53630dae0d2b06be03fb"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/defaultOptions.js",
+      "sha256": "da02fc10c3545154ae143d0cc762b2493cde4207272ee0f5ab5da6bea67249e7"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/index.js",
+      "sha256": "edc9de52fb13bba841158741c883a68f8adea9d2505869dfc63266a623ee38bd"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/loadImage.js",
+      "sha256": "fe47eb386a2a802b2621abec973e191fb9a0d9609dcf633dce085f82621d287f"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/onMessage.js",
+      "sha256": "f6a148f1ec9c175fcdee8565b82b8c5edc3058c69df644dedda7b422a9112b64"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/send.js",
+      "sha256": "d07042e9f38faff1cf37dd3e51ec7cd24e7fcf27b244184320949254608cbc34"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/spawnWorker.js",
+      "sha256": "0f1dc3715aa3abeb3ec28865a64c526d1cf5436c836aae53098201064f54c929"
+    },
+    {
+      "path": "tesseract.js/src/worker/node/terminateWorker.js",
+      "sha256": "264591091b8ab0bf015fc015e5e2d514917f3ead561668a0932efadc3508f4aa"
+    },
+    {
+      "path": "tiny-inflate/index.js",
+      "sha256": "203ccaa89e30ec4d6f9467a91758b0f55597424a817ea2107510bbadaab1b90d"
+    },
+    {
+      "path": "tiny-inflate/package.json",
+      "sha256": "7a97c9567b054c9294036537d42a112f4bd4263892fbfe2714e6acdf25816c6d"
+    },
+    {
+      "path": "tiny-inflate/test/index.js",
+      "sha256": "fe02e31c38a6fb8a6cc57b9d0dfc0a301f50b395f917ef5f1b3b5c4d7777dd9e"
+    },
+    {
+      "path": "tr46/index.js",
+      "sha256": "8194f9425ce9ab06ea9aebcd64a85ec064d95d61bb349f8f1c98762ad256638e"
+    },
+    {
+      "path": "tr46/lib/mappingTable.json",
+      "sha256": "b6b39724dca9011113a08d9d6910204062b58169e98952acdfbd19bf2c31bbff"
+    },
+    {
+      "path": "tr46/package.json",
+      "sha256": "615087f58ee138fd35c2b414c355b72e36e5919725b8aecc1c34f6a5585b9779"
+    },
+    {
+      "path": "wasm-feature-detect/dist/cjs/index.cjs",
+      "sha256": "3ca428f1447688fbdee661e4ae499209f85afa07ddcf2b89436ab005c4519c2f"
+    },
+    {
+      "path": "wasm-feature-detect/dist/esm/index.js",
+      "sha256": "7c19797ce38b9f2c85317143497c1aab83095d7f58e7a0c04df608887b9159ce"
+    },
+    {
+      "path": "wasm-feature-detect/dist/umd/index.js",
+      "sha256": "d688979e97927d842e77ae79c07859a00f1fc5eea315314e4f0e0d9011003bb3"
+    },
+    {
+      "path": "wasm-feature-detect/package.json",
+      "sha256": "97cb57c6ac39e8918fe07d06a6096cb95fa07b4914be590ecc2e16c37902cf97"
+    },
+    {
+      "path": "webidl-conversions/lib/index.js",
+      "sha256": "0b29621626c38ddda2a8e20787c32d09db10dd031ea743c5e270b59d46754a84"
+    },
+    {
+      "path": "webidl-conversions/package.json",
+      "sha256": "e26568c06b82596d754c7490fd568b4b3f970b3b97c55020d42f65990d0c86af"
+    },
+    {
+      "path": "whatwg-url/lib/public-api.js",
+      "sha256": "0cbda6401c6179c4fb2ef0cebeccfb127485fee6f0ed5c129a8a539d4cd29018"
+    },
+    {
+      "path": "whatwg-url/lib/URL-impl.js",
+      "sha256": "e60103ff74b8bfc4001f5c05eea482f554de610cb5fc4e7ccbfc5aef9e443706"
+    },
+    {
+      "path": "whatwg-url/lib/url-state-machine.js",
+      "sha256": "e038db71d8a2313d7d20ad6dd1116a2fcb34b41e39f7a2364c70ff1aff548850"
+    },
+    {
+      "path": "whatwg-url/lib/URL.js",
+      "sha256": "3bd67335fc72b50924fa35523c2b0b73dce9cb814f6bae82644ccb1f22560706"
+    },
+    {
+      "path": "whatwg-url/lib/utils.js",
+      "sha256": "96b941934b9050815f9397bc6796ea8611bfa00c5886587d81da64a23841e3b9"
+    },
+    {
+      "path": "whatwg-url/package.json",
+      "sha256": "05a015c4176246f051bbaa3a543ed82480a4a4d85360283e049f159ba014b008"
+    },
+    {
+      "path": "zlibjs/bin/crc32.dev.min.js",
+      "sha256": "5205307bc8a39210fdd617279e7de2fdb4b39baea7b3b939174584ee68fbb107"
+    },
+    {
+      "path": "zlibjs/bin/crc32.min.js",
+      "sha256": "2ea4037457a57437177020b8016d105fb958d863edb33b0abcc5718b1b0fa712"
+    },
+    {
+      "path": "zlibjs/bin/deflate.dev.min.js",
+      "sha256": "0746cb5465755f2289f51b732c72c29e2169c0a84822cc57a8c26985f6e8112d"
+    },
+    {
+      "path": "zlibjs/bin/deflate.min.js",
+      "sha256": "d14d83f01b98df0ff6e858dd9ddbbb041410a5a73e16678e638ac8d0572d4370"
+    },
+    {
+      "path": "zlibjs/bin/gunzip.dev.min.js",
+      "sha256": "5522d8355a999ad91deefdd9327db835a23f68270be9e2621fa456d9a25cbc41"
+    },
+    {
+      "path": "zlibjs/bin/gunzip.min.js",
+      "sha256": "497ebe27be7ea1833551745e105661470c8bf1a45124935e32cdb5901bc81403"
+    },
+    {
+      "path": "zlibjs/bin/gzip.dev.min.js",
+      "sha256": "92dc7c2f5f9f41657d21dbe48895cf1246d8c0e068dfca6269b25d481ab2f641"
+    },
+    {
+      "path": "zlibjs/bin/gzip.min.js",
+      "sha256": "00118a3dde872487c43763455f7c474a4571c58ce496ff66104c9bac22386816"
+    },
+    {
+      "path": "zlibjs/bin/inflate_stream.dev.min.js",
+      "sha256": "3f133a6add5fd28894f59686a118aaadb434fcbfc02ff79e94e3996371ef501c"
+    },
+    {
+      "path": "zlibjs/bin/inflate_stream.min.js",
+      "sha256": "5072a18cb8c1d10536e7947e3550b6b1007bee60074d5970b708c88d7fdf0a2e"
+    },
+    {
+      "path": "zlibjs/bin/inflate.dev.min.js",
+      "sha256": "850cd25f382d7adf4c7d43c60c55741a64f5d4e1bb93637cef6ac06d7abaecac"
+    },
+    {
+      "path": "zlibjs/bin/inflate.min.js",
+      "sha256": "550b17ae3db8a3dcd31e6af365e9abb7ddbcc28f798f9b0cc92c27ca237afc5b"
+    },
+    {
+      "path": "zlibjs/bin/node-zlib.dev.js",
+      "sha256": "262810543818eb04bb1f89a790ddf0712dce8af7a8e59180d01bdb039e608d38"
+    },
+    {
+      "path": "zlibjs/bin/node-zlib.js",
+      "sha256": "29c696dd3a05fe913959064ec64d1e5808340d390f10698632efdca506edf1e9"
+    },
+    {
+      "path": "zlibjs/bin/rawdeflate.dev.min.js",
+      "sha256": "d6c81184b804ead95699f7b45b372638e01caf03dffd012826a7c3b726860fb1"
+    },
+    {
+      "path": "zlibjs/bin/rawdeflate.min.js",
+      "sha256": "c679b878fdb20e0fb0e162843af12c1fedcd4db2d348565e594e299545e778ee"
+    },
+    {
+      "path": "zlibjs/bin/rawinflate.dev.min.js",
+      "sha256": "95d8e29a2cb0e2a432dcca2ff37acb6e44cfa29f7d738458c8f797cb447adb1a"
+    },
+    {
+      "path": "zlibjs/bin/rawinflate.min.js",
+      "sha256": "ac29c00716cfb7d7b063c07702cae932505cb5753e4232d79b0b2f5a85897a24"
+    },
+    {
+      "path": "zlibjs/bin/unzip.dev.min.js",
+      "sha256": "a74129b6fc0bdd89c9f4d62bd3b1df45aa84aee2569a66d0fb100e14a53fc145"
+    },
+    {
+      "path": "zlibjs/bin/unzip.min.js",
+      "sha256": "a4aa1b524ccf4ca327597e725c652de792e9ed6f696e868085a5e223f86022be"
+    },
+    {
+      "path": "zlibjs/bin/zip.dev.min.js",
+      "sha256": "555a3618512c48257d68d881cf7fe14a8744a502544ca81bcde18310f6df39a6"
+    },
+    {
+      "path": "zlibjs/bin/zip.min.js",
+      "sha256": "74b2c7bf87295599d5c32ca192404c2a660a943fd7e63a728aaad5b21f98864f"
+    },
+    {
+      "path": "zlibjs/bin/zlib_and_gzip.dev.min.js",
+      "sha256": "0a48515934e35c2a9449be829a20f11eaa16703fdac5b122cd40e1b41d8892ff"
+    },
+    {
+      "path": "zlibjs/bin/zlib_and_gzip.min.js",
+      "sha256": "95eba9c13bcf7a0446d55ae26df993932352bf6a467e2d2fefe311495621add1"
+    },
+    {
+      "path": "zlibjs/bin/zlib.dev.min.js",
+      "sha256": "568ffa8b67604db0056afc7a935ce724f496e628c18fb00454eb979701bf2247"
+    },
+    {
+      "path": "zlibjs/bin/zlib.min.js",
+      "sha256": "8b75479e72595b2a0c2c52f9a6386a2e169bd04a30fe11fce2066b7b888810f1"
+    },
+    {
+      "path": "zlibjs/bin/zlib.pretty.dev.js",
+      "sha256": "3b3d1949747d765b14adcd6afccdeb268ab943b271bacc6dad1d445e8ce815ea"
+    },
+    {
+      "path": "zlibjs/bin/zlib.pretty.js",
+      "sha256": "d9f2c06525d818da257c7cdc90aaf127a501b9014f6428ff2313130fff23bc2a"
+    },
+    {
+      "path": "zlibjs/package.json",
+      "sha256": "5a087e0b211482ab3ab1de0ede25efe4296f77830ec5b7ec6fea357d68af9ede"
+    }
+  ]
+}

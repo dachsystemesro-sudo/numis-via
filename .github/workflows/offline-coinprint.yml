@@ -1,0 +1,51 @@
+name: Offline CoinPrint prototype
+on:
+  pull_request:
+    branches: [main, feat/coinprint-collection-card-20261207]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: offline-coinprint-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - run: npm ci
+      - run: npm run check
+      - run: python3 scripts/build-windows-helper.py --check
+      - run: npm run evidence:audit
+      - run: npm run sources:check
+      - run: npm run readiness:audit
+  offline-ocr:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - run: npm ci --prefix offline-recognition --ignore-scripts
+      - name: Explicit bounded provisioning, pinned hashes and licenses
+        run: node scripts/setup-offline-ocr.mjs
+      - name: Actual offline OCR, independent glyphs, adversarial fixtures and loopback API
+        env:
+          NUMIS_OCR_INTEGRATION: '1'
+        run: node --test test/offline-coinprint.test.js test/offline-reference-followup.test.js
+      - run: npm run sources:check
