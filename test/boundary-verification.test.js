@@ -10,7 +10,7 @@ for(const kind of BOUNDARY_SCENES)test('independent boundary profiles: '+kind,as
  for(const turns of [0,1,2,3])for(const dark of [false,true]){
   const s=await makeBoundaryScene(kind,{turns,dark}),before=sha256(s.gray),r=verifyCoinBoundary(s.gray,s.width,s.height,s.mask);validateCoinBoundary(r);
   assert.equal(sha256(s.gray),before);assert.equal(r.input_gray_sha256,before);assert.equal(r.text,null);assert.equal(r.semantic_kind,'unknown');assert.equal(r.pixel_suppression_allowed,false);assert.equal(r.proposal_adjusted,false);assert.equal(r.independent_photographic_evidence,false);assert.equal(r.rays.length,96);
-  if(['clean','weak-letters','perimeter-sign'].includes(kind))assert.equal(r.status,'consistent',JSON.stringify(r.blocking_reasons));
+  if(['clean','rough-background','vertical-near','rim','weak-letters','perimeter-sign'].includes(kind))assert.equal(r.status,'consistent',JSON.stringify(r.blocking_reasons));
   else assert.equal(r.status,'uncertain',kind);
   assert.ok(JSON.stringify(r).length<100000);assert.ok(r.rays.every(a=>a.transitions.length<=3));
   for(const a of r.rays)for(const p of a.transitions)assert.ok(Math.abs(Math.hypot(...p.proposal_xy)-p.radius)<1e-12);

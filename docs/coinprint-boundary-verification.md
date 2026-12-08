@@ -1,5 +1,9 @@
 # Kontrola hranice mince – syntetický prototyp nad PR #39
 
+Historický návrh PR #40. Následnú zmenu merania a jeho obmedzenia opisuje
+[COINPRINT_USABILITY.md](COINPRINT_USABILITY.md); historické výsledky sa nesmú
+považovať za merania novej verzie.
+
 Pôvodný lokalizátor navrhuje kruh hlasovaním gradientov na zmenšenom,
 rozmazanom obraze. Radiálna ochrana PR #39 kontroluje lokálny kontrast
 nemaskovaných pixelov, nie význam komponentov. Ani jeden krok nedokazuje,
