@@ -11,6 +11,7 @@ import {parseTsv,boundedRaw} from './observations.mjs';
 import {validateSurfaceOptions,makeDerivatives,mappedRegion} from './surface-transforms.mjs';
 import {selectRadialBand,fairShares,annotateSeams} from './polar-planning.mjs';
 import {geometryCoverage} from './geometry-coverage.mjs';
+import {fragmentSourceMap} from './fragment-source-map.mjs';
 sharp.cache(false);sharp.concurrency(1);
 let worker,stage='input';
 try{
@@ -31,7 +32,7 @@ try{
   const orientation=meta.orientation??1,ow=orientation>=5?meta.height:meta.width,oh=orientation>=5?meta.width:meta.height,r=o.region??[0,0,1,1],left=Math.floor(r[0]*ow),top=Math.floor(r[1]*oh),right=Math.ceil((r[0]+r[2])*ow),bottom=Math.ceil((r[1]+r[3])*oh);
   const png=await sharp(bytes,opts).rotate().flatten({background:'white'}).extract({left,top,width:right-left,height:bottom-top}).resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true}).png().toBuffer(),d=await sharp(png).greyscale().raw().toBuffer({resolveWithObject:true});gray=d.data;w=d.info.width;h=d.info.height;sourceRegion=[left/ow,top/oh,(right-left)/ow,(bottom-top)/oh];frameHash=sha256(png);result.region_review='declared_crop_not_confirmed_year_location';
  }
- let band=null;if(gray&&mask){stage='radial_selection';band=selectRadialBand(gray,w,h,mask,coverageGray);result.radial_band=band;if(band.status!=='selected'){result.reason=band.reason;result.missing_evidence.push('unambiguous_radial_text_band','visible_radial_stroke_coverage');gray=null;}}
+ let band=null;if(gray&&mask){stage='radial_selection';band=selectRadialBand(gray,w,h,mask,coverageGray);result.radial_band=band;result.radial_fragment_mapping=fragmentSourceMap(band.stroke_coverage,result.face_derivation,meta.orientation??1,result.input_sha256);if(band.status!=='selected'){result.reason=band.reason;result.missing_evidence.push('unambiguous_radial_text_band','visible_radial_stroke_coverage');gray=null;}}
  if(gray){
   stage='assets';verifyProviderFiles();verifyAssets();
   stage='derivatives';const derivatives=await makeDerivatives(gray,w,h,{original_sha256:result.input_sha256,frame_sha256:frameHash,source_region:sourceRegion,orientation:meta.orientation??1},mask,band);

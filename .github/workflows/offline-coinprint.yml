@@ -1,7 +1,7 @@
 name: Offline CoinPrint prototype
 on:
   pull_request:
-    branches: [main, feat/coinprint-collection-card-20261207, feat/offline-coinprint-ocr-20261207, fix/offline-geometry-isolation-20261207, fix/coinprint-roi-partial-ocr-20261207, feat/coinprint-curved-relief-20261208, feat/coinprint-adaptive-polar-20261208]
+    branches: [main, feat/coinprint-collection-card-20261207, feat/offline-coinprint-ocr-20261207, fix/offline-geometry-isolation-20261207, fix/coinprint-roi-partial-ocr-20261207, feat/coinprint-curved-relief-20261208, feat/coinprint-adaptive-polar-20261208, fix/coinprint-radial-coverage-20261208]
   workflow_dispatch:
 permissions:
   contents: read
@@ -49,5 +49,5 @@ jobs:
           NUMIS_OCR_INTEGRATION: '1'
         # Share no CPU with other OCR test files: preserve real time budgets,
         # rather than making optional geometry depend on runner core count.
-        run: node --test --test-concurrency=1 test/offline-coinprint.test.js test/offline-reference-followup.test.js test/component-isolation.test.js test/coin-region.test.js test/surface-analysis.test.js test/adaptive-polar.test.js test/radial-coverage.test.js test/local-coinprint.test.js
+        run: node --test --test-concurrency=1 test/offline-coinprint.test.js test/offline-reference-followup.test.js test/component-isolation.test.js test/coin-region.test.js test/surface-analysis.test.js test/adaptive-polar.test.js test/radial-coverage.test.js test/boundary-fragment.test.js test/local-coinprint.test.js
       - run: npm run sources:check
