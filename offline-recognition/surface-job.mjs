@@ -10,6 +10,7 @@ import {runGeometry} from './geometry-runner.mjs';
 import {parseTsv,boundedRaw} from './observations.mjs';
 import {validateSurfaceOptions,makeDerivatives,mappedRegion} from './surface-transforms.mjs';
 import {selectRadialBand,fairShares,annotateSeams} from './polar-planning.mjs';
+import {geometryCoverage} from './geometry-coverage.mjs';
 sharp.cache(false);sharp.concurrency(1);
 let worker,stage='input';
 try{
@@ -18,19 +19,19 @@ try{
  const o=validateSurfaceOptions(req.options),bytes=Buffer.from(req.image_base64,'base64');if(!bytes.length||bytes.length>10*1024*1024)throw Error('image_byte_limit');rejectAnimatedPng(bytes);
  const opts={limitInputPixels:25_000_000,failOn:'warning',animated:false},meta=await sharp(bytes,opts).metadata();if(!['jpeg','png','webp'].includes(meta.format)||(meta.pages??1)!==1||meta.width<24||meta.height<24)throw Error('image_format_or_dimensions');
  const result={schema_version:'coinprint-surface-lab/1',input_sha256:sha256(bytes),view:{declared:o.view,verified:false},purpose:o.purpose,derivatives:[],conflicts:[],year:null,denomination:null,identity:null,valuation_allowed:false,passport_issuance_allowed:false,decision:'BLOCKED',processing_status:'PARTIAL',accuracy:'NOT_MEASURED',source_photo_count:1,independent_source_quorum_met:false,missing_evidence:['independent_photographs','independent_expert_review','validated_embossed_text_accuracy','complete_view_and_region_review']};
- let gray,w,h,mask=null,sourceRegion=[0,0,1,1],frameHash;
+ let gray,coverageGray,w,h,mask=null,sourceRegion=[0,0,1,1],frameHash;
  if(o.view==='unknown'){result.reason='capture_view_required';}
  else if(['obverse','reverse'].includes(o.view)){
   stage='localization';const c=await makeContext(bytes),l=c.width>=24&&c.height>=24?await runLocalization(c.gray,c.width,c.height):{status:'uncertain',reason:'localization_resolution_too_small'};result.localization=l;
   if(l.status!=='localized')result.reason=l.reason;
   else if(o.purpose!=='inscription')result.reason='numeral_detail_region_required';
-  else{const roi=await deriveCoinRegion(bytes,meta,c,l);gray=roi.gray;w=roi.working.width;h=roi.working.height;mask=roi.working.derivation.mask;sourceRegion=roi.working.source_region;frameHash=roi.working.sha256;result.face_derivation=roi.working;}
+  else{const roi=await deriveCoinRegion(bytes,meta,c,l);gray=roi.gray;coverageGray=roi.unmasked_gray;w=roi.working.width;h=roi.working.height;mask=roi.working.derivation.mask;sourceRegion=roi.working.source_region;frameHash=roi.working.sha256;result.face_derivation=roi.working;}
  }else{
   // Detail and edge are declared capture views. Neither requires a circle.
   const orientation=meta.orientation??1,ow=orientation>=5?meta.height:meta.width,oh=orientation>=5?meta.width:meta.height,r=o.region??[0,0,1,1],left=Math.floor(r[0]*ow),top=Math.floor(r[1]*oh),right=Math.ceil((r[0]+r[2])*ow),bottom=Math.ceil((r[1]+r[3])*oh);
   const png=await sharp(bytes,opts).rotate().flatten({background:'white'}).extract({left,top,width:right-left,height:bottom-top}).resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true}).png().toBuffer(),d=await sharp(png).greyscale().raw().toBuffer({resolveWithObject:true});gray=d.data;w=d.info.width;h=d.info.height;sourceRegion=[left/ow,top/oh,(right-left)/ow,(bottom-top)/oh];frameHash=sha256(png);result.region_review='declared_crop_not_confirmed_year_location';
  }
- let band=null;if(gray&&mask){stage='radial_selection';band=selectRadialBand(gray,w,h,mask);result.radial_band=band;if(band.status!=='selected'){result.reason=band.reason;result.missing_evidence.push('unambiguous_radial_text_band');gray=null;}}
+ let band=null;if(gray&&mask){stage='radial_selection';band=selectRadialBand(gray,w,h,mask,coverageGray);result.radial_band=band;if(band.status!=='selected'){result.reason=band.reason;result.missing_evidence.push('unambiguous_radial_text_band','visible_radial_stroke_coverage');gray=null;}}
  if(gray){
   stage='assets';verifyProviderFiles();verifyAssets();
   stage='derivatives';const derivatives=await makeDerivatives(gray,w,h,{original_sha256:result.input_sha256,frame_sha256:frameHash,source_region:sourceRegion,orientation:meta.orientation??1},mask,band);
@@ -58,7 +59,7 @@ try{
   const geometryQuotas=fairShares(geometryPending.map(g=>g.words.length));result.budget_allocation={policy:'fair_round_robin_capped_counts/1',limit:128,ocr:ocrQuotas,geometry:geometryQuotas};
   for(const [index,d] of derivatives.entries()){
    const g=geometryPending[index],words=g.words.slice(0,geometryQuotas[index]).map(({text,region,status})=>({text,region,status}));
-   const item=result.derivatives[index],covered=g.status==='complete'&&words.length===g.words.length;item.geometry={status:covered?'complete':'incomplete',algorithm_status:g.status,reason:words.length<g.words.length?'surface_geometry_word_budget':g.reason,words,coverage_complete:covered,word_count:g.words.length,outbound_transport_attempts:g.outbound_transport_attempts??null};
+   const item=result.derivatives[index],covered=g.status==='complete'&&words.length===g.words.length;item.geometry={status:covered?'complete':'incomplete',algorithm_status:g.status,reason:words.length<g.words.length?'surface_geometry_word_budget':g.reason,words,coverage_complete:covered,word_count:g.words.length,spatial_diagnostics:geometryCoverage(g,geometryQuotas[index],d.binding),outbound_transport_attempts:g.outbound_transport_attempts??null};
    for(const v of [...item.ocr.words,...item.geometry.words])v.mapping=mappedRegion(v.region,item.binding);
    item.literal_four_digit_candidates=o.view==='edge'?[]:item.ocr.words.filter(v=>/^\d{4}$/.test(v.text)).map(v=>({literal:v.text,status:'unverified_ocr_literal',region:v.region,mapping:v.mapping}));
    const values=new Set([...item.ocr.words,...item.geometry.words].filter(v=>v.text&&/^\d{4}$/.test(v.text)).map(v=>v.text));if(values.size>1)result.conflicts.push({code:'competing_four_digit_literals',derivative:index,values:[...values]});

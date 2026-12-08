@@ -72,7 +72,7 @@ export async function makeDerivatives(gray,w,h,base,arcMask=null,band=null){
   const png=await sharp(pixels,{raw:{width,height,channels:1}}).png().toBuffer();
   const transform={...spec,source_width:w,source_height:h,normalization:normalization.evidence};
   const verification=arcMask?polarOriginal:await sharp(gray,{raw:{width:w,height:h,channels:1}}).rotate(spec.turns*90).greyscale().raw().toBuffer();
-  output.push({png,gray:pixels,verification_gray:verification,width,height,binding:{...base,parent_gray_sha256:sha256(gray),normalized_gray_sha256:sha256(arcMask?pixels:normalized),radial_profile_sha256:band?.profile_sha256??null,radial_selection_sha256:band?.selection_sha256??null,png_sha256:sha256(png),gray_sha256:sha256(pixels),verification_gray_sha256:sha256(verification),width,height,transform}});
+  output.push({png,gray:pixels,verification_gray:verification,width,height,binding:{...base,parent_gray_sha256:sha256(gray),normalized_gray_sha256:sha256(arcMask?pixels:normalized),radial_profile_sha256:band?.profile_sha256??null,radial_selection_sha256:band?.selection_sha256??null,radial_coverage_sha256:band?.stroke_coverage?.sha256??null,png_sha256:sha256(png),gray_sha256:sha256(pixels),verification_gray_sha256:sha256(verification),width,height,transform}});
  }
  return output;
 }
