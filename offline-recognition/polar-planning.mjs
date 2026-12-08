@@ -26,7 +26,11 @@ export function selectRadialBand(gray,w,h,mask,coverageGray=gray){
  const best=ranges[0],step=(p.search_outer-p.search_inner)/p.radial_bins,inner=Math.max(p.search_inner,p.search_inner+(best.first-3)*step),outer=Math.min(p.search_outer,p.search_inner+(best.last+4)*step);
  if(outer-inner>.48)return {...shared,status:'uncertain',reason:'radial_texture_ambiguous',inner:null,outer:null};
  // Minimum width protects thin strokes from an overly tight profile peak.
- const mid=(inner+outer)/2;let lo=Math.max(p.search_inner,Math.min(inner,mid-.11)),hi=Math.min(p.search_outer,Math.max(outer,mid+.11));
+ const mid=(inner+outer)/2;let lo=inner,hi=outer;
+ // At a domain edge grow the minimum width INTO available image space, not
+ // symmetrically toward a rim. The unchanged unmasked guard must still prove
+ // stroke coverage; no component, letter or uncertain pixel is suppressed.
+ if(hi-lo<.22){if(mid>.80)lo=Math.max(p.search_inner,hi-.22);else if(mid<.60)hi=Math.min(p.search_outer,lo+.22);else{lo=Math.max(p.search_inner,mid-.11);hi=Math.min(p.search_outer,mid+.11);}}
  const coverage=assessRadialCoverage(coverageGray,w,h,mask,lo,hi);shared.stroke_coverage=coverage;
  if(coverage.status!=='complete')return {...shared,status:'uncertain',reason:coverage.reason,inner:null,outer:null};
  [lo,hi]=coverage.proposed_band;
