@@ -44,8 +44,10 @@ jobs:
       - run: npm ci --prefix offline-recognition --ignore-scripts
       - name: Explicit bounded provisioning, pinned hashes and licenses
         run: node scripts/setup-offline-ocr.mjs
-      - name: Actual offline OCR, independent glyphs, adversarial fixtures and loopback API
+      - name: Serial offline OCR, independent glyphs, adversarial fixtures and loopback API
         env:
           NUMIS_OCR_INTEGRATION: '1'
-        run: node --test test/offline-coinprint.test.js test/offline-reference-followup.test.js test/component-isolation.test.js test/coin-region.test.js test/surface-analysis.test.js test/adaptive-polar.test.js test/radial-coverage.test.js test/local-coinprint.test.js
+        # Share no CPU with other OCR test files: preserve real time budgets,
+        # rather than making optional geometry depend on runner core count.
+        run: node --test --test-concurrency=1 test/offline-coinprint.test.js test/offline-reference-followup.test.js test/component-isolation.test.js test/coin-region.test.js test/surface-analysis.test.js test/adaptive-polar.test.js test/radial-coverage.test.js test/local-coinprint.test.js
       - run: npm run sources:check
