@@ -27,7 +27,7 @@ export function localizeDisk(gray,width,height){
   return {x:cx,y:cy,radius:r,support,polarity,min_sector_support:minSector,mean_contrast:hits?contrast/hits:0,edge_alignment_error:hits?offsets/hits:2,disk_contrast:diskContrast,visible_fraction:visible/96,clipped:cx-r-3<0||cy-r-3<0||cx+r+3>=width||cy+r+3>=height,score:support*polarity};
  }
  const proposals=[];
- for(const c of regions.proposals){if(c.level_support<2)continue;if(stats.coarse_circle_checks>=LOCALIZER_LIMITS.max_checks)return none('localization_search_limit');const p=measure(Math.round(c.x),Math.round(c.y),Math.round(c.radius));if(p.support>=.65&&p.polarity>=.85&&p.visible_fraction>=.5)proposals.push(p);}
+ for(const c of regions.proposals){if(stats.coarse_circle_checks>=LOCALIZER_LIMITS.max_checks)return none('localization_search_limit');const p=measure(Math.round(c.x),Math.round(c.y),Math.round(c.radius));if(p.support>=.65&&p.polarity>=.85&&p.visible_fraction>=.5)proposals.push(p);}
  const groups=[];proposals.sort((a,b)=>b.score-a.score);for(const p of proposals)if(!groups.some(q=>Math.hypot(q.x-p.x,q.y-p.y)<Math.max(6,p.radius*.08)&&Math.abs(q.radius-p.radius)<Math.max(6,p.radius*.08)))groups.push(p);
  if(groups.length>8||stats.refinement_checks+groups.length*125>LOCALIZER_LIMITS.max_refinement_checks)return none('localization_search_limit');
  const refined=groups.map(p=>{let best=p;for(let dy=-2;dy<=2;dy++)for(let dx=-2;dx<=2;dx++)for(let dr=-2;dr<=2;dr++){const q=measure(p.x+dx,p.y+dy,p.radius+dr,true);if(q.score>best.score||q.score===best.score&&(q.edge_alignment_error<best.edge_alignment_error||q.edge_alignment_error===best.edge_alignment_error&&q.mean_contrast>best.mean_contrast))best=q;}return best;});

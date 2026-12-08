@@ -62,5 +62,5 @@ jobs:
         with:
           node-version: '24'
       - run: npm ci
-      - name: 240 synthetic cases, 24 conditions, separate stage and risk metrics
+      - name: 240 grid cases + weak second-disk control, separate stage and risk metrics
         run: node --max-old-space-size=384 scripts/usability-benchmark.mjs --check

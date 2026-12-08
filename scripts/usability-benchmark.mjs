@@ -2,7 +2,7 @@ import assert from 'node:assert/strict';
 import {runUsabilityBenchmark} from '../offline-recognition/usability-benchmark.mjs';
 if(process.argv.length!==3||process.argv[2]!=='--check')throw Error('check_only_no_image_input');
 const r=await runUsabilityBenchmark(),a=r.current.summary,b=r.baseline.summary;
-assert.equal(r.cases,240);assert.equal(Object.keys(r.current.by_condition).length,24);
+assert.equal(r.cases,241);assert.equal(Object.keys(r.current.by_condition).length,24);
 assert.ok(a.localization_success.rate>=.85);assert.ok(a.localization_success.numerator>b.localization_success.numerator);
 assert.ok(a.end_to_end_text_completion.rate>=b.end_to_end_text_completion.rate+.15);
 assert.equal(a.invalid_scene_localization.numerator,0);assert.equal(a.localization_false_acceptance.numerator,0);assert.equal(a.boundary_false_consistency.numerator,0);assert.equal(a.radial_false_completion.numerator,0);assert.equal(a.unsafe_gate_completion.numerator,0);assert.equal(a.safe_rejection.rate,1);assert.equal(a.blank_without_invented_text.rate,1);

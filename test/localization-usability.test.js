@@ -14,8 +14,11 @@ import {sha256} from '../offline-recognition/asset-integrity.mjs';
 const specs=usabilitySpecs(),pick=(background,capture='even',content='central-text',variant=0)=>specs.find(s=>s.background===background&&s.capture===capture&&s.content===content&&s.kind==='single'&&s.variant===variant);
 const hash=v=>sha256(Buffer.from(JSON.stringify(v)));
 test('baseline comparison pins the exact canonical PR40 source, not a renamed current engine',()=>{assert.equal(Object.keys(verifyBenchmarkBaselines()).length,3);});
-test('fixture inventory separates all 24 conditions, blank/text and 96 rejection controls',()=>{
- assert.equal(specs.length,240);assert.equal(new Set(specs.map(s=>s.id)).size,240);for(const b of BACKGROUNDS)for(const c of CAPTURES)assert.equal(specs.filter(s=>s.background===b&&s.capture===c).length,10);assert.equal(specs.filter(s=>s.kind!=='single').length,96);
+test('fixture inventory separates all 24 conditions, blank/text and 97 rejection controls',()=>{
+ assert.equal(specs.length,241);assert.equal(new Set(specs.map(s=>s.id)).size,241);for(const b of BACKGROUNDS)for(const c of CAPTURES)assert.equal(specs.filter(s=>s.background===b&&s.capture===c).length,b==='wood'&&c==='even'?11:10);assert.equal(specs.filter(s=>s.kind!=='single').length,97);
+});
+test('a weak second disk supported at only ONE threshold must not be skipped to claim a unique coin',async()=>{
+ const s=await makeUsabilityScene(specs.find(s=>s.kind==='multiple-weak')),c=await makeContext(s.bytes),p=regionDiskProposals(c.gray,c.width,c.height);assert.ok(p.proposals.some(p=>Math.hypot(p.x-425,p.y-75)<2&&p.level_support===1));const r=await runLocalization(c.gray,c.width,c.height);assert.equal(r.status,'uncertain');assert.equal(r.circle,null);assert.equal(r.reason,'multiple_disk_candidates');assert.equal(r.proposal_route,'multilevel_region_fallback');
 });
 test('already localized simple primary images retain exactly the PR40 circle and decisions',async()=>{
  for(const variant of [0,1]){const s=await makeUsabilityScene(pick('plain','even','central-text',variant)),c=await makeContext(s.bytes),a=old(c.gray,c.width,c.height),b=localizeDisk(c.gray,c.width,c.height);assert.equal(a.status,'localized');assert.equal(b.proposal_route,'primary_gradient');assert.deepEqual(b.circle,a.circle);}

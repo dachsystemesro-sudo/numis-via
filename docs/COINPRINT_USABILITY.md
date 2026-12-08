@@ -13,6 +13,13 @@ a 1000 spresňujúcich kontrol. Pretečenie zoznamu 64 oblastí blokuje výsledo
 Negatívny nález viacerých diskov alebo odrezanej mince sa doplnkovou cestou
 neobchádza. Proces zostáva 3 s, 64 MiB + 8 MiB, raster najviac 640².
 
+Oponentský test odhalil slabý druhý disk s kontrastom 26, ktorý vytvoril návrh
+iba na jedinom jasovom prahu. Predvýber podľa aspoň dvoch prahov by ho zahodil
+a nesprávne deklaroval jediný disk. Tento predvýber je odstránený: **aj návrh
+z jediného prahu musí byť geometricky preverený**. Dodatočný negatívny prípad
+je súčasťou regresií, celého benchmarku aj vizuálneho balíka. Zmena nezvyšuje
+rozpočet; ak sa všetky relevantné návrhy doň nezmestia, výsledok je BLOCKED.
+
 Pôvodná kontrola hranice zamieňala ľubovoľný lokálny kontrast pozadia za
 alternatívny obvod. Nová schéma `coin-boundary-verification/2` zisťuje prechod
 medzi nezávisle zmeranými vnútornými/vonkajšími úrovňami jasu a overuje jeho
@@ -45,12 +52,16 @@ Spojenie ťahov s lemom zostáva evidovaným blokátorom pre ďalší vývoj.
 
 ## Samostatné merania
 
-`scripts/usability-benchmark.mjs --check` vytvorí **240 syntetických scén**:
+`scripts/usability-benchmark.mjs --check` vytvorí **241 syntetických scén**:
+240 vyvážených základných prípadov a osobitnú kontrolu slabého druhého disku.
+Základná matica obsahuje
 šesť podkladov (jednofarebný, koberec, drevo, textúrovaný stôl, zvislé línie,
 zmiešaná textúra) × štyri podmienky (rovnomerné/nerovnomerné svetlo, emulovaný
 JPEG telefón, slabé svetlo s rozmazaním a JPEG). Každá z 24 podmienok obsahuje
 dva prázdne, dva stredové a dva obvodové zábery a štyri negatívne kontroly
 (bez mince, viac diskov, odrezaný disk, znak pri nebezpečnom obvode).
+Podmienka drevo / rovnomerné svetlo má navyše slabý druhý disk: jej menovateľ
+je 11 namiesto 10. Celkovo je 97 negatívnych kontrol; všetky počty sú výslovné.
 
 Označenia a podporné pixely znakov vzniknú dopredne pred inferenciou. Engine
 dostáva iba obraz. Presná PR #40 verzia lokalizátora, hranice a výberu pásma
