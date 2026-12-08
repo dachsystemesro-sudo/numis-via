@@ -1,5 +1,7 @@
 # CoinPrint: izolácia limitov geometrie
 
+Tento dokument zachováva správanie PR #34. Nadväzujúca [lokalizácia mince a čiastočný OCR výstup](COINPRINT_COIN_REGION.md) nahrádzajú pôvodné ukončenie na `ocr_word_limit` a obsahujú návrh ďalšieho schvaľovaného pokusu.
+
 Vývojová vetva nad draft PR #33, presný základ `70fa9d13bec485bc878f27b1008ba755bd93a12c`. Táto oprava nemení živú stanicu ani archivačné API. Pri vývoji sa používajú výlučne generované pixely; žiadna súkromná fotografia, výrez, prepis ani identifikátor mince nie je testovacou fixture.
 
 ## Zmena správania

@@ -1,5 +1,7 @@
 # CoinPrint: izolovaný offline prototyp
 
+Nadväzujúca implementácia schémy `/2`, lokalizácia pracovnej oblasti a spracovanie limitu slov sú opísané v [COINPRINT_COIN_REGION.md](COINPRINT_COIN_REGION.md). Nasledujúci text zachováva východiskový návrh PR #33.
+
 Stav 7. 12. 2026. Vetva nad draft PR #32, základ `567e951b4ddedfbe07bd9ebbae3abacfd299ba83`. Živá fotografická stanica sa na tento kód neprepína. Ukážka neotvára skutočnú zbierku, telefón ani disk so zálohami.
 
 ## Čo už vykonáva

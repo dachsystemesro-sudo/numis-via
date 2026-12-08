@@ -16,7 +16,7 @@ function blocked(r){assert.equal(r.identity,null);assert.equal(r.valuation_allow
 test('only decoded word boxes inside the analysis image enter observations',()=>{
  const header='level\tpage_num\tblock_num\tpar_num\tline_num\tword_num\tleft\ttop\twidth\theight\tconf\ttext\n';
  const row='5\t1\t1\t1\t1\t1\t10\t20\t50\t30\t95\t2020';
- const [w]=parseTsv(header+row,100,100);assert.equal(w.text,'2020');assert.deepEqual(w.region,[.1,.2,.5,.3]);
+ const {words:[w]}=parseTsv(header+row,100,100);assert.equal(w.text,'2020');assert.deepEqual(w.region,[.1,.2,.5,.3]);
  assert.throws(()=>parseTsv(header+row,40,40),/ocr_region_invalid/);
  assert.throws(()=>parseTsv(header+row.replace('\t95\t','\tNaN\t'),100,100),/ocr_region_invalid/);
 });
@@ -82,7 +82,7 @@ const integration=process.env.NUMIS_OCR_INTEGRATION==='1';
 test('real local Tesseract plus separate glyph pipeline on synthetic adversarial fixtures',{skip:!integration,timeout:180000},async t=>{
  const {makeFixture}=await import('../offline-recognition/fixtures.mjs');
  for(const id of ['clear','conflicting-years','misleading','blurred','blank','partial'])await t.test(id,async()=>{
-  const bytes=await makeFixture(id),r=await analyzePhoto(bytes);blocked(r);assert.equal(r.evidence_accounting.source_photo_count,1);assert.equal(r.evidence_accounting.algorithm_count,2);assert.equal(r.evidence_accounting.approved_independent_evidence,0);assert.equal(r.evidence_accounting.independent_source_quorum_met,false);assert.equal(r.integrity.outbound_transport_attempts,0);assert.equal(r.integrity.inference_downloads_allowed,false);assert.equal(r.references.complete_variants,0);
+  const bytes=await makeFixture(id),r=await analyzePhoto(bytes);blocked(r);assert.equal(r.evidence_accounting.source_photo_count,1);assert.equal(r.evidence_accounting.algorithm_count,id==='blank'?0:2);assert.equal(r.evidence_accounting.approved_independent_evidence,0);assert.equal(r.evidence_accounting.independent_source_quorum_met,false);assert.equal(r.integrity.outbound_transport_attempts,0);assert.equal(r.integrity.inference_downloads_allowed,false);assert.equal(r.references.complete_variants,0);
   for(const w of r.primary.words){assert.ok(w.region.every(v=>Number.isFinite(v)&&v>=0&&v<=1));if(w.crop)assert.match(w.crop.sha256,/^[a-f0-9]{64}$/);}
   if(id==='clear'){assert.equal(r.observations.year.value,'2020');assert.equal(r.observations.denomination.value,'1 cent');assert.equal(r.primary.words.find(w=>w.text==='MK').verifier.text,'MK');}
   if(id==='conflicting-years'){assert.equal(r.observations.year.value,null);assert.ok(r.conflicts.some(c=>c.code==='multiple_visible_years'));}
