@@ -49,7 +49,7 @@ test('coordinate transforms include all eight EXIF orientations and reject inval
 });
 test('all generated scene categories accept only a single complete, contrasted disk',{timeout:20000},async t=>{
  for(const id of COIN_SCENES)await t.test(id,async()=>{
-  const {l}=await localize(await makeCoinScene(id));assert.equal(l.semantic_identity,null);assert.equal(l.outbound_transport_attempts,0);
+  const {l}=await localize(await makeCoinScene(id,{withText:false}));assert.equal(l.semantic_identity,null);assert.equal(l.outbound_transport_attempts,0);
   if(['small-textured','strong-light','crowded-disk'].includes(id)){assert.equal(l.status,'localized');assert.ok(l.candidates[0].support>=.94);assert.ok(Math.abs(l.circle.x-650*640/1200)<=4);}
   else{assert.equal(l.status,'uncertain');assert.equal(l.circle,null);if(id==='multiple-disks')assert.equal(l.reason,'multiple_disk_candidates');if(id==='clipped-disk')assert.equal(l.reason,'coin_boundary_clipped');}
  });
@@ -61,13 +61,13 @@ test('localization is not tied to one location, radius or bright polarity',{time
  }
 });
 test('ROI suppresses exterior pixels, retains input bytes and binds every derivative hash',async()=>{
- const b=await makeCoinScene('small-textured'),originalHash=sha256(b),{c,l}=await localize(b),meta=await sharp(b).metadata(),r=await deriveCoinRegion(b,meta,c,l),again=await deriveCoinRegion(b,meta,c,l);
+ const b=await makeCoinScene('small-textured',{withText:false}),originalHash=sha256(b),{c,l}=await localize(b),meta=await sharp(b).metadata(),r=await deriveCoinRegion(b,meta,c,l),again=await deriveCoinRegion(b,meta,c,l);
  assert.equal(sha256(b),originalHash);assert.equal(r.working.source_sha256,originalHash);assert.equal(sha256(r.png),r.working.sha256);assert.equal(sha256(r.gray),r.working.grayscale_sha256);assert.equal(r.working.context_sha256,c.sha256);assert.ok(r.png.equals(again.png));assert.ok(r.working.source_region[2]<.25);assert.ok(r.working.source_region[3]<.35);assert.ok(r.working.width<=1600&&r.working.height<=1600);
  const raw=await sharp(r.png).raw().toBuffer();assert.deepEqual([...raw.subarray(0,3)],[255,255,255]);assert.equal(r.working.derivation.mask.rim_requires_unmasked_source_review,true);
  await assert.rejects(deriveCoinRegion(b,meta,c,{status:'uncertain',circle:null}),/unambiguous_coin_region_required/);
 });
 test('rotated EXIF scene maps its ROI back to the encoded source without altering it',async()=>{
- const source=await sharp(await makeCoinScene('small-textured')).jpeg().withMetadata({orientation:6}).toBuffer(),hash=sha256(source),meta=await sharp(source).metadata(),{c,l}=await localize(source),r=await deriveCoinRegion(source,meta,c,l),encoded=orientedToEncoded(r.working.source_region,6);
+ const source=await sharp(await makeCoinScene('small-textured',{withText:false})).jpeg().withMetadata({orientation:6}).toBuffer(),hash=sha256(source),meta=await sharp(source).metadata(),{c,l}=await localize(source),r=await deriveCoinRegion(source,meta,c,l),encoded=orientedToEncoded(r.working.source_region,6);
  assert.equal(l.status,'localized');assert.equal(r.working.derivation.oriented_width,900);assert.equal(r.working.derivation.oriented_height,1200);assert.ok(encoded[0]<650/1200&&encoded[0]+encoded[2]>650/1200);assert.ok(encoded[1]<.5&&encoded[1]+encoded[3]>.5);assert.equal(sha256(source),hash);
 });
 test('malformed rasters and enlarged process budgets are rejected',()=>{

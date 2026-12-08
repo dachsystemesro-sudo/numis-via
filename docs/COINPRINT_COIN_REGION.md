@@ -56,6 +56,8 @@ Proces lokalizácie má rodičovský dohľad a vlastný watchdog z PR #34. Timeo
 
 `test/coin-region.test.js` overuje malý disk na členitom pozadí, nerovnomerné osvetlenie, slabý kontrast, dva disky, odrezaný/zakrytý obvod, elipsu a scénu bez disku. Ďalšie polohy, polomery a tmavá polarita znižujú závislosť testu od jednej generovanej scény. Obsahuje aj skutočný lokálny Tesseract na preplnenom disku, limity, integritu prefixov, chybný vynechaný koniec TSV, EXIF transformácie, deterministické hashové odvodenie, pád/timeout/protokol a zákaz potvrdenia neúplných zhodných slov.
 
+Základné jednotkové testy používajú scény bez textu a nevyžadujú OCR model, font ani balík Tesseractu. Skutočné čítanie textových scén vykonáva osobitná integračná sada po explicitnom overenom provisioningu assetov.
+
 Pôvodné geometrické záťažové regresie zostávajú samostatne overené. Pri scéne bez jednoznačného disku sa po novom očakáva vynechanie OCR celého pozadia. Syntetické textové regresie sú umiestnené na generovaný disk; nie sú dodatočnými fotografickými dôkazmi.
 
 Oddelená existujúca ukážka `scripts/offline-coinprint-demo.mjs` prijíma stále len pevné ID generovaných scén. Zobrazuje zvolenú oblasť, odvodený náhľad, polohy skutočných návrhov oboch postupov, výrezy, fázy, limity, neúplnosť a surovú diagnostiku. Nemá import, čítanie súkromnej zbierky ani upload fotografie. Živá stanica sa na ňu neprepína. Presné počty testov a CI SHA sú uvedené v draft PR po dokončení kontrol.
