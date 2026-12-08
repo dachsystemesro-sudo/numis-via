@@ -1,0 +1,374 @@
+{
+  "schema": "verified-pr41-context/1",
+  "source_engine_commit": "146e9acb3d8cfc1f9973ce635176cf38276ee101",
+  "source_zip_sha256": "55d36747b6a7318cfe2e8150256149fb6ca90df111bffd4b4f7a179697e0fab1",
+  "source_report_sha256": "f8cbd17012df096a505f079346ce5903f5043d9cb11ff20feab039530cede0fe",
+  "source_cases": 241,
+  "only_existing_synthetic_metadata_reused": true,
+  "real_photographs_used": false,
+  "counts_not_OCR_accuracy": true,
+  "groups": {
+    "phone-jpeg": {
+      "text_cases": 24,
+      "both_geometric_gates": 1,
+      "boundary_rejections": 5,
+      "radial_rejections": 23,
+      "records": [
+        {
+          "case_id": "plain-phone-jpeg-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "plain-phone-jpeg-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "plain-phone-jpeg-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "plain-phone-jpeg-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "carpet-phone-jpeg-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "carpet-phone-jpeg-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "carpet-phone-jpeg-perimeter-text-0",
+          "boundary_status": "uncertain",
+          "boundary_reasons": [
+            "boundary_transition_diagnostic_limit"
+          ],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "carpet-phone-jpeg-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "wood-phone-jpeg-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "wood-phone-jpeg-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "wood-phone-jpeg-perimeter-text-0",
+          "boundary_status": "uncertain",
+          "boundary_reasons": [
+            "boundary_transition_diagnostic_limit"
+          ],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "wood-phone-jpeg-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "textured-table-phone-jpeg-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "textured-table-phone-jpeg-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "textured-table-phone-jpeg-perimeter-text-0",
+          "boundary_status": "uncertain",
+          "boundary_reasons": [
+            "boundary_transition_diagnostic_limit"
+          ],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "textured-table-phone-jpeg-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "vertical-lines-phone-jpeg-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "vertical-lines-phone-jpeg-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "vertical-lines-phone-jpeg-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "vertical-lines-phone-jpeg-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "mixed-texture-phone-jpeg-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "mixed-texture-phone-jpeg-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "selected",
+          "radial_reason": null
+        },
+        {
+          "case_id": "mixed-texture-phone-jpeg-perimeter-text-0",
+          "boundary_status": "uncertain",
+          "boundary_reasons": [
+            "boundary_transition_diagnostic_limit"
+          ],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_support_outside_safe_domain"
+        },
+        {
+          "case_id": "mixed-texture-phone-jpeg-perimeter-text-1",
+          "boundary_status": "uncertain",
+          "boundary_reasons": [
+            "boundary_transition_diagnostic_limit"
+          ],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        }
+      ]
+    },
+    "dim-phone": {
+      "text_cases": 24,
+      "both_geometric_gates": 5,
+      "boundary_rejections": 0,
+      "radial_rejections": 19,
+      "records": [
+        {
+          "case_id": "plain-dim-phone-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "plain-dim-phone-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "selected",
+          "radial_reason": null
+        },
+        {
+          "case_id": "plain-dim-phone-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "plain-dim-phone-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "carpet-dim-phone-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "carpet-dim-phone-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "selected",
+          "radial_reason": null
+        },
+        {
+          "case_id": "carpet-dim-phone-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "carpet-dim-phone-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "wood-dim-phone-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "wood-dim-phone-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "selected",
+          "radial_reason": null
+        },
+        {
+          "case_id": "wood-dim-phone-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "wood-dim-phone-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "textured-table-dim-phone-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "textured-table-dim-phone-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "textured-table-dim-phone-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "textured-table-dim-phone-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "vertical-lines-dim-phone-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "vertical-lines-dim-phone-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "selected",
+          "radial_reason": null
+        },
+        {
+          "case_id": "vertical-lines-dim-phone-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "vertical-lines-dim-phone-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "mixed-texture-dim-phone-central-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_small_boundary_support"
+        },
+        {
+          "case_id": "mixed-texture-dim-phone-central-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "selected",
+          "radial_reason": null
+        },
+        {
+          "case_id": "mixed-texture-dim-phone-perimeter-text-0",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        },
+        {
+          "case_id": "mixed-texture-dim-phone-perimeter-text-1",
+          "boundary_status": "consistent",
+          "boundary_reasons": [],
+          "radial_status": "uncertain",
+          "radial_reason": "radial_text_band_not_found"
+        }
+      ]
+    }
+  }
+}

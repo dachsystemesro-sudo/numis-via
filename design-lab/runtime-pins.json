@@ -1,0 +1,556 @@
+{
+  "schema": "unchanged-runtime-pins/1",
+  "base_commit": "146e9acb3d8cfc1f9973ce635176cf38276ee101",
+  "paths": [
+    {
+      "path": "api/analyze.js",
+      "normalization": "utf8_lf",
+      "sha256": "145df391a0186a7d492426a6494df1ff3ca7412310886bc059f02039a95ed8f1"
+    },
+    {
+      "path": "api/catalogue-import.js",
+      "normalization": "utf8_lf",
+      "sha256": "acb08f53c5ebfc8f782ae32e551a8af6a0591d1ffa826fc350d7f25eaad9f40b"
+    },
+    {
+      "path": "api/catalogue-search.js",
+      "normalization": "utf8_lf",
+      "sha256": "45afaff1d34a6aca1e08ee46c249fd3d51611a9cf66f481d31e120be30a740b9"
+    },
+    {
+      "path": "api/catalogue-validator.js",
+      "normalization": "utf8_lf",
+      "sha256": "849df86d9f4f3c007c5a2bb74c4aea12d2f8c569cc3d3c40c068b8ee69c91b24"
+    },
+    {
+      "path": "api/catalogue.js",
+      "normalization": "utf8_lf",
+      "sha256": "c7d1845c1b11a675579b2d8fbb0340ee18d37ee4ef388ef2363cd7d4a65447b5"
+    },
+    {
+      "path": "api/pilot-reference.js",
+      "normalization": "utf8_lf",
+      "sha256": "f342075bccb307276c237deec6576f927922cf55fe539334c244df32e36a5c9f"
+    },
+    {
+      "path": "api/source-policy.js",
+      "normalization": "utf8_lf",
+      "sha256": "64a0f0e2c0af66d9da3ffd57dbfbcc92388d1104cf817c59ffc4ca44a880bd0a"
+    },
+    {
+      "path": "api/staging-search.js",
+      "normalization": "utf8_lf",
+      "sha256": "25ee5c14707c96a0f33e0fcd46d722edfe6ccbf4ddf3334672ed64086ede9d5f"
+    },
+    {
+      "path": "api/valuation-policy.js",
+      "normalization": "utf8_lf",
+      "sha256": "ce4e0b335e109d9762d40ef45e2a51a98a03ea6974780cb3641bdb434dd023a7"
+    },
+    {
+      "path": "native/CollectionStorage.cs",
+      "normalization": "utf8_lf",
+      "sha256": "cb33bce536f217638e70921ca66d09d72cf26549340e4e1457476f0efc53511b"
+    },
+    {
+      "path": "native/OfflineWindowsOcr.cs",
+      "normalization": "utf8_lf",
+      "sha256": "bc9911e7b79e075eb2ceacb15ceeff13c55ee6da14c721e12c7adfe09a4c6266"
+    },
+    {
+      "path": "native/PhotoStationDesktop.cs",
+      "normalization": "utf8_lf",
+      "sha256": "6cd02a75c349ae099c77ff2064a433fe05d7b46ab8dd0c122869b2beb64ebbb2"
+    },
+    {
+      "path": "native/PhotoStationDevice.cs",
+      "normalization": "utf8_lf",
+      "sha256": "de8e345fb69ad7d5d1298f1a5195191d8e7e968d4e95299ceaf15361a86484a7"
+    },
+    {
+      "path": "offline-recognition/adaptive-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "fc3673ba08f6b3133850d9c9bcd36f502e01dd2fdbb388a2fe9ce69e0a5c7c95"
+    },
+    {
+      "path": "offline-recognition/analyze.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "a19faf7d371cb9f451787d0f4d0d08fcf9f090efee7e5c89d7f94b0f99f662a5"
+    },
+    {
+      "path": "offline-recognition/asset-integrity.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "2c74de6794971823636f5a3777728b94fc42607c3b978fdf3d760d9bbf66840f"
+    },
+    {
+      "path": "offline-recognition/assets.json",
+      "normalization": "utf8_lf",
+      "sha256": "09668e3d8e936771df6b05db406a02536382aeadcc4ed7ec0609c5a8dfab9cf7"
+    },
+    {
+      "path": "offline-recognition/benchmarks/pr40-localizer.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "fdd989784dc9b3e6884a431e1f245a97c52fd29e19aff629052301776f58c855"
+    },
+    {
+      "path": "offline-recognition/boundary-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "479aab9fc0db89f371ffad25205eff4a6bdc83ae8ece932c9711fac08ec0fde1"
+    },
+    {
+      "path": "offline-recognition/boundary-fragment.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "c29887fa7ee8b5f0ea48504f22f57eba880b8a22a587bf1c4b41594e7614f32d"
+    },
+    {
+      "path": "offline-recognition/boundary-verification-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "9f93fb6116ba3d6dc85ec912bea7d6aa9ac34f61943ceb2ade9da8ea586db0fa"
+    },
+    {
+      "path": "offline-recognition/boundary-verification.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "1b20e842b945d84773883f76e53d764c9f3e7b57ed7b96f9d1b70ac94481397e"
+    },
+    {
+      "path": "offline-recognition/coin-localizer.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "cb5d790dfc7ca029c6b790c27c688e53a6095dfbce4288327f18f0d7a6fc909d"
+    },
+    {
+      "path": "offline-recognition/coin-region.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "f9052ea90b5e7825b9834aefa309549c02c1ff19b92b2bec662498f2e30b888b"
+    },
+    {
+      "path": "offline-recognition/coin-scenes.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "ea6e4807c6f8712feba98b949ebd4d8181e0abcd636e171b8555ec4794c9a439"
+    },
+    {
+      "path": "offline-recognition/disk-proposals.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "03e16c37f05f94c99b5391cf0053d37a9ade9ce43915794fdb9bddd5fa5d4a43"
+    },
+    {
+      "path": "offline-recognition/fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "d369bda6835aafa61985da0fa04e6e5aae8b9c05a0c578a9cb95d8510dacf770"
+    },
+    {
+      "path": "offline-recognition/font-render.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "988bb72b711e1813b9891fa7c8d8e993fd228a7f98f53f6bf153c25de4fcaf1f"
+    },
+    {
+      "path": "offline-recognition/fragment-source-map.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "696925ea95a552a3345f17d743a4386a362226f351e99926219a751cddf560ac"
+    },
+    {
+      "path": "offline-recognition/geometry-coverage.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "cf382bd9f0cc9e3e2e8d0599f19d7b3623adf216c2f75050ebcda6f1d3a2c5f1"
+    },
+    {
+      "path": "offline-recognition/geometry-job.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "3e261ff4489512be28d11501db59adf0c9c1f4ea20b90222deb4d7f316bc0542"
+    },
+    {
+      "path": "offline-recognition/geometry-runner.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "7c4b20375fba09d4365f67d29c72da6fe67f4a688e67959900e6655677c42aa4"
+    },
+    {
+      "path": "offline-recognition/geometry-watchdog.cjs",
+      "normalization": "utf8_lf",
+      "sha256": "44dce48ecd1f01bae41a532cde6190e438253bac9ce7ce3b6169eeaf741b4f4b"
+    },
+    {
+      "path": "offline-recognition/geometry.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "e05c21c38d633ea89e4a601b99939697702d3f76ea9f1852a5a3c867568bbb40"
+    },
+    {
+      "path": "offline-recognition/glyph-verifier.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "9e4399cf266b2e6a3b57e1367341376f313480d20f851928e2231d083521cf8e"
+    },
+    {
+      "path": "offline-recognition/gradient-localizer.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "12e95fdce6fb3e890d272bcf49589c53a593fc712467025de75dc77a9a516f14"
+    },
+    {
+      "path": "offline-recognition/image-container.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "996cdb772b31d4e465aa4fa4fdbfb8f178051d93868425b5e886599dc1856fcb"
+    },
+    {
+      "path": "offline-recognition/intensity-boundary.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "f893d9c2bfa0ca04db47ff7c13d9572bf1ea29ec2a6740b9da9c759495a388cc"
+    },
+    {
+      "path": "offline-recognition/localization-job.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "d1813c3747ca7eac0236ad403878f7a349fcf9d42e8a164dcc32e3d543570887"
+    },
+    {
+      "path": "offline-recognition/localization-runner.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "3c061d6514de08f287e2dd8f760b86d87f3ba085d660a37346ef5cff21b40822"
+    },
+    {
+      "path": "offline-recognition/network-deny.cjs",
+      "normalization": "utf8_lf",
+      "sha256": "27be1cb35832d655985225ed88e48056b41e60c3f80f84b841dd37d0b4423225"
+    },
+    {
+      "path": "offline-recognition/observations.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "92623405f85f14d93690b4bb0621507ae2153cf850d78e92203ebe1f0084fecf"
+    },
+    {
+      "path": "offline-recognition/package-lock.json",
+      "normalization": "utf8_lf",
+      "sha256": "9e698737f0380f65d14a1f8665e5a5bec58df35255a07dcb1d90e1d29eec6bd9"
+    },
+    {
+      "path": "offline-recognition/package.json",
+      "normalization": "utf8_lf",
+      "sha256": "f129efd487b58e1e43f78147adcfd2520bd05b5f47683c3cf773bd5305585953"
+    },
+    {
+      "path": "offline-recognition/polar-planning.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "328dba97e37dfe93d8fe4f1abcd384529c261e9eaa72c06a663f344c0de2ade8"
+    },
+    {
+      "path": "offline-recognition/pr40-boundary-baseline.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "849c3109ca4f3b1a83d12cda77b63ce393ca1ded940176002e7380d39925f82c"
+    },
+    {
+      "path": "offline-recognition/pr40-polar-baseline.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "9716322cd85c7a174687166f58ee95a6bd4311c9ee48eae7a440d9313836a547"
+    },
+    {
+      "path": "offline-recognition/radial-coverage-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "96b711955052a2dab13905330e3eec9135ea56414c17b8bfb9db3d1d9be92854"
+    },
+    {
+      "path": "offline-recognition/radial-coverage.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "09502f217c9ca1a69c3d689880ba745524f84552486a3d4f3ee3dfc8b925b659"
+    },
+    {
+      "path": "offline-recognition/recognize-job.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "9647a0de4668a8abcc5282a759e39ac301b714302656c59830320e009a8b431b"
+    },
+    {
+      "path": "offline-recognition/region-localizer.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "135cc5769dd0bc8ad8e60cb2534cf44f00efdb6f6a3361fad08253c54f57aa90"
+    },
+    {
+      "path": "offline-recognition/result-integrity.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "10216c7157b864074d187be48a67235f8c96f82d6200259a7683d6ae4d387c3f"
+    },
+    {
+      "path": "offline-recognition/runtime-integrity.json",
+      "normalization": "utf8_lf",
+      "sha256": "c61a22272f3cd023ed25038c013886d0899462cc90818b504176306a3d7d7ba5"
+    },
+    {
+      "path": "offline-recognition/stress-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "d9c4017dad504ca7e20155ed74be5a4a3fc0f1c4adf51eb6001db26cb71f1d22"
+    },
+    {
+      "path": "offline-recognition/surface-analysis.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "8d69b68d4efc97a6e78ff813ec977bdac09be5dd1aeff355deb9a63dc43bc295"
+    },
+    {
+      "path": "offline-recognition/surface-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "b3f1f9ad2551c7f5302141f5250da7ae51261569ae2123d9352cd536f573deed"
+    },
+    {
+      "path": "offline-recognition/surface-job.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "72ea0487abc641b5e39fbd92f32f704e7e63b4d3e7045a3bf4a6586b811246f7"
+    },
+    {
+      "path": "offline-recognition/surface-transforms.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "cebe1ca01e9be9cab05194021f9e32246af3edeecdea444d827ebb8cebc613ad"
+    },
+    {
+      "path": "offline-recognition/usability-benchmark.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "95ca74ff93a8d71a4b56cb367a6564da0d9e2fadfecd6babe71cdfe9855513cc"
+    },
+    {
+      "path": "offline-recognition/usability-fixtures.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "6efc5d60bfbf96117df5e3a0a4a3b98fa5c857c565448c8a9bcd92513a562c7c"
+    },
+    {
+      "path": "offline-recognition/usability-metrics.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "01c96949f00a3e29d7b50e99ec00132b4ee0e288025ca19da2fcba6e9d07f1e3"
+    },
+    {
+      "path": "offline-recognition/web/app.js",
+      "normalization": "utf8_lf",
+      "sha256": "717392a417ff0e23867c88dfd0f339a64169129d6a03da018ae6e101a22bda03"
+    },
+    {
+      "path": "offline-recognition/web/index.html",
+      "normalization": "utf8_lf",
+      "sha256": "fd85856b79b30d5ea2becd8129facf2713bc7acbf56855be58aee4d63bb5a037"
+    },
+    {
+      "path": "offline-recognition/web/style.css",
+      "normalization": "utf8_lf",
+      "sha256": "b8c4e1ff9752b8eb62c31aecdabecb21919659046962e04c3ded4bc9f2451dd6"
+    },
+    {
+      "path": "offline-recognition/worker.cjs",
+      "normalization": "utf8_lf",
+      "sha256": "6b0335bbe32b7e533368e352a95bd9877ded9902caa1c6a62d8802d45e84c277"
+    },
+    {
+      "path": "scripts/audit-readiness.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "e6dda940fe2b6c05e59519fae6af17d207376fbf4a978624c685d7ebb898aa25"
+    },
+    {
+      "path": "scripts/audit-reference-evidence.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "4f2b4b630d839c6f04ccc4b105ca5af98106142be1ea5c9e4d98a5ef60786ef9"
+    },
+    {
+      "path": "scripts/boundary-fragment-review.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "3d3f9402e54efdee9261340df9bd690e7a00f152c2041e7c38fd97314fe039bd"
+    },
+    {
+      "path": "scripts/boundary-verification-review.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "6576aa1cbf249740f5cb6a85ac21c9a29f206a5ad6ede360b44b6981b1bec439"
+    },
+    {
+      "path": "scripts/build-station-desktop.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "f7a6420a9904b9e49ea444948d95a3a81c74474b0c8dbb5cd05c4e103ff5ddbf"
+    },
+    {
+      "path": "scripts/build-windows-helper.py",
+      "normalization": "utf8_lf",
+      "sha256": "cb94997b33222558cf339bcc3dda9ccd022338131193a4081bfb7935b8ec4b17"
+    },
+    {
+      "path": "scripts/coinprint-sandbox.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "a8343c9b6511210d78ba2018054ea5bf1df9e115b6ff19ef2d9fb579b3c2fb1f"
+    },
+    {
+      "path": "scripts/collection-assistant.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "10908b551aa14ccfa80c4edcf7a1f80798eb0e59b79fe5bf5356d2e4b43d1c24"
+    },
+    {
+      "path": "scripts/collection-capture.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "c2033b748a705d32e93bfc3f9ecb7976598b6a9d8f743f2dbb310c91022b6b6e"
+    },
+    {
+      "path": "scripts/collection-resource-limits.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "45db066c24322892c4f9122a74874afccee3040288cf98960d85892e6c70f972"
+    },
+    {
+      "path": "scripts/collection-storage.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "aff40f2bda05c27596c460be04c0b1202a902347f5ec788e220379df44dedbd7"
+    },
+    {
+      "path": "scripts/diagnose-windows-storage.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "672a7e5319634139d476be72abea95d275f22d6ab00b1d6e917ef86d0a823421"
+    },
+    {
+      "path": "scripts/evaluate-pilot.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "374ddc8c2aeb4986c27ea9dbb1d051ecce05edb733870fc2ff3adff92d07bd35"
+    },
+    {
+      "path": "scripts/intake-storage.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "201e49b633d4769fe71288d8e3a0f7d9b2ca341b15a3e68844c5e389410ff6fa"
+    },
+    {
+      "path": "scripts/launch-offline-demo.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "54dfc33425e0f5f72412713391eb57fd42ce049fc1a58a463aa96f3dc21d2cc4"
+    },
+    {
+      "path": "scripts/local-coinprint.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "41265573b3ed65476ac73e36fcbf8f87ba3b3bd0596f832c69dae928d8f32dc0"
+    },
+    {
+      "path": "scripts/offline-coinprint-demo.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "e3655905f8f595155e5ac1b7b86c6333b5b0c01fa41d9fcfa14c7f31ac57fbdf"
+    },
+    {
+      "path": "scripts/persist-catalogue.sh",
+      "normalization": "utf8_lf",
+      "sha256": "c5640acef4f85cb61e2e6eadfd53b169c840cc144ea4ceb804ab7eee436f97c0"
+    },
+    {
+      "path": "scripts/photo-station-server.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "c2726d90f59da9d271b75617efd8ba6808204463937a6472b81e770c4f4d06d3"
+    },
+    {
+      "path": "scripts/photo-station.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "b337426eef650b44efdd9abca1bd73cd303c3d2a7ceb5989b787d8d07e5e6c1d"
+    },
+    {
+      "path": "scripts/pilot-benchmark.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "f27d673b1f2e3a088e240c7d34329349be34896e150c75b8488c1bca9f4feaf7"
+    },
+    {
+      "path": "scripts/pilot-contract.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "6b83278b16842b7a85b51d435ef8256dcfd40d6bb5a564bde5934d326603e8b7"
+    },
+    {
+      "path": "scripts/pilot-preflight.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "81bec825c4e70b913e91e9e8d2830aa5f8eab845f573036b66026705be4f4841"
+    },
+    {
+      "path": "scripts/private-collection.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "a0b3794d70655df4fa875c659fb0346e236bba8bab4f0edbbf405aa349dc8339"
+    },
+    {
+      "path": "scripts/private-intake-storage.ps1",
+      "normalization": "utf8_lf",
+      "sha256": "7914c5be74472a51702b3f339e1d00a3ead2686cace7739431f88d31089d3f7e"
+    },
+    {
+      "path": "scripts/probe-windows-ocr.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "e2ee4fb53bbec7c7cd9b99ff5d65babab28dda4c21114eaab79c6506749d05d4"
+    },
+    {
+      "path": "scripts/radial-coverage-review.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "bc1a2bc259cc448169280ff3b194cb6a28ba9250fa88993f6a645240b1d128dc"
+    },
+    {
+      "path": "scripts/reference-source-audit.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "59cd381e850e384b203f148e42c59cbcf2c30b44061a7afc52555281d92c3d3a"
+    },
+    {
+      "path": "scripts/run-pilot.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "7e577a58755f58dedc35f71bc9c94c2691996282ef8558f0b898140f62adcaf0"
+    },
+    {
+      "path": "scripts/run-station-desktop.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "57b9452e62fc15a6431bbf4f2824e0245be03e0e06f5a13a6d22db8d2dd99e92"
+    },
+    {
+      "path": "scripts/setup-offline-ocr.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "205054006a24bcccea3d4f4a360bbc6a1aee97baf7238ad8bb3ddd64dba1bcdd"
+    },
+    {
+      "path": "scripts/specimen-intake.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "778eb0956ebc195b702feb3134b52b51fddb6a20897e037643eeb8db602e2484"
+    },
+    {
+      "path": "scripts/specimen-local-prepare.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "6f10a7df09ac1457df3a7b8915f6faad6da4cd4db1c994b507bca0f4330e3f12"
+    },
+    {
+      "path": "scripts/station-backup-policy.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "27e0416cf9d61b39a87903323b16732a5fb7353facb48b85de0eba2888ad192c"
+    },
+    {
+      "path": "scripts/station-backup.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "1fb947a226ab5386f13599bcea6f54a80e21b94bcf1776c77be67cd2b5d50a71"
+    },
+    {
+      "path": "scripts/station-collection.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "f1bfda723ecfbe72a785fb703a00ef7117fd1f426e0d041fddbb514cb6402da1"
+    },
+    {
+      "path": "scripts/station-desktop.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "5553ef9eb20bbad8efc295730eea3e716712be4cc447d98253869134c81c4c9a"
+    },
+    {
+      "path": "scripts/station-device.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "e7030b8a9cd81defab816c38cc597834e9ec2855a75887818a26e2e197d43911"
+    },
+    {
+      "path": "scripts/surface-lab-demo.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "43eea9d33915e09d55ef2ec321fcd3f97ccc499c5cde73e2728e5f77f2265b56"
+    },
+    {
+      "path": "scripts/sync-open-catalogues.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "e63d8ecf5feeee8b13a32c4a61dec9c5b9dbbe4d3ec4e77eb73397eef392dc02"
+    },
+    {
+      "path": "scripts/usability-benchmark.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "a9e6fb6de95d3b1dc52b942193747f7d2e41f5fc5c2fd65996b6541945414ac0"
+    },
+    {
+      "path": "scripts/usability-review.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "7f801bb62f0a2fd1c41fd1c8461824c572812d9f99aee6d87369ed9c69360bd5"
+    },
+    {
+      "path": "scripts/windows-helper-ui.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "dd67750747458e55d3babd2e4c941584c67101cc5e71f076d129e25b2c14e78c"
+    },
+    {
+      "path": "scripts/windows-intake-diagnostics.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "c2e24dcc81297f71f266f362364d5df5924ab33ad978422930f3704f75b8ccc1"
+    },
+    {
+      "path": "scripts/windows-local-assistant.mjs",
+      "normalization": "utf8_lf",
+      "sha256": "c0e78c63fbc050a1a2f224ab5a629a7aab10e4c5c17b19d4d484c77e5b66d86a"
+    }
+  ]
+}
