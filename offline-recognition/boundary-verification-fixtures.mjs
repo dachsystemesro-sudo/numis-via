@@ -12,7 +12,7 @@ export async function makeBoundaryScene(kind,{turns=0,dark=false}={}){
   const disk=kind!=='no-disk'&&rr<=1;
   if(disk)v=kind==='low-contrast'?45:205;
   if(kind==='rim'&&disk&&rr>.92&&rr<.96)v=120;
-  if(kind==='glint'&&rr>.94&&Math.abs(a+.7)<.19)v=250;
+  if(kind==='glint'&&rr>.94&&rr<=1.015&&Math.abs(a+.7)<.19)v=250;
   if(kind==='damaged-edge'&&rr>.94&&Math.abs(a)<.16)v=30;
   if(kind==='vertical-near'&&xx>=357&&xx<360)v=245;
   if(kind==='vertical-crossing'&&xx>=348&&xx<351)v=245;
