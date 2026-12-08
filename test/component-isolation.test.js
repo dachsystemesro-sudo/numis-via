@@ -63,23 +63,21 @@ test('self watchdog also stops a geometry process when no supervisor supplies EO
  let fallbackUsed=false;const timer=setTimeout(()=>{fallbackUsed=true;child.kill();},5000);const code=await new Promise(resolve=>child.once('close',code=>resolve(code)));clearTimeout(timer);assert.equal(fallbackUsed,false);assert.notEqual(code,0);
 });
 test('production pipeline finishes Tesseract before isolated geometry, without weakening outer budgets',()=>{
- const source=fs.readFileSync(new URL('../offline-recognition/recognize-job.mjs',import.meta.url),'utf8'),parent=fs.readFileSync(new URL('../offline-recognition/analyze.mjs',import.meta.url),'utf8');assert.ok(source.indexOf('await worker.terminate();worker=null')<source.indexOf('await runGeometry'));assert.ok(parent.includes('--max-old-space-size=384'));assert.ok(parent.includes('60000'));assert.ok(source.includes('limitInputPixels:25_000_000'));assert.ok(source.includes('width:1600,height:1600'));assert.equal(GEOMETRY_BUDGET.timeout_ms,5000);
+ const source=fs.readFileSync(new URL('../offline-recognition/recognize-job.mjs',import.meta.url),'utf8'),region=fs.readFileSync(new URL('../offline-recognition/coin-region.mjs',import.meta.url),'utf8'),parent=fs.readFileSync(new URL('../offline-recognition/analyze.mjs',import.meta.url),'utf8');assert.ok(source.indexOf('await worker.terminate();worker=null')<source.indexOf('await runGeometry'));assert.ok(parent.includes('--max-old-space-size=384'));assert.ok(parent.includes('60000'));assert.ok(source.includes('limitInputPixels:25_000_000'));assert.ok(region.includes('width:1600,height:1600'));assert.equal(GEOMETRY_BUDGET.timeout_ms,5000);
 });
 
-test('actual Tesseract survives synthetic irrelevant noise and candidate overflow',{skip:!integration,timeout:180000},async t=>{
+test('unlocalized stress never invokes background OCR; isolated geometry retains its prior coverage',{skip:!integration,timeout:180000},async t=>{
  for(const id of ['speckled-text','candidate-bars'])await t.test(id,async()=>{
-  const png=await makeStressFixture(id),r=await analyzePhoto(png);flags(r);assert.equal(r.primary.status,'complete');assert.ok(r.primary.words.some(w=>w.text==='2020'));assert.equal(r.integrity.outbound_transport_attempts,0);assert.equal(r.integrity.geometry_outbound_transport_attempts,0);
-  if(id==='speckled-text'){assert.equal(r.processing_status,'COMPLETE');assert.equal(r.verifier.status,'complete');assert.ok(r.verifier.stages.glyphs.segmentation.discarded_components>3000);assert.equal(r.observations.year.value,'2020');}
-  else{assert.equal(r.processing_status,'PARTIAL');assert.equal(r.verifier.reason,'image_component_limit');assert.deepEqual(r.verifier.words,[]);assert.deepEqual(r.symbols,[]);assert.equal(r.observations.year.value,null);assert.equal(r.observations.denomination.value,null);assert.equal(r.evidence_accounting.algorithm_count,1);assert.ok(r.observations.text.every(w=>!w.corroborated));}
+  const png=await makeStressFixture(id),r=await analyzePhoto(png);flags(r);assert.equal(r.primary.status,'not_run');assert.equal(r.processing_status,'PARTIAL');assert.equal(r.working,null);assert.equal(r.observations.year.value,null);
+  const {data,info}=await sharp(png).greyscale().raw().toBuffer({resolveWithObject:true}),g=await runGeometry(data,info.width,info.height);
+  if(id==='speckled-text'){assert.equal(g.status,'complete');assert.ok(g.stages.glyphs.segmentation.discarded_components>3000);assert.ok(g.words.some(w=>w.text==='2020'));}
+  else{assert.equal(g.reason,'image_component_limit');assert.deepEqual(g.words,[]);assert.deepEqual(g.symbols,[]);}
  });
 });
 test('extreme synthetic textures remain bounded and fail closed',{skip:!integration,timeout:240000},async t=>{
  for(const id of ['random-noise','checkerboard','dense-islands'])await t.test(id,async()=>{
   const png=await makeStressFixture(id);
-  // This seeded random image produces >128 primary OCR words. The existing
-  // OCR output budget must still stop it; this is separate from geometry.
-  if(id==='random-noise'){await assert.rejects(analyzePhoto(png),/ocr_word_limit/);return;}
-  const r=await analyzePhoto(png);flags(r);assert.equal(r.primary.status,'complete');assert.equal(r.input.sha256.length,64);assert.ok(r.working.width<=1600&&r.working.height<=1600);assert.equal(r.observations.year.value,null);assert.equal(r.observations.denomination.value,null);
+  const r=await analyzePhoto(png);flags(r);assert.equal(r.primary.status,'not_run');assert.equal(r.input.sha256.length,64);assert.equal(r.working,null);assert.equal(r.processing_status,'PARTIAL');assert.equal(r.observations.year.value,null);assert.equal(r.observations.denomination.value,null);
  });
 });
 test('standalone real geometry job is offline and retains complete blank output',{skip:!integration,timeout:20000},async()=>{
