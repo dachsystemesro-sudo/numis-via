@@ -1,5 +1,7 @@
 # CoinPrint: oblúkový nápis, reliéfny detail a typ záberu
 
+Nadväzujúci [adaptívny výber pásma, švy a spravodlivé rozpočty](COINPRINT_ADAPTIVE_POLAR.md) nahrádzajú pevné radiálne pásmo a postupné vyčerpanie spoločného limitu opísané v tomto historickom návrhu PR #36.
+
 Izolovaný laboratórny prototyp nad PR #35 (`877efdc68373339831bc81444a0521f58787365d`). Nenahrádza `analyzePhoto` zo schémy `/2`, nepripája sa k živej stanici a nezapisuje kartu, zbierku alebo zálohy. Nový vstup `analyzeSurface(Buffer, options)` neprijíma cestu, URL, očakávaný text, rok ani používateľský prepis. Vývoj používa výlučne generované obrázky. Presnosť na reálnych minciach: **NOT_MEASURED**.
 
 ## Návrh architektúry typov záberov
