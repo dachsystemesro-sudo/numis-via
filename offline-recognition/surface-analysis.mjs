@@ -2,6 +2,7 @@ import {spawn} from 'node:child_process';
 import {fileURLToPath} from 'node:url';
 import {sha256} from './asset-integrity.mjs';
 import {validateSurfaceOptions,mappedRegion} from './surface-transforms.mjs';
+import {fairShares,validateRadialSelection,annotateSeams} from './polar-planning.mjs';
 const hex=v=>typeof v==='string'&&/^[a-f0-9]{64}$/.test(v);
 export function validateSurfaceRaw(raw,limit){
  if(!raw||typeof raw.prefix!=='string'||!hex(raw.sha256)||!hex(raw.prefix_sha256)||!Number.isInteger(raw.bytes)||raw.bytes<0||raw.bytes>2*1024*1024||raw.prefix_bytes!==Buffer.byteLength(raw.prefix)||raw.prefix_bytes>limit||raw.prefix_bytes>raw.bytes||raw.complete!==(raw.bytes===raw.prefix_bytes)||sha256(Buffer.from(raw.prefix))!==raw.prefix_sha256||raw.complete&&raw.sha256!==raw.prefix_sha256)throw Error('surface_raw_integrity_failed');
@@ -22,6 +23,9 @@ export function analyzeSurface(bytes,options){
    let count=0,gcount=0,previewBytes=0;
    if(r.view.declared!==options.view||r.purpose!==options.purpose||r.outbound_transport_attempts!==0||options.view==='edge'&&r.localization)throw Error('surface_integrity_failed');
    for(const d of r.derivatives){count+=d.ocr.words.length;gcount+=d.geometry.words.length;if(d.binding.original_sha256!==r.input_sha256||!['frame_sha256','parent_gray_sha256','normalized_gray_sha256','png_sha256','gray_sha256','verification_gray_sha256'].every(k=>hex(d.binding[k])))throw Error('surface_integrity_failed');validateSurfaceRaw(d.ocr.raw_tsv,16384);validateSurfaceRaw(d.ocr.raw_text,4096);for(const w of [...d.ocr.words,...d.geometry.words]){const mapped=mappedRegion(w.region,d.binding);if(JSON.stringify(mapped)!==JSON.stringify(w.mapping))throw Error('surface_integrity_failed');}if(d.preview){const b=Buffer.from(d.preview.png_base64,'base64');previewBytes+=b.length;if(b.length>65536||sha256(b)!==d.preview.sha256)throw Error('surface_integrity_failed');}}
+   if(r.derivatives.length){const oq=fairShares(r.derivatives.map(d=>d.ocr.available_word_count)),gq=fairShares(r.derivatives.map(d=>d.geometry.word_count));if(JSON.stringify(oq)!==JSON.stringify(r.budget_allocation.ocr)||JSON.stringify(gq)!==JSON.stringify(r.budget_allocation.geometry)||r.derivatives.some((d,i)=>d.ocr.words.length!==oq[i]||d.geometry.words.length!==gq[i]))throw Error('surface_budget_integrity_failed');
+    if(['obverse','reverse'].includes(options.view)){validateRadialSelection(r.radial_band);if(r.derivatives.some(d=>d.binding.radial_profile_sha256!==r.radial_band.profile_sha256||d.binding.radial_selection_sha256!==r.radial_band.selection_sha256||d.binding.parent_gray_sha256!==r.radial_band.input_gray_sha256))throw Error('radial_integrity_failed');}
+    if(JSON.stringify(annotateSeams(structuredClone(r.derivatives)))!==JSON.stringify(r.seam_analysis))throw Error('seam_integrity_failed');}
    if(count>128||gcount>128||previewBytes>262144)throw Error('surface_integrity_failed');finish(null,r);
   }catch(e){finish(Error(/^[a-z_]+$/.test(e.message)?e.message:'surface_worker_failed'));}});
   child.stdin.end(JSON.stringify({image_base64:bytes.toString('base64'),options}));
