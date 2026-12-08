@@ -44,6 +44,9 @@ test('both bright and dark thin relief lines remain available with separate pola
 test('generated typefaces, seam placement, wear and lighting remain bounded and fail closed',{skip:!integration,timeout:180000},async t=>{
  const {ADAPTIVE_CASES,makeAdaptiveFixture}=await import('../offline-recognition/adaptive-fixtures.mjs');for(const fixture of ADAPTIVE_CASES)await t.test(fixture.id,async()=>{
   const image=await makeAdaptiveFixture(fixture.id),r=await analyzeSurface(image,{view:'obverse',purpose:'inscription'});flags(r);assert.equal(r.input_sha256,sha256(image));assert.equal(r.outbound_transport_attempts,0);
+  // The new boundary opponent must not discard a second transition (e.g. a
+  // raised rim or a genuine serif near the perimeter) to force OCR coverage.
+  if(['serif-wear','relief-left','relief-right','relief-diagonal'].includes(fixture.id)){assert.equal(r.reason,'coin_boundary_unverified');assert.deepEqual(r.boundary_verification.blocking_reasons,['boundary_competing_transitions','boundary_geometric_disagreement']);assert.equal(r.derivatives.length,0);assert.ok(r.boundary_verification.rays.some(a=>a.candidate_count>1));return;}
   assert.equal(r.derivatives.length,4);assert.equal(r.radial_band.status,'selected');assert.ok(r.derivatives.every(d=>d.binding.transform.sweep>Math.PI));const counts=r.derivatives.map(d=>d.geometry.word_count),quota=fairShares(counts);assert.deepEqual(r.budget_allocation.geometry,quota);assert.deepEqual(r.derivatives.map(d=>d.geometry.words.length),quota);assert.ok(r.derivatives.reduce((n,d)=>n+d.geometry.words.length,0)<=128);assert.equal(r.seam_analysis.joining_fragments_allowed,false);
  });
 });

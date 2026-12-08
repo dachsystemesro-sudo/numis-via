@@ -12,6 +12,7 @@ import {validateSurfaceOptions,makeDerivatives,mappedRegion} from './surface-tra
 import {selectRadialBand,fairShares,annotateSeams} from './polar-planning.mjs';
 import {geometryCoverage} from './geometry-coverage.mjs';
 import {fragmentSourceMap} from './fragment-source-map.mjs';
+import {verifyCoinBoundary} from './boundary-verification.mjs';
 sharp.cache(false);sharp.concurrency(1);
 let worker,stage='input';
 try{
@@ -26,16 +27,22 @@ try{
   stage='localization';const c=await makeContext(bytes),l=c.width>=24&&c.height>=24?await runLocalization(c.gray,c.width,c.height):{status:'uncertain',reason:'localization_resolution_too_small'};result.localization=l;
   if(l.status!=='localized')result.reason=l.reason;
   else if(o.purpose!=='inscription')result.reason='numeral_detail_region_required';
-  else{const roi=await deriveCoinRegion(bytes,meta,c,l);gray=roi.gray;coverageGray=roi.unmasked_gray;w=roi.working.width;h=roi.working.height;mask=roi.working.derivation.mask;sourceRegion=roi.working.source_region;frameHash=roi.working.sha256;result.face_derivation=roi.working;}
+  else{const roi=await deriveCoinRegion(bytes,meta,c,l,{boundaryProbe:true});gray=roi.gray;coverageGray=roi.unmasked_gray;w=roi.working.width;h=roi.working.height;mask=roi.working.derivation.mask;sourceRegion=roi.working.source_region;frameHash=roi.working.sha256;result.face_derivation=roi.working;}
  }else{
   // Detail and edge are declared capture views. Neither requires a circle.
   const orientation=meta.orientation??1,ow=orientation>=5?meta.height:meta.width,oh=orientation>=5?meta.width:meta.height,r=o.region??[0,0,1,1],left=Math.floor(r[0]*ow),top=Math.floor(r[1]*oh),right=Math.ceil((r[0]+r[2])*ow),bottom=Math.ceil((r[1]+r[3])*oh);
   const png=await sharp(bytes,opts).rotate().flatten({background:'white'}).extract({left,top,width:right-left,height:bottom-top}).resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true}).png().toBuffer(),d=await sharp(png).greyscale().raw().toBuffer({resolveWithObject:true});gray=d.data;w=d.info.width;h=d.info.height;sourceRegion=[left/ow,top/oh,(right-left)/ow,(bottom-top)/oh];frameHash=sha256(png);result.region_review='declared_crop_not_confirmed_year_location';
  }
- let band=null;if(gray&&mask){stage='radial_selection';band=selectRadialBand(gray,w,h,mask,coverageGray);result.radial_band=band;result.radial_fragment_mapping=fragmentSourceMap(band.stroke_coverage,result.face_derivation,meta.orientation??1,result.input_sha256);if(band.status!=='selected'){result.reason=band.reason;result.missing_evidence.push('unambiguous_radial_text_band','visible_radial_stroke_coverage');gray=null;}}
+ let band=null;if(gray&&mask){
+  stage='boundary_verification';result.boundary_verification=verifyCoinBoundary(coverageGray,w,h,mask);
+  result.boundary_binding={original_sha256:result.input_sha256,frame_sha256:frameHash,unmasked_gray_sha256:result.face_derivation.unmasked_grayscale_sha256,boundary_sha256:result.boundary_verification.sha256,source_region:[...sourceRegion],exif_orientation:meta.orientation??1};result.boundary_binding.sha256=sha256(Buffer.from(JSON.stringify(result.boundary_binding)));
+  stage='radial_selection';band=selectRadialBand(gray,w,h,mask,coverageGray);result.radial_band=band;result.radial_fragment_mapping=fragmentSourceMap(band.stroke_coverage,result.face_derivation,meta.orientation??1,result.input_sha256);
+  if(result.boundary_verification.status!=='consistent'){result.reason='coin_boundary_unverified';result.missing_evidence.push('independent_boundary_consistency','human_unmasked_rim_review');gray=null;}
+  if(band.status!=='selected'){result.reason??=band.reason;result.missing_evidence.push('unambiguous_radial_text_band','visible_radial_stroke_coverage');gray=null;}
+ }
  if(gray){
   stage='assets';verifyProviderFiles();verifyAssets();
-  stage='derivatives';const derivatives=await makeDerivatives(gray,w,h,{original_sha256:result.input_sha256,frame_sha256:frameHash,source_region:sourceRegion,orientation:meta.orientation??1},mask,band);
+  stage='derivatives';const derivatives=await makeDerivatives(gray,w,h,{original_sha256:result.input_sha256,frame_sha256:frameHash,source_region:sourceRegion,orientation:meta.orientation??1,boundary_verification_sha256:result.boundary_verification?.sha256??null,boundary_binding_sha256:result.boundary_binding?.sha256??null},mask,band);
   const require=createRequire(import.meta.url),{createWorker,PSM}=require('tesseract.js');worker=await createWorker('eng',1,{langPath:fileURLToPath(new URL('../.local-runtime/offline-assets/',import.meta.url)),gzip:false,cacheMethod:'none',workerPath:fileURLToPath(new URL('./worker.cjs',import.meta.url))},{load_system_dawg:'0',load_freq_dawg:'0'});
   let previewBytes=0;
   for(const [index,d] of derivatives.entries()){
