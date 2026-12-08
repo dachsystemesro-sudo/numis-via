@@ -22,11 +22,14 @@ export async function makeContext(original){
  const {data,info}=await sharp(png).resize({width:640,height:640,fit:'inside',withoutEnlargement:true}).greyscale().blur(1.2).raw().toBuffer({resolveWithObject:true});
  return {png,gray:data,width:info.width,height:info.height,sha256:sha256(png),gray_sha256:sha256(data)};
 }
-export async function deriveCoinRegion(original,meta,context,localization){
+export async function deriveCoinRegion(original,meta,context,localization,{boundaryProbe=false}={}){
  if(localization.status!=='localized'||!localization.circle)throw Error('unambiguous_coin_region_required');
  const orientation=meta.orientation??1,swap=orientation>=5,ow=swap?meta.height:meta.width,oh=swap?meta.width:meta.height;
- const {x,y,radius}=localization.circle,guard=3;
- const left=Math.floor((x-radius-guard)*ow/context.width),top=Math.floor((y-radius-guard)*oh/context.height),right=Math.ceil((x+radius+guard)*ow/context.width),bottom=Math.ceil((y+radius+guard)*oh/context.height);
+ const {x,y,radius}=localization.circle,guard=boundaryProbe?Math.ceil(radius*.04)+6:3;
+ // Inspection margin only: never enlarge the disk mask or safe text domain.
+ // Clamp to REAL source pixels; the boundary verifier will expose missing probes.
+ let left=Math.floor((x-radius-guard)*ow/context.width),top=Math.floor((y-radius-guard)*oh/context.height),right=Math.ceil((x+radius+guard)*ow/context.width),bottom=Math.ceil((y+radius+guard)*oh/context.height);
+ if(boundaryProbe){left=Math.max(0,left);top=Math.max(0,top);right=Math.min(ow,right);bottom=Math.min(oh,bottom);}
  if(left<0||top<0||right>ow||bottom>oh||right<=left||bottom<=top)throw Error('coin_crop_out_of_bounds');
  const crop={left,top,width:right-left,height:bottom-top};
  const {data,info}=await sharp(original,options).rotate().flatten({background:'white'}).toColourspace('srgb').extract(crop).resize({width:1600,height:1600,fit:'inside',withoutEnlargement:true}).removeAlpha().raw().toBuffer({resolveWithObject:true});
@@ -36,5 +39,5 @@ export async function deriveCoinRegion(original,meta,context,localization){
  for(let yy=0;yy<info.height;yy++)for(let xx=0;xx<info.width;xx++)if(((xx+.5-cx)/rx)**2+((yy+.5-cy)/ry)**2>1)data.fill(255,(yy*info.width+xx)*3,(yy*info.width+xx)*3+3);
  const png=await sharp(data,{raw:{width:info.width,height:info.height,channels:3}}).png().toBuffer(),gray=await sharp(png).greyscale().raw().toBuffer();
  return {png,gray,unmasked_gray,working:{sha256:sha256(png),grayscale_sha256:sha256(gray),unmasked_grayscale_sha256:sha256(unmasked_gray),source_sha256:sha256(original),context_sha256:context.sha256,detection_grayscale_sha256:context.gray_sha256,width:info.width,height:info.height,coordinate_space:'coin_roi_normalized_xywh',source_coordinate_space:'oriented_original_normalized_xywh',encoded_coordinate_space:'encoded_original_normalized_xywh',source_photo_count:1,source_region:[left/ow,top/oh,crop.width/ow,crop.height/oh],
-  derivation:{oriented_width:ow,oriented_height:oh,exif_orientation:orientation,crop_oriented_pixels:crop,operation_order:['exif_auto_orient','flatten_white','extract','resize_inside_1600_without_enlargement','white_mask_outside_estimated_disk'],mask:{center:[cx/info.width,cy/info.height],radii:[rx/info.width,ry/info.height],crop_guard_detection_pixels:guard,boundary_uncertainty_detection_pixels:guard,rim_requires_unmasked_source_review:true},background_suppressed:true,independent_evidence:false}}};
+  derivation:{oriented_width:ow,oriented_height:oh,exif_orientation:orientation,crop_oriented_pixels:crop,operation_order:['exif_auto_orient','flatten_white','extract','resize_inside_1600_without_enlargement','white_mask_outside_estimated_disk'],mask:{center:[cx/info.width,cy/info.height],radii:[rx/info.width,ry/info.height],crop_guard_detection_pixels:guard,boundary_uncertainty_detection_pixels:3,rim_requires_unmasked_source_review:true},background_suppressed:true,independent_evidence:false}}};
 }
