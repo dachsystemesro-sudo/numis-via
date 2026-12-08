@@ -1,7 +1,7 @@
 name: Offline CoinPrint prototype
 on:
   pull_request:
-    branches: [main, feat/coinprint-collection-card-20261207, feat/offline-coinprint-ocr-20261207, fix/offline-geometry-isolation-20261207, fix/coinprint-roi-partial-ocr-20261207, feat/coinprint-curved-relief-20261208, feat/coinprint-adaptive-polar-20261208, fix/coinprint-radial-coverage-20261208, fix/coinprint-boundary-fragments-20261208, feat/coinprint-boundary-verification-20261208]
+    branches: [main, feat/coinprint-collection-card-20261207, feat/offline-coinprint-ocr-20261207, fix/offline-geometry-isolation-20261207, fix/coinprint-roi-partial-ocr-20261207, feat/coinprint-curved-relief-20261208, feat/coinprint-adaptive-polar-20261208, fix/coinprint-radial-coverage-20261208, fix/coinprint-boundary-fragments-20261208, feat/coinprint-boundary-verification-20261208, feat/coinprint-localization-usability-20261208]
   workflow_dispatch:
 permissions:
   contents: read
@@ -64,3 +64,19 @@ jobs:
       - run: npm ci
       - name: 240 grid cases + weak second-disk control, separate stage and risk metrics
         run: node --max-old-space-size=384 scripts/usability-benchmark.mjs --check
+  preliminary-design:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    strategy:
+      matrix:
+        node: ['22', '24']
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha || github.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+      - run: npm ci
+      - name: Synthetic contracts, one-to-five-photo cases, UI states and causal rim diagnostics; no new OCR
+        run: node --test --test-concurrency=1 test/preliminary-observation-design.test.js test/rim-causal-design.test.js
