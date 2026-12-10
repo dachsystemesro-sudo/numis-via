@@ -6,6 +6,11 @@ import {randomUUID} from 'node:crypto';
 import {spawnSync,execFileSync} from 'node:child_process';
 import {buildNative,sha256} from '../scripts/collection-storage.mjs';
 const source=fs.readFileSync(new URL('../native/CollectionStorage.cs',import.meta.url),'utf8');
+test('only the authorized native diagnostic pin changes; the other 109 pins remain frozen',()=>{
+ const p=JSON.parse(fs.readFileSync(new URL('../design-lab/runtime-pins.json',import.meta.url)));assert.equal(p.paths.length,110);assert.equal(p.approved_changes.length,1);
+ const change=p.approved_changes[0];assert.equal(change.path,'native/CollectionStorage.cs');assert.equal(change.before_sha256,'cb33bce536f217638e70921ca66d09d72cf26549340e4e1457476f0efc53511b');assert.equal(change.after_sha256,sha256(Buffer.from(source.replace(/\r\n/g,'\n'))));
+ assert.equal(p.paths.find(v=>v.path===change.path).sha256,change.after_sha256);assert.equal(sha256(Buffer.from(JSON.stringify(p.paths.filter(v=>v.path!==change.path)))),'f3438bcba4c68e8e15dfe2df59af231cd00d8f7401e5cdaf23efbcf6b6933177');
+});
 test('capture each CreateFileW error immediately before inspecting or disposing its handle',()=>{
  assert.match(source,/var h=CreateFileW\(p,0,3,ref empty,3,0x02200000,IntPtr.Zero\);\s*int openError=Marshal.GetLastWin32Error\(\);\s*if\(h.IsInvalid\)/);
  assert.match(source,/var handle=CreateFileW\(f,0x40000000,0,ref sa,1,0x80,IntPtr.Zero\);\s*int createError=Marshal.GetLastWin32Error\(\);\s*using\(handle\)/);

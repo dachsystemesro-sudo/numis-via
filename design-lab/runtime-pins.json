@@ -1,6 +1,15 @@
 {
   "schema": "unchanged-runtime-pins/1",
   "base_commit": "146e9acb3d8cfc1f9973ce635176cf38276ee101",
+  "approved_changes": [
+    {
+      "path": "native/CollectionStorage.cs",
+      "before_sha256": "cb33bce536f217638e70921ca66d09d72cf26549340e4e1457476f0efc53511b",
+      "after_sha256": "b5bac933350487724f40fe25c48f2cae1539f8021a0baecebe0bab8156682d47",
+      "authorization": "explicit user request to capture native Win32 diagnostics on synthetic paths only",
+      "scope": "immediate last-error capture and anonymous safe JSON; original CreateFileW parameters and storage guards unchanged"
+    }
+  ],
   "paths": [
     {
       "path": "api/analyze.js",
@@ -50,7 +59,7 @@
     {
       "path": "native/CollectionStorage.cs",
       "normalization": "utf8_lf",
-      "sha256": "cb33bce536f217638e70921ca66d09d72cf26549340e4e1457476f0efc53511b"
+      "sha256": "b5bac933350487724f40fe25c48f2cae1539f8021a0baecebe0bab8156682d47"
     },
     {
       "path": "native/OfflineWindowsOcr.cs",

@@ -20,6 +20,10 @@ Because desired access is 0, ordinary DACL denial and even a held DELETE handle 
 
 The compiled helper is unsigned, built locally from the pinned source with the existing Windows compiler. Hash verification establishes the exact prepared bytes, not a publisher certificate or reproducible-build guarantee. Its SHA256 must be taken from the final prepared artifact, not invented from a previous build; every executable/manifest is new and old helpers remain preserved.
 
+The historical 110-file runtime manifest is updated for ONLY the explicitly authorized CollectionStorage.cs change, with its old/new hashes and authorization recorded. The guard code and all other 109 pins remain unchanged. A regression test additionally freezes their combined digest; this is a precise new source pin, not a disabled integrity check. Initial CI correctly rejected the stale historical native hash before this manifest update.
+
+Windows storage regression scope is seven selected native-relevant cases: Unicode source metadata without disclosure, inherited public ACL refusal, one decoded synthetic coin with exact originals/working copies, exclusive writes/path traversal, single-coin session confirmation, independent disk identity rejection, and corrupted synthetic backup refusal with preserved source/restore snapshots. The last case backs up an empty synthetic collection/header, not real photographs. Full test discovery runs separately on Linux CI. An initial unfiltered local Windows station suite was stopped because its full native subprocess workload was prolonged; it is not reported as passing. Final logs/CI report the selected Windows scope explicitly. No production runtime timeout, image budget or safety threshold is raised.
+
 ## Proposed NEXT separately approved metadata check (not executed)
 
 1. Review the final commit, source SHA256, exact newly prepared executable SHA256 and synthetic/CI results. The prior prepared helper/approval is not silently reused for a new check.
