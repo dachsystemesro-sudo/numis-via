@@ -12,6 +12,16 @@ using System.Globalization;
 // Standalone native storage provider. No PowerShell interpreter or policy changes.
 // New objects only: no SetFileSecurity, SetAccessControl, deletion or ownership repair.
 public static class NativeStorage {
+ sealed class NativePathOpenException : InvalidOperationException {
+  public readonly int Win32Error; public readonly int SegmentIndex;
+  public NativePathOpenException(string code,int win32Error,int segmentIndex):base(code){Win32Error=win32Error;SegmentIndex=segmentIndex;}
+ }
+ static string ErrorJson(Exception e) {
+  var open=e as NativePathOpenException;
+  if(open!=null)return new JavaScriptSerializer().Serialize(new {valid=false,error=(open.Message=="path_open_failed"||open.Message=="exclusive_file_creation_failed")?open.Message:"native_storage_failed",win32_error=open.Win32Error,path_segment_index=open.SegmentIndex,path_segment_index_base=0,identity=(object)null,valuation_allowed=false,ready_for_physical_pilot=false});
+  string code=e is InvalidOperationException&&System.Text.RegularExpressions.Regex.IsMatch(e.Message,"^[a-z_]{1,100}$")?e.Message:"native_storage_failed";
+  return new JavaScriptSerializer().Serialize(new {valid=false,error=code,identity=(object)null,valuation_allowed=false,ready_for_physical_pilot=false});
+ }
  [StructLayout(LayoutKind.Sequential)] struct SA { public int length; public IntPtr descriptor; public int inherit; }
  [StructLayout(LayoutKind.Sequential)] struct Info { public uint attr; public System.Runtime.InteropServices.ComTypes.FILETIME c,a,w; public uint volume,high,low,links,indexHigh,indexLow; }
  [DllImport("kernel32.dll",CharSet=CharSet.Unicode,SetLastError=true)] static extern bool CreateDirectoryW(string p,ref SA sa);
@@ -34,10 +44,12 @@ public static class NativeStorage {
   try {
    string cursor=Path.GetPathRoot(f); var paths=new List<string>();paths.Add(cursor);
    foreach(string part in f.Substring(3).Split('\\')){cursor=Path.Combine(cursor,part);paths.Add(cursor);}
-   foreach(string p in paths) {
+   for(int segmentIndex=0;segmentIndex<paths.Count;segmentIndex++) {
+    string p=paths[segmentIndex];
     if(missingLeaf&&p==f&&!Directory.Exists(p)&&!File.Exists(p))break;
     SA empty=new SA(); var h=CreateFileW(p,0,3,ref empty,3,0x02200000,IntPtr.Zero);
-    if(h.IsInvalid){h.Dispose();throw new InvalidOperationException("path_open_failed");}
+    int openError=Marshal.GetLastWin32Error();
+    if(h.IsInvalid){h.Dispose();throw new NativePathOpenException("path_open_failed",openError,segmentIndex);}
     held.Add(h); Info info; Need(GetFileInformationByHandle(h,out info),"path_information_failed");
     Need((info.attr&(0x400u|0x1000u|0x40000u|0x400000u))==0,"reparse_or_offline_forbidden");
     if((info.attr&16)==0)Need(info.links==1,"hardlink_forbidden");
@@ -73,8 +85,11 @@ public static class NativeStorage {
     Marshal.Copy(descriptor,0,mem,descriptor.Length);SA sa=new SA();sa.length=Marshal.SizeOf(typeof(SA));sa.descriptor=mem;
     if(content==null)Need(CreateDirectoryW(f,ref sa),"exclusive_directory_creation_failed");
     else {
-     using(var handle=CreateFileW(f,0x40000000,0,ref sa,1,0x80,IntPtr.Zero)) {
-      Need(!handle.IsInvalid,"exclusive_file_creation_failed");using(var stream=new FileStream(handle,FileAccess.Write)){stream.Write(content,0,content.Length);stream.Flush(true);}
+     var handle=CreateFileW(f,0x40000000,0,ref sa,1,0x80,IntPtr.Zero);
+     int createError=Marshal.GetLastWin32Error();
+     using(handle) {
+      if(handle.IsInvalid)throw new NativePathOpenException("exclusive_file_creation_failed",createError,f.Substring(3).Split('\\').Length);
+      using(var stream=new FileStream(handle,FileAccess.Write)){stream.Write(content,0,content.Length);stream.Flush(true);}
      }
     }
    }finally{Marshal.FreeHGlobal(mem);}
@@ -131,7 +146,7 @@ public static class NativeStorage {
    }
    Need(args.Length>=2,"usage_mode_and_absolute_path");
    if(args[0]=="check") {Need(args.Length==2||args.Length==3&&args[2]=="protected","invalid_arguments");Check(args[1],args.Length==3);}
-   else if(args[0]=="check-source"){Need(args.Length==2,"invalid_arguments");var held=LockPath(Local(args[1]),false);Release(held);Console.WriteLine(new JavaScriptSerializer().Serialize(new {valid=true,filename=Path.GetFileName(args[1]),identity=(object)null,valuation_allowed=false}));return 0;}
+   else if(args[0]=="check-source"){Need(args.Length==2,"invalid_arguments");var held=LockPath(Local(args[1]),false);Release(held);Console.WriteLine(new JavaScriptSerializer().Serialize(new {valid=true,identity=(object)null,valuation_allowed=false}));return 0;}
    else if(args[0]=="create-root"){Need(args.Length==2,"invalid_arguments");NewObject(args[1],null,false);}
    else if(args[0]=="create-dir"){Need(args.Length==2,"invalid_arguments");NewObject(args[1],null,true);}
    else if(args[0]=="write-new"){Need(args.Length==2,"invalid_arguments");string text=Console.In.ReadToEnd();Need(text.Length<=20000000,"payload_limit");NewObject(args[1],Convert.FromBase64String(text),true);}
@@ -148,6 +163,6 @@ public static class NativeStorage {
    else if(args[0]=="preflight"){Need(args.Length==2,"invalid_arguments");string f=Local(args[1]);Need(Directory.Exists(Path.GetDirectoryName(f)),"parent_required");var held=LockPath(f,true);try{Need(!Directory.Exists(f)&&!File.Exists(f),"new_empty_target_required");}finally{Release(held);}}
    else throw new InvalidOperationException("unknown_mode");
    Console.WriteLine("{\"valid\":true,\"platform\":\"windows_ntfs_native\",\"identity\":null,\"valuation_allowed\":false,\"ready_for_physical_pilot\":false}");return 0;
-  }catch(Exception e){string code=e is InvalidOperationException?e.Message:"native_storage_failed";Console.WriteLine("{\"valid\":false,\"error\":\""+code+"\",\"identity\":null,\"valuation_allowed\":false,\"ready_for_physical_pilot\":false}");return 1;}
+  }catch(Exception e){Console.WriteLine(ErrorJson(e));return 1;}
  }
 }
