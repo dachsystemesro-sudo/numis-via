@@ -1,5 +1,6 @@
 import {sha256} from '../scripts/collection-storage.mjs';
-import {NAMES, verifyPackage, verifyPhotos} from './blind-package.mjs';
+import {NAMES, verifyPhotos} from './blind-package.mjs';
+import {verifyCompatiblePackage as verifyPackage} from './compatible-package.mjs';
 const FLAGS=Object.freeze({identity:null,valuation_allowed:false,passport_issuance_allowed:false,decision:'BLOCKED'});
 const json=v=>Buffer.from(JSON.stringify(v));
 const need=(v,code)=>{if(!v)throw Error(code);};
@@ -32,19 +33,21 @@ export async function runLifecycle({store,readSource,approval,fingerprint,infer}
   const event=journal(store);let verified,copyBuffers,post=false;
   event('STARTED');
   const postCheck=async()=>{
-    const source=await verifyPackage(readSource(),approval.source_zip,fingerprint);
+    const source=await verifyPackage(readSource(),approval.source_zip,fingerprint,approval.compatibility);
     need(sha256(store.read('source.zip'))===approval.source_zip.sha256,'stored_zip_integrity');
     need(sha256(store.read('manifest.json'))===approval.source_zip.manifest_sha256,'stored_manifest_integrity');
+    if(approval.compatibility)need(sha256(store.read('approved-pixel-receipt.json'))===sha256(json(approval.compatibility)),'stored_pixel_receipt_integrity');
     await verifyPhotos(NAMES.map(n=>store.read('input/'+n)),verified.manifest,fingerprint);
     need(JSON.stringify(source.manifest)===JSON.stringify(verified.manifest),'post_manifest_integrity');
     post=true;event('POST_INTEGRITY_OK');
   };
   try {
-    verified=await verifyPackage(readSource(),approval.source_zip,fingerprint);
+    verified=await verifyPackage(readSource(),approval.source_zip,fingerprint,approval.compatibility);
     event('SOURCE_ZIP_AND_PIXELS_VERIFIED');
     const sourceBytes=readSource();
     need(sha256(sourceBytes)===approval.source_zip.sha256 && sourceBytes.length===approval.source_zip.bytes,'source_changed_before_copy');
     store.write('source.zip',sourceBytes);store.write('manifest.json',verified.raw_manifest);
+    if(approval.compatibility)store.write('approved-pixel-receipt.json',json(approval.compatibility));
     for(let i=0;i<3;i++)store.write('input/'+NAMES[i],verified.photos[i]);
     need(sha256(store.read('source.zip'))===approval.source_zip.sha256 && sha256(store.read('manifest.json'))===approval.source_zip.manifest_sha256,'stored_source_integrity');
     copyBuffers=NAMES.map(n=>store.read('input/'+n));

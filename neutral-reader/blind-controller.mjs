@@ -9,9 +9,10 @@ import {readBatch} from './reader.mjs';
 import {fingerprint} from './pixel-fingerprint.mjs';
 import {runLifecycle,inspectJournal} from './blind-lifecycle.mjs';
 import {LIMITS,validateSourceApproval} from './blind-package.mjs';
+import {validateReceipt} from './compatible-package.mjs';
 import {verifyAssets,verifyProviderFiles} from '../offline-recognition/asset-integrity.mjs';
 
-export const PLAN=Object.freeze({purpose:'single_blind_diagnostic_batch',photos:3,automatic_retry:false,maximum_image_jobs:3,maximum_per_image_seconds:60,pixel_check_seconds:30,zip_limit_bytes:LIMITS.zip,manifest_profile:'numis-blind-input/1',official_sides_inferred:false,physical_membership_verified:false,private_outputs_only:true,identity:null,valuation_allowed:false,passport_issuance_allowed:false,decision:'BLOCKED'});
+export const PLAN=Object.freeze({purpose:'single_blind_diagnostic_batch',photos:3,automatic_retry:false,maximum_image_jobs:3,maximum_per_image_seconds:60,pixel_check_seconds:30,zip_limit_bytes:LIMITS.zip,manifest_profiles:['numis-blind-input/1','numis-via-blind-photo-test/1 with separately approved pixel receipt'],official_sides_inferred:false,physical_membership_verified:false,private_outputs_only:true,identity:null,valuation_allowed:false,passport_issuance_allowed:false,decision:'BLOCKED'});
 const approvalId=id=>/^APPROVAL-[a-f0-9]{8}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{4}-[a-f0-9]{12}$/.test(id??'');
 const reservations=()=>path.join(process.env.LOCALAPPDATA,'NUMIS-VIA-BlindApprovalReservations');
 const recordName=id=>'diagnostic-attempt-'+id+'.json';
@@ -38,6 +39,7 @@ export async function executeApproved(approval,sourcePath) {
   validateSourceApproval(approval.source_zip);
   const cwd=fileURLToPath(new URL('../',import.meta.url)),commit=execFileSync('git',['rev-parse','HEAD'],{cwd,encoding:'utf8'}).trim(),self=sha256(fs.readFileSync(fileURLToPath(import.meta.url)));
   if(approval.engine_commit!==commit||approval.controller_sha256!==self||execFileSync('git',['status','--porcelain'],{cwd,encoding:'utf8'}).trim())throw Error('approved_toolchain_mismatch');
+  if(approval.compatibility)validateReceipt(approval.compatibility,approval.source_zip,{commit,checker_sha256:sha256(fs.readFileSync(new URL('./compatibility-check.mjs',import.meta.url)))});
   if(process.platform!=='win32'||!/^C:\\/i.test(process.env.LOCALAPPDATA??''))throw Error('private_c_windows_required');
   // Reserve before assets, path checks or any source read. Flush is supplied
   // by the unchanged native writeNew implementation (FileStream.Flush(true)).

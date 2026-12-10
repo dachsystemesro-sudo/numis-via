@@ -29,7 +29,7 @@ export function unpack(bytes) {
   for (let i=0;i<4;i++) {
     need(p+46<=end && bytes.readUInt32LE(p)===0x02014b50, 'zip_central');
     const flags=bytes.readUInt16LE(p+8), method=bytes.readUInt16LE(p+10), crc=bytes.readUInt32LE(p+16), compressed=bytes.readUInt32LE(p+20), length=bytes.readUInt32LE(p+24), n=bytes.readUInt16LE(p+28), extra=bytes.readUInt16LE(p+30), comment=bytes.readUInt16LE(p+32), offset=bytes.readUInt32LE(p+42), mode=bytes.readUInt32LE(p+38)>>>16;
-    need((flags===0 || flags===0x800) && (method===0 || method===8) && !extra && !comment && !bytes.readUInt16LE(p+34) && !(bytes.readUInt32LE(p+38)&0x10) && (mode===0 || (mode&0xf000)===0x8000), 'zip_entry_profile');
+    need((flags===0 || flags===0x800) && (method===0 || method===8) && !extra && !comment && !bytes.readUInt16LE(p+34) && !(bytes.readUInt32LE(p+38)&0x10) && ((mode&0xf000)===0 || (mode&0xf000)===0x8000), 'zip_entry_profile');
     need(n>0 && n<=32 && p+46+n<=end, 'zip_name');
     const rawName=bytes.subarray(p+46,p+46+n), name=rawName.toString('ascii');
     need(Buffer.from(name,'ascii').equals(rawName) && [...NAMES,'manifest.json'].includes(name) && !files.has(name), 'zip_name');

@@ -1,5 +1,7 @@
 # Blind diagnostic controller: security supplement to PR45
 
+The modern-only compatibility restrictions below are supplemented by [the separate legacy read-only approval flow](COINPRINT_LEGACY_COMPATIBILITY.md). Original legacy source bytes are never rewritten; separately frozen real pixel evidence and a second approval are mandatory before any legacy inference.
+
 This document supersedes the older PR45 blind plan. No real data is accessed during development. The recognition algorithm, 0.97 boundary and its time/memory/image limits are unchanged. This library has no CLI, endpoint, input discovery or automatic connection to the station. A new explicit operator approval is required for real inputs. An approval record is a trusted procedural gate, not a signature or proof of the approving person's identity.
 
 ## Exact input contract and approval
