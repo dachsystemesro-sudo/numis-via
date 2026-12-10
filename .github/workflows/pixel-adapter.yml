@@ -1,0 +1,35 @@
+name: Pixel adapter synthetic validation
+on:
+  pull_request:
+    branches: [feat/coinprint-synthetic-preliminary-reader-20261208]
+permissions:
+  contents: read
+jobs:
+  pixel-proposals:
+    runs-on: ${{ matrix.os }}
+    strategy:
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: node --test --test-concurrency=1 test/pixel-adapter.test.js test/preliminary-observation-design.test.js test/rim-causal-design.test.js
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run check
+      - run: npm run evidence:audit
