@@ -26,7 +26,7 @@ jobs:
         env:
           NUMIS_NEUTRAL_INTEGRATION: '1'
           NUMIS_CONTROLLER_INTEGRATION: '1'
-        run: node --test --test-concurrency=1 test/neutral-reader.test.js test/pixel-adapter.test.js test/preliminary-observation-design.test.js test/rim-causal-design.test.js
+        run: node --test --test-concurrency=1 test/neutral-reader.test.js test/blind-controller-security.test.js test/pixel-adapter.test.js test/preliminary-observation-design.test.js test/rim-causal-design.test.js
   regression:
     runs-on: ubuntu-latest
     timeout-minutes: 10

@@ -28,6 +28,8 @@ The PR44 synthetic scenes are replayed unchanged and their exact guard reasons r
 
 ## Future blind-test proposal (not executed)
 
+**Superseded by [the exact ZIP/controller security contract](COINPRINT_BLIND_CONTROLLER.md).** The new facade takes a source ZIP, not the old preparation directory. Original ZIP/manifest/byte/canonical-pixel pins, durable reservations/journal, disk-copy readback, post-verification and the exact viewer/export limitations are specified there. Compatibility of the real prepared package is untested; no real source was opened.
+
 After independent review, a separately approved one-use controller may verify the already prepared ZIP and byte/pixel hashes, copy inputs into a NEW private C: run root, and publish an exclusive attempt_started record. One batch of three serial readNeutral calls; no retry or fallback after failure. Record raw observations, rejected regions, geometry, mappings, hashes and faults separately per photo. Labels A/B are neutral handles; do not assert same coin or merge unregistered text. Local private viewer only; shareable ZIP technical reports only, with no photographs or derivatives. Recheck source ZIP and copies afterwards. Existing collection, station/history and H: must not even be opened.
 
 The preparation controller remains disabled now. Independent review must first decide whether this limited diagnostic scope is acceptable; it does not promise complete inscriptions, identity, side pairing or accuracy. A real attempt requires a new explicit approval tied to the final engine commit and controller SHA-256. Identity=null, valuation=false and passport=false throughout; no merge or deployment.
