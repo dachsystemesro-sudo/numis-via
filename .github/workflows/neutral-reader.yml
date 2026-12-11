@@ -1,0 +1,46 @@
+name: Neutral synthetic reading
+on:
+  pull_request:
+    branches: [feat/coinprint-image-adapter-20261210]
+permissions:
+  contents: read
+jobs:
+  neutral-reading:
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 10
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [ubuntu-latest, windows-latest]
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm ci --prefix offline-recognition --ignore-scripts
+      - run: node scripts/setup-offline-ocr.mjs
+      - name: Actual synthetic reading, false proposals, regional gates and multiview uncertainty
+        env:
+          NUMIS_NEUTRAL_INTEGRATION: '1'
+          NUMIS_CONTROLLER_INTEGRATION: '1'
+          NUMIS_NATIVE_DIAGNOSTICS: '1'
+        run: node --test --test-concurrency=1 test/native-source-diagnostics.test.js test/neutral-reader.test.js test/blind-controller-security.test.js test/legacy-compatibility.test.js test/images-manifest.test.js test/pixel-adapter.test.js test/preliminary-observation-design.test.js test/rim-causal-design.test.js
+      - name: Windows synthetic private storage, archive, backup and restore regressions
+        if: runner.os == 'Windows'
+        run: node --test --test-concurrency=1 --test-name-pattern='native source check accepts Slovak|native/OS ACL checks|one real decode creates|exclusive writes reject|one SYNTHETIC coin requires|corrupt backup blocks bulk|same physical disk, wrong filesystem' test/private-collection.test.js test/photo-station.test.js
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run check
+      - run: npm run evidence:audit
