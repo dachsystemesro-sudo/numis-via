@@ -1,0 +1,6 @@
+import {createHash} from 'node:crypto';
+export function explainBoundary(e){
+ const summary={schema:'boundary-diagnostic-summary/1',parent_evidence_sha256:e.sha256,input_gray_sha256:e.input_gray_sha256,retained_blocking_reasons:[...e.blocking_reasons],missing_rays:[],competing_rays:[],truncated_rays:[],polarity_counts:{positive:0,negative:0},diagnostic_coverage:'all_96_sampled_rays_only_not_all_image_pixels',unknown_pixel_coverage:true,pixel_suppression_allowed:false,decision:'BLOCKED'};
+ for(const r of e.rays){if(!r.boundary_candidate_count)summary.missing_rays.push(r.index);if(r.boundary_candidate_count>1)summary.competing_rays.push({index:r.index,count:r.boundary_candidate_count,retained_intervals:r.transitions.filter(t=>t.boundary_candidate).map(t=>t.radial_interval)});if(r.diagnostic_truncated)summary.truncated_rays.push({index:r.index,omitted_radial_bounds:r.omitted_radial_bounds,coverage:'unknown_inside_aggregate_bounds'});if(r.reference_inside!==null&&r.reference_inside!==r.reference_outside)summary.polarity_counts[r.reference_inside>r.reference_outside?'positive':'negative']++;}
+ return {...summary,sha256:createHash('sha256').update(JSON.stringify(summary)).digest('hex')};
+}

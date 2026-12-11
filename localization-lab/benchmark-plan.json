@@ -1,0 +1,899 @@
+{
+  "schema": "synthetic-localization-plan/1",
+  "base_commit": "b07477afe46b4f50f7d95bbe1c8ed8d80511e39d",
+  "development": [
+    {
+      "id": "development-plain-0",
+      "condition": "plain",
+      "seed": 17011,
+      "split": "development"
+    },
+    {
+      "id": "development-plain-1",
+      "condition": "plain",
+      "seed": 24930,
+      "split": "development"
+    },
+    {
+      "id": "development-plain-2",
+      "condition": "plain",
+      "seed": 32849,
+      "split": "development"
+    },
+    {
+      "id": "development-carpet-0",
+      "condition": "carpet",
+      "seed": 17148,
+      "split": "development"
+    },
+    {
+      "id": "development-carpet-1",
+      "condition": "carpet",
+      "seed": 25067,
+      "split": "development"
+    },
+    {
+      "id": "development-carpet-2",
+      "condition": "carpet",
+      "seed": 32986,
+      "split": "development"
+    },
+    {
+      "id": "development-wood-0",
+      "condition": "wood",
+      "seed": 17285,
+      "split": "development"
+    },
+    {
+      "id": "development-wood-1",
+      "condition": "wood",
+      "seed": 25204,
+      "split": "development"
+    },
+    {
+      "id": "development-wood-2",
+      "condition": "wood",
+      "seed": 33123,
+      "split": "development"
+    },
+    {
+      "id": "development-table-0",
+      "condition": "table",
+      "seed": 17422,
+      "split": "development"
+    },
+    {
+      "id": "development-table-1",
+      "condition": "table",
+      "seed": 25341,
+      "split": "development"
+    },
+    {
+      "id": "development-table-2",
+      "condition": "table",
+      "seed": 33260,
+      "split": "development"
+    },
+    {
+      "id": "development-vertical-0",
+      "condition": "vertical",
+      "seed": 17559,
+      "split": "development"
+    },
+    {
+      "id": "development-vertical-1",
+      "condition": "vertical",
+      "seed": 25478,
+      "split": "development"
+    },
+    {
+      "id": "development-vertical-2",
+      "condition": "vertical",
+      "seed": 33397,
+      "split": "development"
+    },
+    {
+      "id": "development-shadow-0",
+      "condition": "shadow",
+      "seed": 17696,
+      "split": "development"
+    },
+    {
+      "id": "development-shadow-1",
+      "condition": "shadow",
+      "seed": 25615,
+      "split": "development"
+    },
+    {
+      "id": "development-shadow-2",
+      "condition": "shadow",
+      "seed": 33534,
+      "split": "development"
+    },
+    {
+      "id": "development-glare-0",
+      "condition": "glare",
+      "seed": 17833,
+      "split": "development"
+    },
+    {
+      "id": "development-glare-1",
+      "condition": "glare",
+      "seed": 25752,
+      "split": "development"
+    },
+    {
+      "id": "development-glare-2",
+      "condition": "glare",
+      "seed": 33671,
+      "split": "development"
+    },
+    {
+      "id": "development-relief-0",
+      "condition": "relief",
+      "seed": 17970,
+      "split": "development"
+    },
+    {
+      "id": "development-relief-1",
+      "condition": "relief",
+      "seed": 25889,
+      "split": "development"
+    },
+    {
+      "id": "development-relief-2",
+      "condition": "relief",
+      "seed": 33808,
+      "split": "development"
+    },
+    {
+      "id": "development-competing_rings-0",
+      "condition": "competing_rings",
+      "seed": 18107,
+      "split": "development"
+    },
+    {
+      "id": "development-competing_rings-1",
+      "condition": "competing_rings",
+      "seed": 26026,
+      "split": "development"
+    },
+    {
+      "id": "development-competing_rings-2",
+      "condition": "competing_rings",
+      "seed": 33945,
+      "split": "development"
+    },
+    {
+      "id": "development-weak_boundary-0",
+      "condition": "weak_boundary",
+      "seed": 18244,
+      "split": "development"
+    },
+    {
+      "id": "development-weak_boundary-1",
+      "condition": "weak_boundary",
+      "seed": 26163,
+      "split": "development"
+    },
+    {
+      "id": "development-weak_boundary-2",
+      "condition": "weak_boundary",
+      "seed": 34082,
+      "split": "development"
+    },
+    {
+      "id": "development-occluded-0",
+      "condition": "occluded",
+      "seed": 18381,
+      "split": "development"
+    },
+    {
+      "id": "development-occluded-1",
+      "condition": "occluded",
+      "seed": 26300,
+      "split": "development"
+    },
+    {
+      "id": "development-occluded-2",
+      "condition": "occluded",
+      "seed": 34219,
+      "split": "development"
+    },
+    {
+      "id": "development-clipped-0",
+      "condition": "clipped",
+      "seed": 18518,
+      "split": "development"
+    },
+    {
+      "id": "development-clipped-1",
+      "condition": "clipped",
+      "seed": 26437,
+      "split": "development"
+    },
+    {
+      "id": "development-clipped-2",
+      "condition": "clipped",
+      "seed": 34356,
+      "split": "development"
+    },
+    {
+      "id": "development-edge-0",
+      "condition": "edge",
+      "seed": 18655,
+      "split": "development"
+    },
+    {
+      "id": "development-edge-1",
+      "condition": "edge",
+      "seed": 26574,
+      "split": "development"
+    },
+    {
+      "id": "development-edge-2",
+      "condition": "edge",
+      "seed": 34493,
+      "split": "development"
+    },
+    {
+      "id": "development-detail-0",
+      "condition": "detail",
+      "seed": 18792,
+      "split": "development"
+    },
+    {
+      "id": "development-detail-1",
+      "condition": "detail",
+      "seed": 26711,
+      "split": "development"
+    },
+    {
+      "id": "development-detail-2",
+      "condition": "detail",
+      "seed": 34630,
+      "split": "development"
+    },
+    {
+      "id": "development-two_disks-0",
+      "condition": "two_disks",
+      "seed": 18929,
+      "split": "development"
+    },
+    {
+      "id": "development-two_disks-1",
+      "condition": "two_disks",
+      "seed": 26848,
+      "split": "development"
+    },
+    {
+      "id": "development-two_disks-2",
+      "condition": "two_disks",
+      "seed": 34767,
+      "split": "development"
+    },
+    {
+      "id": "development-no_coin-0",
+      "condition": "no_coin",
+      "seed": 19066,
+      "split": "development"
+    },
+    {
+      "id": "development-no_coin-1",
+      "condition": "no_coin",
+      "seed": 26985,
+      "split": "development"
+    },
+    {
+      "id": "development-no_coin-2",
+      "condition": "no_coin",
+      "seed": 34904,
+      "split": "development"
+    },
+    {
+      "id": "development-circle_decoy-0",
+      "condition": "circle_decoy",
+      "seed": 19203,
+      "split": "development"
+    },
+    {
+      "id": "development-circle_decoy-1",
+      "condition": "circle_decoy",
+      "seed": 27122,
+      "split": "development"
+    },
+    {
+      "id": "development-circle_decoy-2",
+      "condition": "circle_decoy",
+      "seed": 35041,
+      "split": "development"
+    },
+    {
+      "id": "development-small-0",
+      "condition": "small",
+      "seed": 19340,
+      "split": "development"
+    },
+    {
+      "id": "development-small-1",
+      "condition": "small",
+      "seed": 27259,
+      "split": "development"
+    },
+    {
+      "id": "development-small-2",
+      "condition": "small",
+      "seed": 35178,
+      "split": "development"
+    },
+    {
+      "id": "development-large-0",
+      "condition": "large",
+      "seed": 19477,
+      "split": "development"
+    },
+    {
+      "id": "development-large-1",
+      "condition": "large",
+      "seed": 27396,
+      "split": "development"
+    },
+    {
+      "id": "development-large-2",
+      "condition": "large",
+      "seed": 35315,
+      "split": "development"
+    },
+    {
+      "id": "development-rotated-0",
+      "condition": "rotated",
+      "seed": 19614,
+      "split": "development"
+    },
+    {
+      "id": "development-rotated-1",
+      "condition": "rotated",
+      "seed": 27533,
+      "split": "development"
+    },
+    {
+      "id": "development-rotated-2",
+      "condition": "rotated",
+      "seed": 35452,
+      "split": "development"
+    },
+    {
+      "id": "development-phone-0",
+      "condition": "phone",
+      "seed": 19751,
+      "split": "development"
+    },
+    {
+      "id": "development-phone-1",
+      "condition": "phone",
+      "seed": 27670,
+      "split": "development"
+    },
+    {
+      "id": "development-phone-2",
+      "condition": "phone",
+      "seed": 35589,
+      "split": "development"
+    },
+    {
+      "id": "development-dim_phone-0",
+      "condition": "dim_phone",
+      "seed": 19888,
+      "split": "development"
+    },
+    {
+      "id": "development-dim_phone-1",
+      "condition": "dim_phone",
+      "seed": 27807,
+      "split": "development"
+    },
+    {
+      "id": "development-dim_phone-2",
+      "condition": "dim_phone",
+      "seed": 35726,
+      "split": "development"
+    },
+    {
+      "id": "development-rim_glyph-0",
+      "condition": "rim_glyph",
+      "seed": 20025,
+      "split": "development"
+    },
+    {
+      "id": "development-rim_glyph-1",
+      "condition": "rim_glyph",
+      "seed": 27944,
+      "split": "development"
+    },
+    {
+      "id": "development-rim_glyph-2",
+      "condition": "rim_glyph",
+      "seed": 35863,
+      "split": "development"
+    },
+    {
+      "id": "development-blank_disk-0",
+      "condition": "blank_disk",
+      "seed": 20162,
+      "split": "development"
+    },
+    {
+      "id": "development-blank_disk-1",
+      "condition": "blank_disk",
+      "seed": 28081,
+      "split": "development"
+    },
+    {
+      "id": "development-blank_disk-2",
+      "condition": "blank_disk",
+      "seed": 36000,
+      "split": "development"
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-plain-0",
+      "condition": "plain",
+      "seed": 89071,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-plain-1",
+      "condition": "plain",
+      "seed": 96990,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-plain-2",
+      "condition": "plain",
+      "seed": 104909,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-carpet-0",
+      "condition": "carpet",
+      "seed": 89208,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-carpet-1",
+      "condition": "carpet",
+      "seed": 97127,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-carpet-2",
+      "condition": "carpet",
+      "seed": 105046,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-wood-0",
+      "condition": "wood",
+      "seed": 89345,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-wood-1",
+      "condition": "wood",
+      "seed": 97264,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-wood-2",
+      "condition": "wood",
+      "seed": 105183,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-table-0",
+      "condition": "table",
+      "seed": 89482,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-table-1",
+      "condition": "table",
+      "seed": 97401,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-table-2",
+      "condition": "table",
+      "seed": 105320,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-vertical-0",
+      "condition": "vertical",
+      "seed": 89619,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-vertical-1",
+      "condition": "vertical",
+      "seed": 97538,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-vertical-2",
+      "condition": "vertical",
+      "seed": 105457,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-shadow-0",
+      "condition": "shadow",
+      "seed": 89756,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-shadow-1",
+      "condition": "shadow",
+      "seed": 97675,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-shadow-2",
+      "condition": "shadow",
+      "seed": 105594,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-glare-0",
+      "condition": "glare",
+      "seed": 89893,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-glare-1",
+      "condition": "glare",
+      "seed": 97812,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-glare-2",
+      "condition": "glare",
+      "seed": 105731,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-relief-0",
+      "condition": "relief",
+      "seed": 90030,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-relief-1",
+      "condition": "relief",
+      "seed": 97949,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-relief-2",
+      "condition": "relief",
+      "seed": 105868,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-competing_rings-0",
+      "condition": "competing_rings",
+      "seed": 90167,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-competing_rings-1",
+      "condition": "competing_rings",
+      "seed": 98086,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-competing_rings-2",
+      "condition": "competing_rings",
+      "seed": 106005,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-weak_boundary-0",
+      "condition": "weak_boundary",
+      "seed": 90304,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-weak_boundary-1",
+      "condition": "weak_boundary",
+      "seed": 98223,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-weak_boundary-2",
+      "condition": "weak_boundary",
+      "seed": 106142,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-occluded-0",
+      "condition": "occluded",
+      "seed": 90441,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-occluded-1",
+      "condition": "occluded",
+      "seed": 98360,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-occluded-2",
+      "condition": "occluded",
+      "seed": 106279,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-clipped-0",
+      "condition": "clipped",
+      "seed": 90578,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-clipped-1",
+      "condition": "clipped",
+      "seed": 98497,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-clipped-2",
+      "condition": "clipped",
+      "seed": 106416,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-edge-0",
+      "condition": "edge",
+      "seed": 90715,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-edge-1",
+      "condition": "edge",
+      "seed": 98634,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-edge-2",
+      "condition": "edge",
+      "seed": 106553,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-detail-0",
+      "condition": "detail",
+      "seed": 90852,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-detail-1",
+      "condition": "detail",
+      "seed": 98771,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-detail-2",
+      "condition": "detail",
+      "seed": 106690,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-two_disks-0",
+      "condition": "two_disks",
+      "seed": 90989,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-two_disks-1",
+      "condition": "two_disks",
+      "seed": 98908,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-two_disks-2",
+      "condition": "two_disks",
+      "seed": 106827,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-no_coin-0",
+      "condition": "no_coin",
+      "seed": 91126,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-no_coin-1",
+      "condition": "no_coin",
+      "seed": 99045,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-no_coin-2",
+      "condition": "no_coin",
+      "seed": 106964,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-circle_decoy-0",
+      "condition": "circle_decoy",
+      "seed": 91263,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-circle_decoy-1",
+      "condition": "circle_decoy",
+      "seed": 99182,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-circle_decoy-2",
+      "condition": "circle_decoy",
+      "seed": 107101,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-small-0",
+      "condition": "small",
+      "seed": 91400,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-small-1",
+      "condition": "small",
+      "seed": 99319,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-small-2",
+      "condition": "small",
+      "seed": 107238,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-large-0",
+      "condition": "large",
+      "seed": 91537,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-large-1",
+      "condition": "large",
+      "seed": 99456,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-large-2",
+      "condition": "large",
+      "seed": 107375,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-rotated-0",
+      "condition": "rotated",
+      "seed": 91674,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-rotated-1",
+      "condition": "rotated",
+      "seed": 99593,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-rotated-2",
+      "condition": "rotated",
+      "seed": 107512,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-phone-0",
+      "condition": "phone",
+      "seed": 91811,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-phone-1",
+      "condition": "phone",
+      "seed": 99730,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-phone-2",
+      "condition": "phone",
+      "seed": 107649,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-dim_phone-0",
+      "condition": "dim_phone",
+      "seed": 91948,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-dim_phone-1",
+      "condition": "dim_phone",
+      "seed": 99867,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-dim_phone-2",
+      "condition": "dim_phone",
+      "seed": 107786,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-rim_glyph-0",
+      "condition": "rim_glyph",
+      "seed": 92085,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-rim_glyph-1",
+      "condition": "rim_glyph",
+      "seed": 100004,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-rim_glyph-2",
+      "condition": "rim_glyph",
+      "seed": 107923,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-blank_disk-0",
+      "condition": "blank_disk",
+      "seed": 92222,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-blank_disk-1",
+      "condition": "blank_disk",
+      "seed": 100141,
+      "split": "holdout"
+    },
+    {
+      "id": "holdout-blank_disk-2",
+      "condition": "blank_disk",
+      "seed": 108060,
+      "split": "holdout"
+    }
+  ],
+  "holdout_policy": "Freeze code before first holdout run. No tuning on holdout. Seeded held-out synthetic set, not an external real-photo blind test.",
+  "production_files": [
+    {
+      "path": "offline-recognition/gradient-localizer.mjs",
+      "sha256": "12e95fdce6fb3e890d272bcf49589c53a593fc712467025de75dc77a9a516f14"
+    },
+    {
+      "path": "offline-recognition/region-localizer.mjs",
+      "sha256": "135cc5769dd0bc8ad8e60cb2534cf44f00efdb6f6a3361fad08253c54f57aa90"
+    },
+    {
+      "path": "offline-recognition/intensity-boundary.mjs",
+      "sha256": "f893d9c2bfa0ca04db47ff7c13d9572bf1ea29ec2a6740b9da9c759495a388cc"
+    },
+    {
+      "path": "offline-recognition/radial-coverage.mjs",
+      "sha256": "09502f217c9ca1a69c3d689880ba745524f84552486a3d4f3ee3dfc8b925b659"
+    },
+    {
+      "path": "offline-recognition/polar-planning.mjs",
+      "sha256": "328dba97e37dfe93d8fe4f1abcd384529c261e9eaa72c06a663f344c0de2ade8"
+    },
+    {
+      "path": "neutral-reader/blind-controller.mjs",
+      "sha256": "189e73c9eeb5da6d8124e84d7f1b393b60ee0801b66092078e5a332e150aedb0"
+    }
+  ]
+}
