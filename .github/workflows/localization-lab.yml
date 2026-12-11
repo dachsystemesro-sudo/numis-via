@@ -1,0 +1,44 @@
+name: Synthetic localization lab
+on:
+  pull_request:
+    branches: [feat/coinprint-neutral-reading-20261210]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm ci --prefix offline-recognition --ignore-scripts
+      - run: node scripts/setup-offline-ocr.mjs
+      - name: Synthetic safety and existing reader regressions
+        env:
+          NUMIS_NEUTRAL_INTEGRATION: '1'
+          NUMIS_CONTROLLER_INTEGRATION: '1'
+        run: node --test --test-concurrency=1 test/localization-lab.test.js test/neutral-reader.test.js test/blind-controller-security.test.js test/legacy-compatibility.test.js test/images-manifest.test.js test/pixel-adapter.test.js
+      - run: node localization-lab/evaluate.mjs development
+      - run: node localization-lab/evaluate.mjs holdout
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run check
+      - run: npm run evidence:audit

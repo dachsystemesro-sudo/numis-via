@@ -1,0 +1,9 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "git": {
+    "deploymentEnabled": {
+      "feat/coinprint-localization-lab-20261211": false,
+      "experiment/coinprint-noncircular-20261211": false
+    }
+  }
+}
