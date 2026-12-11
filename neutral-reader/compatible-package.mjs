@@ -1,7 +1,13 @@
 import {sha256} from '../scripts/collection-storage.mjs';
 import {unpack,validateSourceApproval,parseManifest,verifyPhotos,exactKeys,hashOK,NAMES,PIXELS} from './blind-package.mjs';
 import {parseLegacy,uniqueJSON,LEGACY} from './legacy-manifest.mjs';
+import {encodedWebPSize} from './webp-encoded-size.mjs';
 const need=(v,c)=>{if(!v)throw Error(c);};
+function verifyLegacyDeclarations(legacy,photos){
+  // ALL byte evidence first; no dimension claim may steer a decoder or reader.
+  for(let i=0;i<3;i++){const f=legacy.files[i],b=photos[i];need(sha256(b)===f.sha256&&(f.bytes===null||b.length===f.bytes),'legacy_photo_bytes_integrity');}
+  for(let i=0;i<3;i++){const f=legacy.files[i];if(f.encoded_width!==undefined){const actual=encodedWebPSize(photos[i]);need(actual.width===f.encoded_width&&actual.height===f.encoded_height,'legacy_encoded_dimensions_mismatch');}}
+}
 export function sourceEnvelope(bytes,source) {
   validateSourceApproval(source);need(Buffer.isBuffer(bytes)&&bytes.length===source.bytes&&sha256(bytes)===source.sha256,'zip_integrity');
   const entries=unpack(bytes),raw=entries.get('manifest.json');
@@ -15,7 +21,7 @@ export async function inspectCompatibility(bytes,source,fingerprint) {
   else {
     const legacy=parseLegacy(raw);source_schema=LEGACY;const files=[];
     // Validate ALL byte evidence before decoding even the first image.
-    for(let i=0;i<3;i++){const f=legacy.files[i],b=photos[i];need(sha256(b)===f.sha256&&(f.bytes===null||b.length===f.bytes),'legacy_photo_bytes_integrity');}
+    verifyLegacyDeclarations(legacy,photos);
     for(let i=0;i<3;i++){const p=await fingerprint(photos[i]);need(p.format==='webp'&&Number.isSafeInteger(p.width)&&Number.isSafeInteger(p.height)&&p.width>0&&p.height>0&&p.width*p.height<=25000000&&hashOK(p.pixel_sha256),'legacy_pixel_decode');files.push({file:NAMES[i],bytes:photos[i].length,sha256:sha256(photos[i]),pixel_sha256:p.pixel_sha256,width:p.width,height:p.height});}
     manifest={schema:'numis-blind-input/1',canonical_pixels:PIXELS,files};
   }
@@ -41,6 +47,7 @@ export async function verifyCompatiblePackage(bytes,source,fingerprint,pin) {
   // must NEVER create or fill missing pixel pins during the diagnostic attempt.
   const manifest=validateReceipt(pin,source),legacy=parseLegacy(raw);
   for(let i=0;i<3;i++)need(legacy.files[i].sha256===manifest.files[i].sha256&&(legacy.files[i].bytes===null||legacy.files[i].bytes===manifest.files[i].bytes),'legacy_receipt_photo_binding');
+  verifyLegacyDeclarations(legacy,photos);
   await verifyPhotos(photos,manifest,fingerprint);
   return {manifest,photos,raw_manifest:raw};
 }

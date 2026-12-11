@@ -1,5 +1,7 @@
 # Legacy manifest compatibility: separate approval stages
 
+The additional exact `images` representation is documented in [LEGACY_IMAGES_MANIFEST.md](LEGACY_IMAGES_MANIFEST.md). The already supported `files` representation below is preserved; both lists together are rejected. No real original package has been restored or read by the new development task.
+
 This supplements/supersedes the modern-only input section of COINPRINT_BLIND_CONTROLLER.md. Recognition, 0.97, image limits and real-test prohibitions are unchanged. Existing real ZIP/photos have NOT been opened, hashed, decoded or displayed during development. Published tests and artifacts contain newly generated synthetic data only. Neither compatibility nor OCR on real sources is currently approved.
 
 ## Stage A: read-only compatibility, NOT a diagnostic attempt

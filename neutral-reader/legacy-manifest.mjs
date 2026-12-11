@@ -19,12 +19,22 @@ export function uniqueJSON(bytes) {
 }
 export function parseLegacy(bytes) {
   const m=uniqueJSON(bytes);
-  need(m&&m.schema===LEGACY&&Array.isArray(m.files)&&m.files.length===3,'legacy_schema');
-  // Only schema/files carry evidence. Extra top-level metadata is opaque,
+  need(m&&m.schema===LEGACY,'legacy_schema');
+  const hasFiles=Object.hasOwn(m,'files'),hasImages=Object.hasOwn(m,'images');
+  need(hasFiles!==hasImages,'legacy_ambiguous_list');
+  const list=hasImages?m.images:m.files;
+  need(Array.isArray(list)&&list.length===3,'legacy_schema');
+  // Only schema and the selected list carry evidence. Top-level metadata is opaque,
   // bounded scalar data (or short scalar lists), never returned or forwarded.
-  for(const [k,v]of Object.entries(m))if(!['schema','files'].includes(k))need(v===null||['string','number','boolean'].includes(typeof v)||Array.isArray(v)&&v.every(x=>x===null||['string','number','boolean'].includes(typeof x)),'legacy_metadata_shape');
+  for(const [k,v]of Object.entries(m))if(!['schema','files','images'].includes(k))need(v===null||['string','number','boolean'].includes(typeof v)||Array.isArray(v)&&v.every(x=>x===null||['string','number','boolean'].includes(typeof x)),'legacy_metadata_shape');
   const files=[];
-  for(const f of m.files){need(f&&typeof f==='object'&&!Array.isArray(f),'legacy_photo');
+  for(const f of list){need(f&&typeof f==='object'&&!Array.isArray(f),'legacy_photo');
+    if(hasImages){
+      need(exactKeys(f,['file','sha256','bytes','width_px','height_px','type']),'legacy_image_fields');
+      need(NAMES.includes(f.file)&&hashOK(f.sha256)&&Number.isSafeInteger(f.bytes)&&f.bytes>0&&f.bytes<=LIMITS.image&&Number.isSafeInteger(f.width_px)&&Number.isSafeInteger(f.height_px)&&f.width_px>0&&f.height_px>0&&f.width_px*f.height_px<=LIMITS.pixels&&f.type==='image/webp','legacy_image_declaration');
+      need(!files.some(v=>v.file===f.file),'legacy_duplicate_photo');
+      files.push({file:f.file,sha256:f.sha256,bytes:f.bytes,encoded_width:f.width_px,encoded_height:f.height_px});continue;
+    }
     const names=['file','filename','name'].filter(k=>Object.hasOwn(f,k)),sizes=['bytes','size_bytes','size'].filter(k=>Object.hasOwn(f,k));
     need(names.length===1&&sizes.length<=1,'legacy_ambiguous_photo');
     const allowed=[names[0],'sha256',...sizes];need(exactKeys(f,allowed),'legacy_photo_fields');
