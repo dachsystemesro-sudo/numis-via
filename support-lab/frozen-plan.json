@@ -1,0 +1,498 @@
+{
+  "schema": "support-audit-frozen-plan/1",
+  "base": "b07477afe46b4f50f7d95bbe1c8ed8d80511e39d",
+  "reference": "1f9c96cb3e035daf8e26308527586802aaa4d9de",
+  "development": [
+    {
+      "id": "development-heightfield-matte",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "matte",
+      "seed": 31337
+    },
+    {
+      "id": "development-heightfield-side_light",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "side_light",
+      "seed": 32146
+    },
+    {
+      "id": "development-heightfield-glare",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "glare",
+      "seed": 32955
+    },
+    {
+      "id": "development-heightfield-wear",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "wear",
+      "seed": 33764
+    },
+    {
+      "id": "development-heightfield-wood",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "wood",
+      "seed": 34573
+    },
+    {
+      "id": "development-heightfield-carpet",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "carpet",
+      "seed": 35382
+    },
+    {
+      "id": "development-heightfield-double_rim",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "double_rim",
+      "seed": 36191
+    },
+    {
+      "id": "development-heightfield-ornament",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "ornament",
+      "seed": 37000
+    },
+    {
+      "id": "development-heightfield-low_contrast",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "low_contrast",
+      "seed": 37809
+    },
+    {
+      "id": "development-heightfield-phone",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "phone",
+      "seed": 38618
+    },
+    {
+      "id": "development-heightfield-partial",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "partial",
+      "seed": 39427
+    },
+    {
+      "id": "development-heightfield-edge",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "edge",
+      "seed": 40236
+    },
+    {
+      "id": "development-heightfield-detail",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "detail",
+      "seed": 41045
+    },
+    {
+      "id": "development-heightfield-washer",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "washer",
+      "seed": 41854
+    },
+    {
+      "id": "development-heightfield-button",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "button",
+      "seed": 42663
+    },
+    {
+      "id": "development-heightfield-tilted",
+      "split": "development",
+      "family": "heightfield",
+      "condition": "tilted",
+      "seed": 43472
+    },
+    {
+      "id": "development-struck-matte",
+      "split": "development",
+      "family": "struck",
+      "condition": "matte",
+      "seed": 58348
+    },
+    {
+      "id": "development-struck-side_light",
+      "split": "development",
+      "family": "struck",
+      "condition": "side_light",
+      "seed": 59157
+    },
+    {
+      "id": "development-struck-glare",
+      "split": "development",
+      "family": "struck",
+      "condition": "glare",
+      "seed": 59966
+    },
+    {
+      "id": "development-struck-wear",
+      "split": "development",
+      "family": "struck",
+      "condition": "wear",
+      "seed": 60775
+    },
+    {
+      "id": "development-struck-wood",
+      "split": "development",
+      "family": "struck",
+      "condition": "wood",
+      "seed": 61584
+    },
+    {
+      "id": "development-struck-carpet",
+      "split": "development",
+      "family": "struck",
+      "condition": "carpet",
+      "seed": 62393
+    },
+    {
+      "id": "development-struck-double_rim",
+      "split": "development",
+      "family": "struck",
+      "condition": "double_rim",
+      "seed": 63202
+    },
+    {
+      "id": "development-struck-ornament",
+      "split": "development",
+      "family": "struck",
+      "condition": "ornament",
+      "seed": 64011
+    },
+    {
+      "id": "development-struck-low_contrast",
+      "split": "development",
+      "family": "struck",
+      "condition": "low_contrast",
+      "seed": 64820
+    },
+    {
+      "id": "development-struck-phone",
+      "split": "development",
+      "family": "struck",
+      "condition": "phone",
+      "seed": 65629
+    },
+    {
+      "id": "development-struck-partial",
+      "split": "development",
+      "family": "struck",
+      "condition": "partial",
+      "seed": 66438
+    },
+    {
+      "id": "development-struck-edge",
+      "split": "development",
+      "family": "struck",
+      "condition": "edge",
+      "seed": 67247
+    },
+    {
+      "id": "development-struck-detail",
+      "split": "development",
+      "family": "struck",
+      "condition": "detail",
+      "seed": 68056
+    },
+    {
+      "id": "development-struck-washer",
+      "split": "development",
+      "family": "struck",
+      "condition": "washer",
+      "seed": 68865
+    },
+    {
+      "id": "development-struck-button",
+      "split": "development",
+      "family": "struck",
+      "condition": "button",
+      "seed": 69674
+    },
+    {
+      "id": "development-struck-tilted",
+      "split": "development",
+      "family": "struck",
+      "condition": "tilted",
+      "seed": 70483
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-heightfield-matte",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "matte",
+      "seed": 91009
+    },
+    {
+      "id": "holdout-heightfield-side_light",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "side_light",
+      "seed": 91818
+    },
+    {
+      "id": "holdout-heightfield-glare",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "glare",
+      "seed": 92627
+    },
+    {
+      "id": "holdout-heightfield-wear",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "wear",
+      "seed": 93436
+    },
+    {
+      "id": "holdout-heightfield-wood",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "wood",
+      "seed": 94245
+    },
+    {
+      "id": "holdout-heightfield-carpet",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "carpet",
+      "seed": 95054
+    },
+    {
+      "id": "holdout-heightfield-double_rim",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "double_rim",
+      "seed": 95863
+    },
+    {
+      "id": "holdout-heightfield-ornament",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "ornament",
+      "seed": 96672
+    },
+    {
+      "id": "holdout-heightfield-low_contrast",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "low_contrast",
+      "seed": 97481
+    },
+    {
+      "id": "holdout-heightfield-phone",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "phone",
+      "seed": 98290
+    },
+    {
+      "id": "holdout-heightfield-partial",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "partial",
+      "seed": 99099
+    },
+    {
+      "id": "holdout-heightfield-edge",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "edge",
+      "seed": 99908
+    },
+    {
+      "id": "holdout-heightfield-detail",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "detail",
+      "seed": 100717
+    },
+    {
+      "id": "holdout-heightfield-washer",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "washer",
+      "seed": 101526
+    },
+    {
+      "id": "holdout-heightfield-button",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "button",
+      "seed": 102335
+    },
+    {
+      "id": "holdout-heightfield-tilted",
+      "split": "holdout",
+      "family": "heightfield",
+      "condition": "tilted",
+      "seed": 103144
+    },
+    {
+      "id": "holdout-struck-matte",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "matte",
+      "seed": 118020
+    },
+    {
+      "id": "holdout-struck-side_light",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "side_light",
+      "seed": 118829
+    },
+    {
+      "id": "holdout-struck-glare",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "glare",
+      "seed": 119638
+    },
+    {
+      "id": "holdout-struck-wear",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "wear",
+      "seed": 120447
+    },
+    {
+      "id": "holdout-struck-wood",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "wood",
+      "seed": 121256
+    },
+    {
+      "id": "holdout-struck-carpet",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "carpet",
+      "seed": 122065
+    },
+    {
+      "id": "holdout-struck-double_rim",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "double_rim",
+      "seed": 122874
+    },
+    {
+      "id": "holdout-struck-ornament",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "ornament",
+      "seed": 123683
+    },
+    {
+      "id": "holdout-struck-low_contrast",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "low_contrast",
+      "seed": 124492
+    },
+    {
+      "id": "holdout-struck-phone",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "phone",
+      "seed": 125301
+    },
+    {
+      "id": "holdout-struck-partial",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "partial",
+      "seed": 126110
+    },
+    {
+      "id": "holdout-struck-edge",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "edge",
+      "seed": 126919
+    },
+    {
+      "id": "holdout-struck-detail",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "detail",
+      "seed": 127728
+    },
+    {
+      "id": "holdout-struck-washer",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "washer",
+      "seed": 128537
+    },
+    {
+      "id": "holdout-struck-button",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "button",
+      "seed": 129346
+    },
+    {
+      "id": "holdout-struck-tilted",
+      "split": "holdout",
+      "family": "struck",
+      "condition": "tilted",
+      "seed": 130155
+    }
+  ],
+  "references": [
+    "development-plain-1",
+    "development-wood-2",
+    "development-shadow-2",
+    "development-glare-1",
+    "development-relief-0",
+    "development-weak_boundary-1",
+    "development-rotated-0",
+    "development-phone-2"
+  ],
+  "files": [
+    {
+      "path": "support-lab/coverage-audit.mjs",
+      "sha256": "fbf8e167fd1721a64cd7bc8ff436676875e342b7e3776e8d3e77d1c1e7f65f7a"
+    },
+    {
+      "path": "support-lab/job.mjs",
+      "sha256": "466b3a031ccacdf3153b80544635cc45f64662b1fe6a587480e3f40c3ba0e05e"
+    },
+    {
+      "path": "support-lab/runner.mjs",
+      "sha256": "715a83c139fcaf2edfdd9b9a5f1db18ebd009b858b840321a8148f749b8e16ff"
+    },
+    {
+      "path": "support-lab/heightfield-fixtures.mjs",
+      "sha256": "d3c0958cb18d88279becfde473056428cb2a8b95f0ec32ffefc98a269753ba7c"
+    },
+    {
+      "path": "support-lab/struck-fixtures.mjs",
+      "sha256": "21f5e31de5cf82e84538ac3901f98298d8be94a7dd4275404b2ce74053f6d9eb"
+    },
+    {
+      "path": "support-lab/camera.mjs",
+      "sha256": "2cc1c104a9994043d5e5f3e2936c24cd053b60426d1b92463bb92d0f23e6a677"
+    },
+    {
+      "path": "support-lab/pr46-reference-fixtures.mjs",
+      "sha256": "7778a378dd9bc6adfa2b378b34b099015b8f9c7a0a1808e96bab9b24833cc953"
+    }
+  ],
+  "policy": "No tuning after the first held-out execution. Stop expansion if no measurable usability gain."
+}
