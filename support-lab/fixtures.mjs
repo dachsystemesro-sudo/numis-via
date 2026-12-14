@@ -1,0 +1,4 @@
+import {heightfield} from './heightfield-fixtures.mjs';import {struck} from './struck-fixtures.mjs';
+export const CONDITIONS=Object.freeze(['matte','side_light','glare','wear','wood','carpet','double_rim','ornament','low_contrast','phone','partial','edge','detail','washer','button','tilted']);
+export function casePlan(split){if(!['development','holdout'].includes(split))throw Error('closed_split_required');return ['heightfield','struck'].flatMap((family,j)=>CONDITIONS.map((condition,i)=>({id:split+'-'+family+'-'+condition,split,family,condition,seed:(split==='development'?31337:91009)+i*809+j*27011})));}
+export async function makeFixture(c){if(!casePlan(c.split).some(p=>JSON.stringify(p)===JSON.stringify(c)))throw Error('closed_synthetic_case_required');return c.family==='heightfield'?heightfield(c):struck(c);}

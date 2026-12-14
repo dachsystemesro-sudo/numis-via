@@ -1,0 +1,5 @@
+import deny from '../offline-recognition/network-deny.cjs';import stopWatchdog from '../offline-recognition/geometry-watchdog.cjs';
+import {auditSupport} from './coverage-audit.mjs';
+try{let s='';for await(const b of process.stdin){s+=b;if(Buffer.byteLength(s)>4*1024*1024)throw Error('support_input_limit');}const q=JSON.parse(s);if(!q||Object.keys(q).sort().join()!=='band,gray_base64,height,mask,width'||typeof q.gray_base64!=='string'||q.gray_base64.length%4||!/^[A-Za-z0-9+/]*={0,2}$/.test(q.gray_base64))throw Error('support_input_invalid');const g=Buffer.from(q.gray_base64,'base64'),cpu=process.cpuUsage(),start=performance.now(),r=auditSupport(g,q.width,q.height,q.mask,q.band);if(deny.attempts())throw Error('offline_network_forbidden');process.stdout.write(JSON.stringify({ok:true,result:r,resources:{elapsed_ms:performance.now()-start,cpu:process.cpuUsage(cpu),max_rss_kib:process.resourceUsage().maxRSS},network_attempts:0}));}
+catch(e){process.stdout.write(JSON.stringify({ok:false,error:/^[a-z_]+$/.test(e.message)?e.message:'support_failed',identity:null,decision:'BLOCKED'}));process.exitCode=1;}
+finally{await stopWatchdog();}
