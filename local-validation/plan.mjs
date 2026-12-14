@@ -1,0 +1,4 @@
+// Evaluation-only construction metadata. Never imported by a recognition worker.
+export const conditions=Object.freeze(['plain','relief','curved','tiny','glare','wear','phone','shadow','partial','diacritic','blank','texture','noncoin','double_rim','blur','edge']);
+export function plan(){return conditions.flatMap((condition,i)=>Array.from({length:8},(_,j)=>({id:`s${String(i*8+j).padStart(3,'0')}`,condition,family:j%2?'bitmap':'font',split:j<2?'development':'test',seed:30011+i*919+j*137})));}
+export const policy=Object.freeze({version:1,spatial_support_fraction:.5,min_fragment_graphemes:2,canonical_policy:'first observation per rounded source box, input order; no oracle or confidence selection',raw_alternatives:'all retained; source-identical duplicates count once per exact text/box',no_text:'any nonempty OCR literal is a false text proposal',partial:'only visible graphemes are references; incomplete glyphs are unknown, not credit',production:false});

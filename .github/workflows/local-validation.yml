@@ -1,0 +1,45 @@
+name: Frozen synthetic validation
+on:
+  pull_request:
+    branches: [experiment/coinprint-local-observations-20261214]
+permissions:
+  contents: read
+jobs:
+  synthetic:
+    strategy:
+      fail-fast: false
+      matrix:
+        os: [windows-latest, ubuntu-latest]
+    runs-on: ${{ matrix.os }}
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.pull_request.head.sha }}
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm ci --prefix offline-recognition --ignore-scripts
+      - run: node scripts/setup-offline-ocr.mjs
+      - env:
+          NUMIS_VALIDATION_INTEGRATION: '1'
+          NUMIS_LOCAL_OBSERVATIONS: '1'
+          NUMIS_NEUTRAL_INTEGRATION: '1'
+          NUMIS_CONTROLLER_INTEGRATION: '1'
+        run: node --test --test-concurrency=1 test/local-validation.test.js test/local-observations.test.js test/neutral-reader.test.js test/blind-controller-security.test.js test/legacy-compatibility.test.js test/images-manifest.test.js test/pixel-adapter.test.js
+      - run: node local-validation/ci.mjs
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '24'
+      - run: npm ci
+      - run: npm run check
+      - run: npm run evidence:audit
