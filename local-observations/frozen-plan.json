@@ -1,0 +1,191 @@
+{
+  "schema": "local-observations-frozen-plan/1",
+  "base": "b07477afe46b4f50f7d95bbe1c8ed8d80511e39d",
+  "development": [
+    {
+      "id": "development-plain_disc",
+      "condition": "plain_disc",
+      "split": "development",
+      "seed": 47891
+    },
+    {
+      "id": "development-clipped",
+      "condition": "clipped",
+      "split": "development",
+      "seed": 48700
+    },
+    {
+      "id": "development-no_circle",
+      "condition": "no_circle",
+      "split": "development",
+      "seed": 49509
+    },
+    {
+      "id": "development-label_object",
+      "condition": "label_object",
+      "split": "development",
+      "seed": 50318
+    },
+    {
+      "id": "development-metal_relief",
+      "condition": "metal_relief",
+      "split": "development",
+      "seed": 51127
+    },
+    {
+      "id": "development-phone",
+      "condition": "phone",
+      "split": "development",
+      "seed": 51936
+    },
+    {
+      "id": "development-damaged",
+      "condition": "damaged",
+      "split": "development",
+      "seed": 52745
+    },
+    {
+      "id": "development-diacritic",
+      "condition": "diacritic",
+      "split": "development",
+      "seed": 53554
+    },
+    {
+      "id": "development-texture",
+      "condition": "texture",
+      "split": "development",
+      "seed": 54363
+    },
+    {
+      "id": "development-blank",
+      "condition": "blank",
+      "split": "development",
+      "seed": 55172
+    },
+    {
+      "id": "development-tiny_marks",
+      "condition": "tiny_marks",
+      "split": "development",
+      "seed": 55981
+    },
+    {
+      "id": "development-two_lines",
+      "condition": "two_lines",
+      "split": "development",
+      "seed": 56790
+    }
+  ],
+  "holdout": [
+    {
+      "id": "holdout-plain_disc",
+      "condition": "plain_disc",
+      "split": "holdout",
+      "seed": 91331
+    },
+    {
+      "id": "holdout-clipped",
+      "condition": "clipped",
+      "split": "holdout",
+      "seed": 92140
+    },
+    {
+      "id": "holdout-no_circle",
+      "condition": "no_circle",
+      "split": "holdout",
+      "seed": 92949
+    },
+    {
+      "id": "holdout-label_object",
+      "condition": "label_object",
+      "split": "holdout",
+      "seed": 93758
+    },
+    {
+      "id": "holdout-metal_relief",
+      "condition": "metal_relief",
+      "split": "holdout",
+      "seed": 94567
+    },
+    {
+      "id": "holdout-phone",
+      "condition": "phone",
+      "split": "holdout",
+      "seed": 95376
+    },
+    {
+      "id": "holdout-damaged",
+      "condition": "damaged",
+      "split": "holdout",
+      "seed": 96185
+    },
+    {
+      "id": "holdout-diacritic",
+      "condition": "diacritic",
+      "split": "holdout",
+      "seed": 96994
+    },
+    {
+      "id": "holdout-texture",
+      "condition": "texture",
+      "split": "holdout",
+      "seed": 97803
+    },
+    {
+      "id": "holdout-blank",
+      "condition": "blank",
+      "split": "holdout",
+      "seed": 98612
+    },
+    {
+      "id": "holdout-tiny_marks",
+      "condition": "tiny_marks",
+      "split": "holdout",
+      "seed": 99421
+    },
+    {
+      "id": "holdout-two_lines",
+      "condition": "two_lines",
+      "split": "holdout",
+      "seed": 100230
+    }
+  ],
+  "files": [
+    {
+      "path": "local-observations/proposals.mjs",
+      "sha256": "4c6f7b5bb968bef1cab9174afb555d4ea3e10cce9107f8daef853ab1a9b8d80c"
+    },
+    {
+      "path": "local-observations/job.mjs",
+      "sha256": "750dc1347b98a813cfe339338e603b632e6b1755811b338008d0efba14ad1c86"
+    },
+    {
+      "path": "local-observations/isolated.mjs",
+      "sha256": "fc042ff5ed82a1402221ff1ddcbf7e37307884f88a2752b28cddfaf08c3a5573"
+    },
+    {
+      "path": "local-observations/quality.mjs",
+      "sha256": "bcfcd82f40a3b66191d0ed06cf986af22cdf629dadd95d6b85755ccd6237f368"
+    },
+    {
+      "path": "local-observations/capture-plan.mjs",
+      "sha256": "c84533718f26067603bf3474a432705abd1f253bc7bfe8281c504897b9f0e103"
+    },
+    {
+      "path": "local-observations/fixtures.mjs",
+      "sha256": "27053e063380cca5e20d50a836946a72b6267e1290ae1e727451e631cdd3a1d2"
+    },
+    {
+      "path": "neutral-reader/job.mjs",
+      "sha256": "bc10dfc0b66132a69d03b817ab6d8048898ad7e85b181630760e448919c47a8b"
+    },
+    {
+      "path": "offline-recognition/coin-localizer.mjs",
+      "sha256": "cb5d790dfc7ca029c6b790c27c688e53a6095dfbce4288327f18f0d7a6fc909d"
+    },
+    {
+      "path": "offline-recognition/polar-planning.mjs",
+      "sha256": "328dba97e37dfe93d8fe4f1abcd384529c261e9eaa72c06a663f344c0de2ade8"
+    }
+  ],
+  "policy": "Freeze algorithms and disjoint held-out vocabulary/size/seed plan before first holdout run. No tuning on holdout. Synthetic-only mode, no real route."
+}
