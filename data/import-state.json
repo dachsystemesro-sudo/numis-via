@@ -2,11 +2,11 @@
   "version": 1,
   "sources": {
     "ocre": {
-      "offset": 49250,
+      "offset": 49450,
       "complete": false,
       "last_batch": 25,
-      "total_staged": 45409,
-      "last_sync": "2026-12-25T09:07:33.748Z",
+      "total_staged": 45509,
+      "last_sync": "2026-12-25T20:16:35.135Z",
       "last_raw_batch": 50
     }
   }
